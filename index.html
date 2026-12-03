@@ -985,7 +985,7 @@ function phs(e){
   const useP=p&&p.r!=null&&(same||!s.tr);
   const r=useP?String(p.r):String(s.tr||(p&&p.r!=null?p.r:''));
   const rFill=useP?p.r:(lowNum(s.tr)??(p&&p.r!=null?p.r:null));
-  const d=p&&p.d!=null?clock(p.d):(s.td!=null?clock(s.td):'');
+  const d=s.td!=null?clock(s.td):(p&&p.d!=null?clock(p.d):'');
   const dist=p&&p.dist!=null?String(p.dist):(s.tdist!=null?String(s.tdist):'');
   let prev='—';if(p){prev=setText(p,x.k,pv.unit).replace(/ lbss?| kgs?/g,'').replace(' reps','');if(x.k==='bw')prev='× '+(p.r??0)}
   return{w:fmtW(w),r,rFill,d,dist,prev};
