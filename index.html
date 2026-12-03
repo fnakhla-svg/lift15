@@ -553,7 +553,15 @@ const RAW={
  bss:['Bulgarian Split Squat (Dumbbell)','wr','db','Quadriceps'],rev_lunge:['Reverse Lunge (Dumbbell)','wr','db','Quadriceps'],
  calf:['Standing Calf Raise (Dumbbell)','wr','db','Calves'],farmers:['Farmers Walk','carry','db','Full Body'],
  pushup:['Push Up','bw','bw','Chest'],dead_bug:['Dead Bug','bw','bw','Abdominals'],plank:['Plank','time','bw','Abdominals'],
- stretch:['Stretching','time','other','Full Body'],cycling:['Cycling','time','other','Cardio']
+ stretch:['Stretching','time','other','Full Body'],cycling:['Cycling','time','other','Cardio'],
+ st_breath:['Diaphragmatic Breathing','time','other','Mobility'],st_happy:['Happy Baby','time','bw','Mobility'],st_butterfly:['Supine Butterfly','time','bw','Mobility'],
+ st_fig4:['Supine Figure-4 Stretch','time','bw','Mobility'],st_ham:['Band-Assisted Hamstring Stretch','time','bw','Mobility'],st_9090:['90/90 Hip Stretch','time','bw','Mobility'],
+ st_pigeon:['Pigeon Pose','time','bw','Mobility'],st_frog:['Frog Stretch','time','bw','Mobility'],st_squat:['Deep Squat Hold','time','db','Mobility'],
+ st_wgs:["World's Greatest Stretch",'time','bw','Mobility'],st_couch:['Couch Stretch','time','bw','Mobility'],st_child:["Wide-Knee Child's Pose",'time','bw','Mobility'],
+ st_release:['Release Breathing','time','other','Mobility'],fr_glute:['Foam Roll – Glutes & Piriformis','time','other','Mobility'],fr_add:['Foam Roll – Adductors','time','other','Mobility'],
+ lb_pf:['Lacrosse Ball – Seated Release','time','other','Mobility'],st_chin:['Chin Tucks','time','bw','Mobility'],st_neck:['Neck Side Flexion Stretch','time','bw','Mobility'],
+ st_levator:['Upper Trap / Levator Scap Stretch','time','bw','Mobility'],st_pec:['Doorway Pec Stretch','time','bw','Mobility'],st_thread:['Thread the Needle','time','bw','Mobility'],
+ st_catcow:['Cat-Cow','time','bw','Mobility'],st_crab:['Crab Pose (Reverse Tabletop)','time','bw','Mobility']
 };
 const BASE={};for(const[k,v]of Object.entries(RAW))BASE[k]={n:v[0],k:v[1],eq:v[2],m:v[3]};
 const MUSCLES=['Mobility','Abdominals','Biceps','Calves','Cardio','Chest','Forearms','Full Body','Glutes','Hamstrings','Lats','Lower Back','Quadriceps','Shoulders','Traps','Triceps','Upper Back','Other'];
@@ -597,9 +605,24 @@ function planVar(){return[
  {id:'rvsat',folder:'fvar',day:6,name:'Sat · Upper Mix',note:'',items:[X('cg_bench',120,[...RAMPD(),...Ns(3,6)]),X('lat_pd',75,Ns(3,'8-12',100)),X('cable_curl',60,Ns(3,'10-12',50))]},
  {id:'rvsun',folder:'fvar',day:0,name:'Sun · Light',note:'Easy day, about 60% effort. Or swap it for Peloton zone 2.',items:[X('goblet',60,Ns(2,10,60)),X('pushup',60,Ns(2,'10-15'),'Stop 2 reps short of failure.'),X('face_pull',60,Ns(2,15,45)),X('stretch',0,[{t:'N',d:300}],COOL)]}
 ]}
+const T=(...secs)=>secs.map(d=>({t:'N',d}));
+const SX=(ex,secs,note)=>X(ex,0,T(...secs),note);
+const BR=()=>SX('st_breath',[60],'On your back, knees bent. Inhale 4s low into the belly, exhale 6s and let everything soften.');
+const RK=()=>SX('st_release',[60],'Belly breath in, then let everything relax and release downward for 5s. 8–10 reps.');
+const LR=' Set 1 = left, set 2 = right.';
+function planStretch(){return[
+ {id:'rsmon',folder:'fstr',day:1,name:'Mon · Adductors & Squat',note:'Evenings are ideal. Every stretch: slow, low belly breathing. Contract-relax = press into the stretch at about 25% effort for 5s, exhale, then sink deeper. Stay relaxed through the hips and belly during contractions.',items:[BR(),SX('fr_add',[45,45],'Slowly roll from knee to groin; pause 20s on tender spots.'+LR),SX('st_frog',[60,60],'Contract-relax: press knees into the floor 5s, exhale and rock hips back deeper. 3–4 rounds per set.'),SX('st_squat',[120],'Loaded: hold a light dumbbell (20–35 lb) at your chest as a counterweight. Elbows pry knees out, heels down; small side-to-side shifts.'),SX('st_happy',[90],'Long hold. Let the knees sink toward the armpits on each exhale; tailbone heavy.'),RK()]},
+ {id:'rstue',folder:'fstr',day:2,name:'Tue · Chest, Shoulders & Neck',note:'Upper-body day. Move slowly; no bouncing.',items:[BR(),SX('st_pec',[60,60],'Contract-relax: press the forearm into the frame 5s, exhale and step through deeper. 3 rounds per side.'+LR),SX('st_crab',[60],'3 holds of 20s. Squeeze glutes, push the chest up and back, shoulders away from ears.'),SX('st_thread',[45,45],'Slide an inch farther on each exhale. Finish with 3 slow reach-throughs.'+LR),SX('st_chin',[30],'6 reps, 5s each. Draw the chin straight back.'),SX('st_neck',[45,45],'Contract-relax: push your head gently into your hand 5s, relax and let it sink. 2–3 rounds.'+LR),RK()]},
+ {id:'rswed',folder:'fstr',day:3,name:'Wed · Deep Hip Rotators',note:'',items:[BR(),SX('fr_glute',[45,45],'Ankle over opposite knee, lean into the glute; pause 20–30s on tender spots.'+LR),SX('st_fig4',[45,45],'Contract-relax: push the knee into your hand 5s, exhale, pull the thigh closer. 3 rounds.'+LR),SX('st_pigeon',[75,75],'Long hold. Start propped on your hands, then walk down to forearms as the hip lets go.'+LR),SX('st_9090',[45,45],'Active: 5 slow lift-offs of the back knee, then hinge over the front shin and hold.'+LR),RK()]},
+ {id:'rsthu',folder:'fstr',day:4,name:'Thu · Hamstrings & Hip Flexors',note:'',items:[BR(),SX('st_ham',[60,60],'Contract-relax: press the heel into the band 5s, exhale, pull 1–2 inches deeper. 3–4 rounds. Opposite leg stays flat; don\'t grip with the hip flexors.'+LR),SX('st_wgs',[45,45],'Dynamic: 4 slow reps, pausing 5s at the top of each rotation, then a 15s hold.'+LR),SX('st_couch',[90,90],'Tuck the pelvis and squeeze the back-leg glute for 30s, then reach the same-side arm overhead and lean away.'+LR),RK()]},
+ {id:'rsfri',folder:'fstr',day:5,name:'Fri · Spine & Upper Back',note:'',items:[BR(),SX('st_catcow',[60],'Segment by segment: start the curl at the tailbone, finish at the head. 6–8 slow reps.'),SX('st_thread',[45,45],'Slide an inch farther on each exhale.'+LR),SX('st_levator',[45,45],'Nose toward armpit. Contract-relax: push your head gently into your hand 5s, relax deeper. 2–3 rounds.'+LR),SX('st_chin',[30],'6 reps, 5s each.'),SX('st_child',[90],'Walk both hands to one side for 30s, then the other, then centre. Sink hips to heels on each exhale.'),RK()]},
+ {id:'rssat',folder:'fstr',day:6,name:'Sat · Release (Roller & Ball)',note:'Soft-tissue day. Pressure should feel like a 6/10, never sharp.',items:[BR(),SX('fr_glute',[45,45],LR.trim()),SX('fr_add',[45,45],LR.trim()),SX('lb_pf',[45,45],'Sit on the ball on tender spots around the sit bone and glute. Hold 30s and breathe into them.'+LR),SX('st_butterfly',[120],'Long hold. Let gravity open the knees; belly breathe.'),RK()]},
+ {id:'rssun',folder:'fstr',day:0,name:'Sun · Full Reset',note:'Slow day: longest breathing of the week.',items:[SX('st_breath',[180],'10–12 slow breaths: inhale 4s low into the belly, exhale 6s.'),SX('st_happy',[90],'Rock gently side to side.'),SX('st_squat',[120],'Bodyweight today. Heels down, elbows press knees out, breathe deep.'),SX('st_child',[90],'Knees wide, hips to heels, forehead down.'),RK()]},
+ {id:'rsbusy',folder:'fstr',day:null,name:'Busy Day Minimum (6 min)',note:'For days when 10 minutes is not happening.',items:[SX('st_breath',[120],''),SX('st_squat',[120],'Bodyweight.'),SX('st_happy',[60],''),RK()]}
+]}
 const estMin=r=>Math.max(1,Math.round(r.items.reduce((a,it)=>a+it.sets.reduce((b,x)=>b+(x.d||0)+8,0),0)/60));
 function blank(){return{v:1,profile:{name:'Fouad Nakhla',user:'fnakhla12'},set:{unit:'lb',bar:45,wake:true,sound:true,ui:'pulse',uiChosen:false},customEx:{},
- folders:[{id:'fvar',name:'Variety Plan',open:true},{id:'f15',name:'15-Min Daily Plan',open:false},{id:'f25',name:'2025 Training Plan',open:false}],routines:[...planVar(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25()],active:null,history:[],measures:[]}}
+ folders:[{id:'fvar',name:'Variety Plan',open:true},{id:'fstr',name:'Daily Stretch (10 min)',kind:'stretch',open:true},{id:'f15',name:'15-Min Daily Plan',open:false},{id:'f25',name:'2025 Training Plan',open:false}],routines:[...planVar(),...planStretch(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25()],active:null,history:[],measures:[]}}
 
 /* ================= state ================= */
 const LS='lift15.app.v1';
@@ -609,6 +632,8 @@ if(!S||!S.routines)S=blank();
 S=Object.assign(blank(),S);S.set=Object.assign(blank().set,S.set);
 if(!S.set.varDone&&!S.folders.some(f=>f.id==='fvar')){const pv=planVar(),days=new Set(pv.map(r=>r.day));S.routines.forEach(r=>{const f=S.folders.find(x=>x.id===r.folder);if(!(f&&f.kind==='stretch')&&days.has(r.day))r.day=null});S.routines.unshift(...pv);S.folders.unshift({id:'fvar',name:'Variety Plan',open:true});const f15=S.folders.find(f=>f.id==='f15');if(f15)f15.open=false}
 S.set.varDone=true;
+if(!S.set.strDone&&!S.folders.some(f=>f.id==='fstr')){const i=S.routines.findIndex(r=>r.folder==='fvar');S.routines.splice(i<0?0:i+7,0,...planStretch());const fi=S.folders.findIndex(f=>f.id==='fvar');S.folders.splice(fi+1,0,{id:'fstr',name:'Daily Stretch (10 min)',kind:'stretch',open:true})}
+S.set.strDone=true;
 let saveT=null;
 function saveNow(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Storage is full. Export a backup in Settings.')}}
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
@@ -1242,7 +1267,7 @@ document.addEventListener('click',ev=>{
   case'tog':S.set[d.k]=!S.set[d.k];save();render();break;
   case'setui':S.set.ui=d.v;S.set.uiChosen=true;applyUI();saveNow();document.querySelectorAll('.uip').forEach(x=>{x.classList.toggle('on',x.dataset.v===d.v);x.setAttribute('aria-pressed',x.dataset.v===d.v)});if(!ui.sheet)render();break;
   case'exportb':exportBackup();break;
-  case'resetplan':confirmS('Restore original routines?','The built-in folders go back to the original plans. Your own routines and history stay.','Restore',()=>{const ids=new Set(['fvar','f15','f25']);S.routines=S.routines.filter(r=>!ids.has(r.folder)&&!/^(r15|r25|rv(mon|tue|wed|thu|fri|sat|sun)$)/.test(r.id));const own=new Set(S.routines.filter(r=>!isStrR(r)).map(r=>r.day).filter(d=>d!=null));S.routines.unshift(...planVar().map(r=>own.has(r.day)?Object.assign(r,{day:null}):r),...plan15().map(r=>Object.assign(r,{day:null})),...plan25());for(const f of blank().folders)if(!S.folders.some(x=>x.id===f.id))S.folders.push(f);save();render();toast('Routines restored')});break;
+  case'resetplan':confirmS('Restore original routines?','The built-in folders go back to the original plans. Your own routines and history stay.','Restore',()=>{const ids=new Set(['fvar','fstr','f15','f25']);S.routines=S.routines.filter(r=>!ids.has(r.folder)&&!/^(r15|r25|r[vs](mon|tue|wed|thu|fri|sat|sun|busy)$)/.test(r.id));const own=new Set(S.routines.filter(r=>!isStrR(r)).map(r=>r.day).filter(d=>d!=null)),ownS=new Set(S.routines.filter(r=>isStrR(r)).map(r=>r.day).filter(d=>d!=null));S.routines.unshift(...planVar().map(r=>own.has(r.day)?Object.assign(r,{day:null}):r),...planStretch().map(r=>ownS.has(r.day)?Object.assign(r,{day:null}):r),...plan15().map(r=>Object.assign(r,{day:null})),...plan25());for(const f of blank().folders){const x=S.folders.find(y=>y.id===f.id);if(!x)S.folders.push(f);else if(f.kind)x.kind=f.kind}save();render();toast('Routines restored')});break;
   case'erase':confirmS('Erase everything?','All workouts, routines and measures on this phone will be deleted. Export a backup first if you might want them.','Erase all data',()=>{S=blank();saveNow();ui.stack=[];ui.tab='home';render()},1);break;
  }
 });
