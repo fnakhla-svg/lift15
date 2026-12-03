@@ -628,6 +628,7 @@ function blank(){return{v:1,profile:{name:'Fouad Nakhla',user:'fnakhla12'},set:{
 const LS='lift15.app.v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
+function prep(x){S=x;
 if(!S||!S.routines)S=blank();
 S=Object.assign(blank(),S);S.set=Object.assign(blank().set,S.set);
 if(!S.set.varDone&&!S.folders.some(f=>f.id==='fvar')){const pv=planVar(),days=new Set(pv.map(r=>r.day));S.routines.forEach(r=>{const f=S.folders.find(x=>x.id===r.folder);if(!(f&&f.kind==='stretch')&&days.has(r.day))r.day=null});S.routines.unshift(...pv);S.folders.unshift({id:'fvar',name:'Variety Plan',open:true});const f15=S.folders.find(f=>f.id==='f15');if(f15)f15.open=false}
@@ -640,9 +641,31 @@ if(!S.set.strDone&&!S.folders.some(f=>f.id==='fstr')){const i=S.routines.findInd
 S.set.strDone=true;
 if((S.set.strV||1)<2){const ps=planStretch(),ids=new Set(ps.map(r=>r.id));if(S.routines.some(r=>ids.has(r.id))){S.routines=S.routines.map(r=>ids.has(r.id)?ps.find(x=>x.id===r.id):r)}const f=S.folders.find(x=>x.id==='fstr');if(f&&/^Daily Stretch \(10 min\)$/.test(f.name))f.name='Daily Stretch'}
 S.set.strV=2;
-let saveT=null;
-function saveNow(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Storage is full. Export a backup in Settings.')}}
+}
+prep(S);
+const IDB={p:null,
+ open(){return this.p||(this.p=new Promise((res,rej)=>{try{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('lift15',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))}catch(e){rej(e)}}))},
+ async get(k){const db=await this.open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+ async set(k,v){const db=await this.open();return new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)})}};
+let saveT=null,ready=false,pending=false,idbOK=false;
+function saveNow(){
+ if(!ready){pending=true;return}
+ S.mod=Date.now();
+ const json=JSON.stringify(S);
+ const toLS=()=>{try{localStorage.setItem(LS,json);return true}catch(e){return false}};
+ if(idbOK){IDB.set('state',JSON.parse(json)).then(()=>{if(!toLS()){try{localStorage.removeItem(LS)}catch(e){}}}).catch(()=>{idbOK=false;if(!toLS())toast('Storage is full. Export a backup in Settings.')})}
+ else if(!toLS())toast('Storage is full. Export a backup in Settings.');
+}
 function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250)}
+async function bootStorage(){
+ try{
+  const d=await IDB.get('state');idbOK=true;
+  if(d&&d.routines&&(d.mod||0)>(S.mod||0)){prep(d);recomputePRs();applyUI();render()}
+  ready=true;
+  if(!d||pending||(S.mod||0)>(d.mod||0))saveNow();
+ }catch(e){idbOK=false;ready=true;if(pending)saveNow()}
+ pending=false;
+}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const ui={tab:'home',stack:[],logOpen:false,sheet:false,after:null,silent:0,acts:[],homeDay:null,feedN:15,pM:'dur',pR:12,stR:30,lastKey:'',rest:null,restDone:0,picker:null};
 const U=()=>S.set.unit;
@@ -777,6 +800,15 @@ function vWorkout(){
  ${fol}${loose.length?`<div class="fold"><button>${IC.tri}My Routines (${loose.length})</button></div>${loose.map(rcardHTML).join('')}`:''}</main>`;
 }
 const rcardHTML=r=>`<article class="rcard"><div class="rowsb"><button class="rtitle" data-act="ropen" data-r="${esc(r.id)}"><h3>${esc(r.name)}</h3></button><button class="ib" style="margin:-10px -10px 0 0" data-act="rmenu" data-r="${esc(r.id)}" aria-label="Routine options">${IC.dots}</button></div><button class="rexb" data-act="ropen" data-r="${esc(r.id)}"><p class="rex">${esc(r.items.map(i=>EXd(i.ex).n).join(', '))||'No exercises yet'}</p></button><button class="bb" data-act="startr" data-r="${esc(r.id)}">Start Routine</button></article>`;
+function profData(range,metric){
+ if(range!=='all')return weekData(range,metric);
+ const th=trainH();if(!th.length)return weekData(12,metric);
+ const first=Math.min(...th.map(w=>w.start)),weeks=Math.ceil((sunday(Date.now())-sunday(first))/(7*864e5))+1;
+ if(weeks<=52)return weekData(Math.max(weeks,4),metric);
+ const out=[],f=new Date(first),now=new Date();let y=f.getFullYear(),m=f.getMonth();
+ while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){const s0=new Date(y,m,1).getTime(),e0=new Date(y,m+1,1).getTime();let v=0;for(const w of th)if(w.start>=s0&&w.start<e0)v+=metric==='dur'?(w.end-w.start)/36e5:metric==='vol'?conv(volOf(w),w.unit,U()):repsOf(w);out.push({l:new Date(y,m,1).toLocaleDateString('en-US',{month:'short',year:'2-digit'}),v});m++;if(m>11){m=0;y++}}
+ return out;
+}
 function weekData(n,metric){
  const out=[],now=sunday(Date.now());
  for(let k=n-1;k>=0;k--){const s=sunday(now-k*7*864e5+3600e3),e=s+7*864e5;let v=0;for(const w of trainH())if(w.start>=s&&w.start<e)v+=metric==='dur'?(w.end-w.start)/36e5:metric==='vol'?conv(volOf(w),w.unit,U()):repsOf(w);out.push({l:new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}),v})}
@@ -784,8 +816,8 @@ function weekData(n,metric){
 }
 function vProfile(){
  const h=hist(),wkHrs=weekData(1,'dur')[0].v;
- CH.prof={type:'bar',data:weekData(ui.pR,ui.pM),fmt:v=>ui.pM==='dur'?(Math.round(v*10)/10)+' hrs':ui.pM==='vol'?(v>=1000?Math.round(v/1000)+'k':Math.round(v)):Math.round(v)};
- const rng={12:'Last 3 months',26:'Last 6 months',52:'Last 12 months'}[ui.pR];
+ CH.prof={type:'bar',data:profData(ui.pR,ui.pM),fmt:v=>ui.pM==='dur'?(Math.round(v*10)/10)+' hrs':ui.pM==='vol'?(v>=1000?Math.round(v/1000)+'k':Math.round(v)):Math.round(v)};
+ const rng={12:'Last 3 months',26:'Last 6 months',52:'Last 12 months',all:'All time'}[ui.pR];
  return hdrTab(S.profile.user,`<button class="ib" data-act="go" data-s="settings" aria-label="Settings">${IC.gear}</button>`)+`<main class="scr">
  <div class="prof"><span class="av">${esc((S.profile.name||'?')[0].toUpperCase())}</span><div style="flex:1"><h2>${esc(S.profile.name)}</h2><div class="pstats"><div><span>Workouts</span><b>${trainH().length}</b></div><div><span>Day streak</span><b>${dayStreak(logged())}</b></div><div><span>Wk streak</span><b>${weekStreak()}</b></div></div></div></div>
  <div class="chh"><h3>${Math.round(wkHrs*10)/10} hours <small>this week</small></h3><button class="tb" data-act="prange">${rng} ▾</button></div>
@@ -802,7 +834,7 @@ const V={};
 V.calendar=()=>{
  const set=new Map();for(const w of hist())if(isTrain(w)&&!set.has(dkey(w.start)))set.set(dkey(w.start),w);
  const now=new Date(),first=S.history.length?new Date(Math.min(...S.history.map(w=>w.start))):now;
- let y=first.getFullYear(),m=first.getMonth();const lim=new Date(now.getFullYear(),now.getMonth()-11,1);if(new Date(y,m,1)<lim){y=lim.getFullYear();m=lim.getMonth()}
+ let y=first.getFullYear(),m=first.getMonth();
  if(new Date(y,m,1)>new Date(now.getFullYear(),now.getMonth()-2,1)){const d=new Date(now.getFullYear(),now.getMonth()-2,1);y=d.getFullYear();m=d.getMonth()}
  let out='';const tk=dkey(now);
  while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){
@@ -815,12 +847,12 @@ V.calendar=()=>{
  return hdrSub('Calendar')+`<div class="calhd"><div class="calst"><div>${IC.flame}${weekStreak()} week streak</div><div>${IC.moon}${restDays()} rest day${restDays()===1?'':'s'}</div></div><div class="wkh">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}</div></div><main class="scr" style="padding-top:0">${out}</main>`;
 };
 V.stats=()=>{
- const from=Date.now()-ui.stR*864e5,ws=trainH().filter(w=>w.start>=from);
+ const from=ui.stR==='all'?0:Date.now()-ui.stR*864e5,ws=trainH().filter(w=>w.start>=from);
  const dur=ws.reduce((a,w)=>a+(w.end-w.start),0),vol=ws.reduce((a,w)=>a+conv(volOf(w),w.unit,U()),0),sets=ws.reduce((a,w)=>a+w.ex.reduce((b,e)=>b+setsN(e).length,0),0),reps=ws.reduce((a,w)=>a+repsOf(w),0);
  const mus={},freq={};for(const w of ws)for(const e of w.ex){const m=EXd(e.ex).m;mus[m]=(mus[m]||0)+setsN(e).length;freq[e.ex]=(freq[e.ex]||0)+1}
  const ml=Object.entries(mus).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),mx=ml.length?ml[0][1]:1;
  const fl=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
- return hdrSub('Statistics')+`<main class="scr"><div class="pills" style="margin-top:0">${[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 3 months'],[365,'Last year']].map(([d,l])=>`<button class="pill2${ui.stR===d?' on':''}" data-act="str" data-r="${d}">${l}</button>`).join('')}</div>
+ return hdrSub('Statistics')+`<main class="scr"><div class="pills" style="margin-top:0">${[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 3 months'],[365,'Last year'],['all','All time']].map(([d,l])=>`<button class="pill2${ui.stR===d?' on':''}" data-act="str" data-r="${d}">${l}</button>`).join('')}</div>
  <div class="sgrid mt"><div><span>Workouts</span><b>${ws.length}</b></div><div><span>Duration</span><b>${fmtDur(dur)}</b></div><div><span>Volume</span><b>${fmtN(vol)} ${U()}s</b></div><div><span>Sets · Reps</span><b>${fmtN(sets)} · ${fmtN(reps)}</b></div></div>
  <div class="sec">Sets per muscle group</div>${ml.length?`<div class="bars">${ml.map(([m,v])=>`<div class="br"><span>${esc(m)}</span><span><i style="width:${Math.max(4,v/mx*100)}%"></i></span><span>${v}</span></div>`).join('')}</div>`:'<p class="mute">No workouts in this period.</p>'}
  ${fl.length?`<div class="sec">Most frequent exercises</div>${fl.map(([id,n])=>`<button class="lrow" data-act="exopen" data-ex="${esc(id)}">${thumb(id)}<div><b>${esc(EXd(id).n)}</b><span class="mute sm">${n} workout${n===1?'':'s'}</span></div></button>`).join('')}`:''}</main>`;
@@ -916,13 +948,13 @@ function rvSets(it){
 }
 V.routine=top=>{
  const r=routine(top.id);if(!r)return hdrSub('Routine')+'<main class="scr"><p class="mute">This routine was deleted.</p></main>';
- const wk=ui.rR||12,from=Date.now()-wk*7*864e5,m=ui.rM||'vol';
+ const wk=ui.rR||12,from=wk==='all'?0:Date.now()-wk*7*864e5,m=ui.rM||'vol';
  const ses=S.history.filter(w=>w.rid===r.id&&w.start>=from).sort((a,b)=>a.start-b.start);
  const val=w=>m==='vol'?conv(volOf(w),w.unit,U()):m==='reps'?repsOf(w):(w.end-w.start)/60000;
  const unitL=m==='vol'?' '+U()+'s':m==='reps'?' reps':' min';
  const fmtV=v=>m==='vol'&&v>=10000?(Math.round(v/100)/10)+'k':fmtN(v);
  CH.rt={type:'line',data:ses.map(w=>({t:w.start,v:val(w)})),fmt:v=>v>=1000?(Math.round(v/100)/10)+'k':fmtN(v)};
- const last=ses[ses.length-1],rng={12:'Last 3 months',26:'Last 6 months',52:'Last 12 months'}[wk];
+ const last=ses[ses.length-1],rng={12:'Last 3 months',26:'Last 6 months',52:'Last 12 months',all:'All time'}[wk];
  return hdrSub('Routine',`<button class="ib" data-act="rmenu" data-r="${esc(r.id)}" aria-label="Routine options">${IC.dots}</button>`)+`<main class="scr">
  <div class="rvh"><h2>${esc(r.name)}</h2><p class="mute">Created by ${esc(S.profile.user)}${r.day!=null?' · '+DAYS[r.day]+'s':''}</p></div>
  ${S.active&&S.active.rid===r.id?`<button class="bb" data-act="resume">Resume Workout</button>`:`<button class="bb" data-act="startr" data-r="${esc(r.id)}">Start Routine</button><button class="lnk" data-act="startmin" data-r="${esc(r.id)}">Bad day? Do the 1-set minimum</button>`}
@@ -1224,8 +1256,8 @@ document.addEventListener('click',ev=>{
   case'exopen':push({s:'exercise',ex:d.ex});break;
   case'exm':{const t=ui.stack[ui.stack.length-1];t.m=d.m;render();break}
   case'pm':ui.pM=d.m;render();break;
-  case'prange':menu('Range',[[ 'Last 3 months','',()=>{ui.pR=12;render()}],['Last 6 months','',()=>{ui.pR=26;render()}],['Last 12 months','',()=>{ui.pR=52;render()}]]);break;
-  case'str':ui.stR=+d.r;render();break;
+  case'prange':menu('Range',[[ 'Last 3 months','',()=>{ui.pR=12;render()}],['Last 6 months','',()=>{ui.pR=26;render()}],['Last 12 months','',()=>{ui.pR=52;render()}],['All time','',()=>{ui.pR='all';render()}]]);break;
+  case'str':ui.stR=d.r==='all'?'all':+d.r;render();break;
   case'fold':{const f=S.folders.find(x=>x.id===d.f);if(f){f.open=!f.open;save();render()}break}
   case'foldmenu':{const f=S.folders.find(x=>x.id===d.f);menu(f.name,[['Add routine to this folder','',()=>openEditor({id:uid('r'),folder:f.id,day:null,name:'',note:'',items:[]},true)],['Rename folder','',()=>sheet('Rename folder','<input class="inp" data-v="n" value="'+esc(f.name)+'">',[['Save','bb',v=>{f.name=(v.n||'').trim()||f.name;save();render()}],['Cancel','gb']])],['Delete folder','red',()=>confirmS('Delete folder?','Its routines move to My Routines.','Delete',()=>{S.folders=S.folders.filter(x=>x!==f);S.routines.forEach(r=>{if(r.folder===f.id)r.folder=null});save();render()},1)]]);break}
   case'newf':sheet('New folder','<input class="inp" data-v="n" placeholder="Folder name">',[['Create','bb',v=>{const n=(v.n||'').trim();if(n){S.folders.push({id:uid('f'),name:n,open:true});save();render()}}],['Cancel','gb']]);break;
@@ -1259,7 +1291,7 @@ document.addEventListener('click',ev=>{
   case'ropen':push({s:'routine',id:d.r});break;
   case'redit':{const r=routine(d.r);if(r)openEditor(r,false);break}
   case'rm2':ui.rM=d.m;render();break;
-  case'rrange':menu('Range',[['Last 3 months','',()=>{ui.rR=12;render()}],['Last 6 months','',()=>{ui.rR=26;render()}],['Last 12 months','',()=>{ui.rR=52;render()}]]);break;
+  case'rrange':menu('Range',[['Last 3 months','',()=>{ui.rR=12;render()}],['Last 6 months','',()=>{ui.rR=26;render()}],['Last 12 months','',()=>{ui.rR=52;render()}],['All time','',()=>{ui.rR='all';render()}]]);break;
   case'edrt':{const it=ui.stack[ui.stack.length-1].draft.items[i];restMenu(it.rest,v=>{it.rest=v;render()});break}
   case'edmenu':{const its=ui.stack[ui.stack.length-1].draft.items;menu(EXd(its[i].ex).n,[['Replace Exercise','',()=>openPicker('edrep',i)],['Move Up','',()=>{if(i>0){[its[i-1],its[i]]=[its[i],its[i-1]];render()}}],['Move Down','',()=>{if(i<its.length-1){[its[i+1],its[i]]=[its[i],its[i+1]];render()}}],['Remove Exercise','red',()=>{its.splice(i,1);render()}]]);break}
   /* detail */
@@ -1293,14 +1325,14 @@ document.addEventListener('change',ev=>{
  const t=ev.target;if(t.type!=='file'||!t.files||!t.files[0])return;const f=t.files[0],kind=t.dataset.file;t.value='';
  if(kind==='hevy')readFile(f,txt=>{try{const r=importHevy(txt);render();sheet('Import complete',`<p class="shb">Added ${r.added} workout${r.added===1?'':'s'}${r.total>r.added?` (${r.total-r.added} were already here)`:''}. “Previous” values, records and charts now include your Hevy history.</p>`,[['Done','bb']])}catch(e){sheet("Couldn't import",`<p class="shb">That file doesn't look like a Hevy workout export (CSV). In Hevy use Export Workouts, not Export Measurements.</p>`,[['OK','bb']])}});
  if(kind==='pack')readFile(f,txt=>{try{const r=importPack(JSON.parse(txt));render();sheet('Pack added',`<p class="shb">“${esc(r.name)}” is in your Workout tab with ${r.n} routine${r.n===1?'':'s'}.${r.days?' Its daily routines now show on Home.':''}</p>`,[['Done','bb']])}catch(e){sheet("Couldn't import",'<p class="shb">That file isn\'t a Lift15 routine pack.</p>',[['OK','bb']])}});
- if(kind==='backup')readFile(f,txt=>{try{const j=JSON.parse(txt);if(j.app!=='lift15'||!j.data||!j.data.routines)throw 0;confirmS('Restore this backup?',`It has ${j.data.history.length} workouts from ${dLong(j.exported)}. Everything currently on this phone will be replaced.`,'Restore',()=>{S=Object.assign(blank(),j.data);S.set=Object.assign(blank().set,S.set);recomputePRs();saveNow();ui.stack=[];render();toast('Backup restored')},1)}catch(e){toast("That isn't a Lift15 backup file.")}});
+ if(kind==='backup')readFile(f,txt=>{try{const j=JSON.parse(txt);if(j.app!=='lift15'||!j.data||!j.data.routines)throw 0;confirmS('Restore this backup?',`It has ${j.data.history.length} workouts from ${dLong(j.exported)}. Everything currently on this phone will be replaced.`,'Restore',()=>{prep(j.data);recomputePRs();saveNow();ui.stack=[];render();toast('Backup restored')},1)}catch(e){toast("That isn't a Lift15 backup file.")}});
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.sheet)closeSheet()});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(curKey()==='tab:home')render()});
 addEventListener('appinstalled',()=>{installEvt=null;toast('Lift15 installed');render()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 applyUI();recomputePRs();render();
-if(!S.set.uiChosen){S.set.uiChosen=true;saveNow();setTimeout(()=>sheet('Pick your look',`<p class="shb" style="margin-bottom:12px">Same app, same data. Switch any time in Profile → Settings.</p>${uiPicker()}`,[['Use this look','bb',()=>render()]]),250)}
+bootStorage().then(()=>{if(!S.set.uiChosen){S.set.uiChosen=true;saveNow();setTimeout(()=>sheet('Pick your look',`<p class="shb" style="margin-bottom:12px">Same app, same data. Switch any time in Profile → Settings.</p>${uiPicker()}`,[['Use this look','bb',()=>render()]]),250)}});
 window.__lift15={get S(){return S},importHevy,importPack,render,applyUI};
 }
 </script>
