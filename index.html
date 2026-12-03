@@ -597,13 +597,13 @@ function plan25(){return[
  {id:'r25lb',folder:'f25',day:null,name:'Lower B – Deadlift',note:'',items:[X('deadlift',150,[Wu(5,110),...Ns(3,'4-6',175)],BRACE+' When all 3 sets hit 6, add 10 lb.'),X('rev_lunge',90,Ns(3,'8-10',50),'Goblet hold. Reps are per leg.'),X('hip_thrust',90,Ns(3,'8-12',120),'Pause 1 sec at the top.'),X('goblet',90,Ns(3,'10-12',60)),X('farmers',90,[0,1,2].map(()=>({t:'N',w:110,dist:40})),'80–90 lb dumbbell in each hand. Tall posture, quick steps.'),STRETCH()]}
 ]}
 function planVar(){return[
- {id:'rvmon',folder:'fvar',day:1,name:'Mon · Squat',note:'Barbell first, then one move to the dumbbell/cable room. Main lift: add 5 lb when every set feels like it had 2 reps left.',items:[X('squat',120,[...RAMP(),...Ns(3,5,160)]),X('bss',75,Ns(2,'8-12',50),'Reps are per leg.'),X('calf',60,Ns(2,'10-15',50),'Full stretch at the bottom, 1-sec pause.')]},
- {id:'rvtue',folder:'fvar',day:2,name:'Tue · Push',note:'Accessories: start at the bottom of the rep range; when every set hits the top, add weight.',items:[X('bench',120,[...RAMP(),...Ns(3,5,160)]),X('incline_db',75,Ns(2,'8-12',65)),X('sa_pushdown',60,Ns(3,'10-15'),'Reps are per arm. Do all reps on one arm, then switch.')]},
- {id:'rvwed',folder:'fvar',day:3,name:'Wed · Pull',note:'',items:[X('chin',120,Ns(3,'3-5'),'Add weight once 5 clean reps feel easy.'),X('cs_row',75,Ns(3,'8-12',40)),X('hammer',60,Ns(3,'8-12',30))]},
- {id:'rvthu',folder:'fvar',day:4,name:'Thu · Hinge',note:'Add 10 lb to deadlifts when both sets feel smooth.',items:[X('deadlift',120,[...RAMPD(),...Ns(2,3,180)]),X('hip_thrust',75,Ns(2,'8-12',120),'Pause 1 sec at the top.'),X('ham_curl',60,Ns(2,'8-12',20))]},
- {id:'rvfri',folder:'fvar',day:5,name:'Fri · Shoulders',note:'',items:[X('ohp',120,[...RAMPD(),...Ns(3,5,105)],'Back against the pad.'),X('lat_raise',60,Ns(3,'12-15',25),'Strict, no swinging.'),X('oh_ext',60,Ns(3,'10-15'),'Hits the long head of the triceps.')]},
- {id:'rvsat',folder:'fvar',day:6,name:'Sat · Upper Mix',note:'',items:[X('cg_bench',120,[...RAMPD(),...Ns(3,6)]),X('lat_pd',75,Ns(3,'8-12',100)),X('cable_curl',60,Ns(3,'10-12',50))]},
- {id:'rvsun',folder:'fvar',day:0,name:'Sun · Light',note:'Easy day, about 60% effort. Or swap it for Peloton zone 2.',items:[X('goblet',60,Ns(2,10,60)),X('pushup',60,Ns(2,'10-15'),'Stop 2 reps short of failure.'),X('face_pull',60,Ns(2,15,45)),X('stretch',0,[{t:'N',d:300}],COOL)]}
+ {id:'rvmon',folder:'fvar',day:1,name:'Mon · Squat',note:'One warm-up set (about 60%), then straight into working sets. Barbell first, then one move to the dumbbell/cable room. Main lift: add 5 lb when every set feels like it had 2 reps left.',items:[X('squat',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('bss',60,Ns(2,'8-12',50),'Reps are per leg. Switching legs is part of your rest.'),X('calf',45,Ns(3,'10-15',50),'Full stretch at the bottom, 1-sec pause.')]},
+ {id:'rvtue',folder:'fvar',day:2,name:'Tue · Push',note:'Accessories: start at the bottom of the rep range; when every set hits the top, add weight.',items:[X('bench',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('incline_db',60,Ns(2,'8-12',65)),X('sa_pushdown',30,Ns(3,'10-15'),'Reps are per arm. Do one arm, then the other; switching arms is your rest.')]},
+ {id:'rvwed',folder:'fvar',day:3,name:'Wed · Pull',note:'No warm-up set needed: the first chin-up set is bodyweight-light.',items:[X('chin',120,Ns(3,'3-5'),'Add weight once 5 clean reps feel easy.'),X('cs_row',60,Ns(3,'8-12',40)),X('hammer',45,Ns(3,'8-12',30))]},
+ {id:'rvthu',folder:'fvar',day:4,name:'Thu · Hinge',note:'Add 10 lb to deadlifts when all three sets feel smooth.',items:[X('deadlift',120,[Wu(3,null,.6),...Ns(3,3,180)]),X('hip_thrust',60,Ns(3,'8-12',120),'Pause 1 sec at the top.'),X('ham_curl',45,Ns(2,'8-12',20))]},
+ {id:'rvfri',folder:'fvar',day:5,name:'Fri · Shoulders',note:'',items:[X('ohp',120,[Wu(5,null,.6),...Ns(3,5,105)],'Back against the pad.'),X('lat_raise',45,Ns(3,'12-15',25),'Strict, no swinging.'),X('oh_ext',45,Ns(3,'10-15'),'Hits the long head of the triceps.')]},
+ {id:'rvsat',folder:'fvar',day:6,name:'Sat · Upper Mix',note:'',items:[X('cg_bench',120,[Wu(5,null,.6),...Ns(3,6)]),X('lat_pd',60,Ns(3,'8-12',100)),X('cable_curl',45,Ns(3,'10-12',50))]},
+ {id:'rvsun',folder:'fvar',day:0,name:'Sun · Light',note:'Easy day, about 60% effort. Or swap it for Peloton zone 2. Stretching lives in the Daily Stretch folder.',items:[X('goblet',60,Ns(3,10,60)),X('pushup',45,Ns(3,'10-15'),'Stop 2 reps short of failure.'),X('face_pull',45,Ns(3,15,45))]}
 ]}
 const T=(...secs)=>secs.map(d=>({t:'N',d}));
 const SX=(ex,secs,note)=>X(ex,0,T(...secs),note);
@@ -632,6 +632,8 @@ if(!S||!S.routines)S=blank();
 S=Object.assign(blank(),S);S.set=Object.assign(blank().set,S.set);
 if(!S.set.varDone&&!S.folders.some(f=>f.id==='fvar')){const pv=planVar(),days=new Set(pv.map(r=>r.day));S.routines.forEach(r=>{const f=S.folders.find(x=>x.id===r.folder);if(!(f&&f.kind==='stretch')&&days.has(r.day))r.day=null});S.routines.unshift(...pv);S.folders.unshift({id:'fvar',name:'Variety Plan',open:true});const f15=S.folders.find(f=>f.id==='f15');if(f15)f15.open=false}
 S.set.varDone=true;
+if((S.set.varV||1)<2){const pv=planVar(),ids=new Set(pv.map(r=>r.id));S.routines=S.routines.map(r=>{if(!ids.has(r.id))return r;const n=pv.find(x=>x.id===r.id);n.day=r.day;n.folder=r.folder;return n})}
+S.set.varV=2;
 if(!S.set.strDone&&!S.folders.some(f=>f.id==='fstr')){const i=S.routines.findIndex(r=>r.folder==='fvar');S.routines.splice(i<0?0:i+7,0,...planStretch());const fi=S.folders.findIndex(f=>f.id==='fvar');S.folders.splice(fi+1,0,{id:'fstr',name:'Daily Stretch',kind:'stretch',open:true})}
 S.set.strDone=true;
 if((S.set.strV||1)<2){const ps=planStretch(),ids=new Set(ps.map(r=>r.id));if(S.routines.some(r=>ids.has(r.id))){S.routines=S.routines.map(r=>ids.has(r.id)?ps.find(x=>x.id===r.id):r)}const f=S.folders.find(x=>x.id==='fstr');if(f&&/^Daily Stretch \(10 min\)$/.test(f.name))f.name='Daily Stretch'}
