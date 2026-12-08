@@ -552,7 +552,7 @@ const RAW={
  db_ohe:['Overhead Triceps Extension (Dumbbell)','wr','db','Triceps'],lat_raise:['Lateral Raise (Dumbbell)','wr','db','Shoulders'],
  bss:['Bulgarian Split Squat (Dumbbell)','wr','db','Quadriceps'],rev_lunge:['Reverse Lunge (Dumbbell)','wr','db','Quadriceps'],
  calf:['Standing Calf Raise (Dumbbell)','wr','db','Calves'],farmers:['Farmers Walk','carry','db','Full Body'],
- pushup:['Push Up','bw','bw','Chest'],dead_bug:['Dead Bug','bw','bw','Abdominals'],plank:['Plank','time','bw','Abdominals'],
+ pushup:['Push Up','bw','bw','Chest'],bss_bw:['Bulgarian Split Squat (Bodyweight)','bw','bw','Quadriceps'],inv_row:['Inverted Row','bw','bw','Upper Back'],sl_bridge:['Single Leg Glute Bridge','bw','bw','Glutes'],pike_pu:['Pike Push Up','bw','bw','Shoulders'],dead_bug:['Dead Bug','bw','bw','Abdominals'],plank:['Plank','time','bw','Abdominals'],
  stretch:['Stretching','time','other','Full Body'],cycling:['Cycling','time','other','Cardio'],
  st_breath:['Diaphragmatic Breathing','time','other','Mobility'],st_happy:['Happy Baby','time','bw','Mobility'],st_butterfly:['Supine Butterfly','time','bw','Mobility'],
  st_fig4:['Supine Figure-4 Stretch','time','bw','Mobility'],st_ham:['Band-Assisted Hamstring Stretch','time','bw','Mobility'],st_9090:['90/90 Hip Stretch','time','bw','Mobility'],
@@ -620,9 +620,17 @@ function planStretch(){return[
  {id:'rssun',folder:'fstr',day:0,name:'Sun · Full Reset',note:'Slow day: longest breathing of the week.',items:[SX('st_breath',[120],'10–12 slow breaths: inhale 4s low into the belly, exhale 6s.'),SX('st_9090',[90,90],'Active: 5 slow lift-offs of the back knee, then hinge over the front shin and hold.'+LR),SX('st_wgs',[90,90],'4 slow reps pausing 5s at the top of each rotation, then hold the deepest rotation.'+LR),SX('st_child',[90],'Knees wide, hips to heels, forehead down.'),RK()]},
  {id:'rsbusy',folder:'fstr',day:null,name:'Busy Day Minimum (6 min)',note:'For days when the full routine is not happening.',items:[SX('st_breath',[120],''),SX('st_squat',[120],'Bodyweight.'),SX('st_happy',[60],''),RK()]}
 ]}
+function planBW(){return[
+ {id:'rbw15',folder:'fbw',day:null,name:'Bodyweight · Full Body (15 min)',note:'No equipment: a floor, a sturdy couch or chair, and a sturdy table for rows. Make bodyweight feel heavy: 3-second lowering on every rep, stop 1–2 reps short of failure, and switch to the harder version once you hit the top of the range on every set.',items:[
+  X('bss_bw',45,Ns(2,'8-12'),'Rear foot on a couch or chair. 3s down, 1s pause at the bottom. Reps are per leg. Too easy? Hold a loaded backpack or pause 3s at the bottom.'),
+  X('pushup',45,Ns(3,'8-15'),'3s down, chest to the floor. Too easy? Feet up on the couch, then archer push-ups.'),
+  X('inv_row',45,Ns(3,'8-12'),'Lie under a sturdy table, grip the edge and pull your chest to it with your body straight. At home, use a barbell set low in the rack. Too easy? Feet up on a chair.'),
+  X('sl_bridge',30,Ns(2,'10-15'),'One foot planted, other leg up. Drive through the heel and squeeze 2s at the top. Reps are per leg. Too easy? Shoulders up on the couch.'),
+  X('pike_pu',45,Ns(2,'6-10'),'Hips high; lower the top of your head toward the floor between your hands. Too easy? Feet up on the couch.')]}
+]}
 const estMin=r=>Math.max(1,Math.round(r.items.reduce((a,it)=>a+it.sets.reduce((b,x)=>b+(x.d||0)+8,0),0)/60));
 function blank(){return{v:1,profile:{name:'Fouad Nakhla',user:'fnakhla12'},set:{unit:'lb',bar:45,wake:true,sound:true,ui:'pulse',uiChosen:false},customEx:{},
- folders:[{id:'fvar',name:'Variety Plan',open:true},{id:'fstr',name:'Daily Stretch',kind:'stretch',open:true},{id:'f15',name:'15-Min Daily Plan',open:false},{id:'f25',name:'2025 Training Plan',open:false}],routines:[...planVar(),...planStretch(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25()],active:null,history:[],measures:[]}}
+ folders:[{id:'fvar',name:'Variety Plan',open:true},{id:'fstr',name:'Daily Stretch',kind:'stretch',open:true},{id:'fbw',name:'Bodyweight',open:true},{id:'f15',name:'15-Min Daily Plan',open:false},{id:'f25',name:'2025 Training Plan',open:false}],routines:[...planVar(),...planStretch(),...planBW(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25()],active:null,history:[],measures:[]}}
 
 /* ================= state ================= */
 const LS='lift15.app.v1';
@@ -641,6 +649,8 @@ if(!S.set.strDone&&!S.folders.some(f=>f.id==='fstr')){const i=S.routines.findInd
 S.set.strDone=true;
 if((S.set.strV||1)<2){const ps=planStretch(),ids=new Set(ps.map(r=>r.id));if(S.routines.some(r=>ids.has(r.id))){S.routines=S.routines.map(r=>ids.has(r.id)?ps.find(x=>x.id===r.id):r)}const f=S.folders.find(x=>x.id==='fstr');if(f&&/^Daily Stretch \(10 min\)$/.test(f.name))f.name='Daily Stretch'}
 S.set.strV=2;
+if(!S.set.bwDone&&!S.folders.some(f=>f.id==='fbw')){const fi=S.folders.findIndex(f=>f.id==='fstr'),fj=fi<0?S.folders.findIndex(f=>f.id==='fvar'):fi;S.folders.splice(fj+1,0,{id:'fbw',name:'Bodyweight',open:true});if(!S.routines.some(r=>r.id==='rbw15'))S.routines.push(...planBW())}
+S.set.bwDone=true;
 }
 prep(S);
 const IDB={p:null,
@@ -1305,7 +1315,7 @@ document.addEventListener('click',ev=>{
   case'tog':S.set[d.k]=!S.set[d.k];save();render();break;
   case'setui':S.set.ui=d.v;S.set.uiChosen=true;applyUI();saveNow();document.querySelectorAll('.uip').forEach(x=>{x.classList.toggle('on',x.dataset.v===d.v);x.setAttribute('aria-pressed',x.dataset.v===d.v)});if(!ui.sheet)render();break;
   case'exportb':exportBackup();break;
-  case'resetplan':confirmS('Restore original routines?','The built-in folders go back to the original plans. Your own routines and history stay.','Restore',()=>{const ids=new Set(['fvar','fstr','f15','f25']);S.routines=S.routines.filter(r=>!ids.has(r.folder)&&!/^(r15|r25|r[vs](mon|tue|wed|thu|fri|sat|sun|busy)$)/.test(r.id));const own=new Set(S.routines.filter(r=>!isStrR(r)).map(r=>r.day).filter(d=>d!=null)),ownS=new Set(S.routines.filter(r=>isStrR(r)).map(r=>r.day).filter(d=>d!=null));S.routines.unshift(...planVar().map(r=>own.has(r.day)?Object.assign(r,{day:null}):r),...planStretch().map(r=>ownS.has(r.day)?Object.assign(r,{day:null}):r),...plan15().map(r=>Object.assign(r,{day:null})),...plan25());for(const f of blank().folders){const x=S.folders.find(y=>y.id===f.id);if(!x)S.folders.push(f);else if(f.kind)x.kind=f.kind}save();render();toast('Routines restored')});break;
+  case'resetplan':confirmS('Restore original routines?','The built-in folders go back to the original plans. Your own routines and history stay.','Restore',()=>{const ids=new Set(['fvar','fstr','fbw','f15','f25']);S.routines=S.routines.filter(r=>!ids.has(r.folder)&&!/^(r15|r25|rbw15|r[vs](mon|tue|wed|thu|fri|sat|sun|busy)$)/.test(r.id));const own=new Set(S.routines.filter(r=>!isStrR(r)).map(r=>r.day).filter(d=>d!=null)),ownS=new Set(S.routines.filter(r=>isStrR(r)).map(r=>r.day).filter(d=>d!=null));S.routines.unshift(...planVar().map(r=>own.has(r.day)?Object.assign(r,{day:null}):r),...planStretch().map(r=>ownS.has(r.day)?Object.assign(r,{day:null}):r),...planBW(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25());for(const f of blank().folders){const x=S.folders.find(y=>y.id===f.id);if(!x)S.folders.push(f);else if(f.kind)x.kind=f.kind}save();render();toast('Routines restored')});break;
   case'erase':confirmS('Erase everything?','All workouts, routines and measures on this phone will be deleted. Export a backup first if you might want them.','Erase all data',()=>{S=blank();saveNow();ui.stack=[];ui.tab='home';render()},1);break;
  }
 });
