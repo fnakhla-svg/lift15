@@ -584,7 +584,7 @@ const RAW={
  db_ohe:['Overhead Triceps Extension (Dumbbell)','wr','db','Triceps'],lat_raise:['Lateral Raise (Dumbbell)','wr','db','Shoulders'],
  bss:['Bulgarian Split Squat (Dumbbell)','wr','db','Quadriceps'],rev_lunge:['Reverse Lunge (Dumbbell)','wr','db','Quadriceps'],
  calf:['Standing Calf Raise (Dumbbell)','wr','db','Calves'],farmers:['Farmers Walk','carry','db','Full Body'],
- pushup:['Push Up','bw','bw','Chest'],bss_bw:['Bulgarian Split Squat (Bodyweight)','bw','bw','Quadriceps'],inv_row:['Inverted Row','bw','bw','Upper Back'],sl_bridge:['Single Leg Glute Bridge','bw','bw','Glutes'],pike_pu:['Pike Push Up','bw','bw','Shoulders'],cossack:['Cossack Squat','bw','bw','Quadriceps'],sl_calf:['Single Leg Calf Raise','bw','bw','Calves'],wall_sit:['Wall Sit','time','bw','Quadriceps'],bench_dip:['Bench Dip','bw','bw','Triceps'],diamond_pu:['Diamond Push Up','bw','bw','Triceps'],inv_row_uh:['Inverted Row (Underhand)','bw','bw','Biceps'],ytw:['Prone Y-T-W Raise','bw','bw','Shoulders'],superman:['Superman Hold','time','bw','Lower Back'],hollow:['Hollow Body Hold','time','bw','Abdominals'],sl_rdl_bw:['Single Leg Romanian Deadlift (Bodyweight)','bw','bw','Hamstrings'],slide_curl:['Sliding Leg Curl','bw','bw','Hamstrings'],rev_lunge_bw:['Reverse Lunge (Bodyweight)','bw','bw','Quadriceps'],side_plank:['Side Plank','time','bw','Abdominals'],step_up:['Step Up (Bodyweight)','bw','bw','Quadriceps'],archer_pu:['Archer Push Up','bw','bw','Chest'],hang_kr:['Hanging Knee Raise','bw','bw','Abdominals'],cable_crunch:['Cable Crunch','wr','cb','Abdominals'],pallof:['Pallof Press','wr','cb','Abdominals'],woodchop:['Cable Woodchop','wr','cb','Abdominals'],leg_raise:['Lying Leg Raise','bw','bw','Abdominals'],dead_bug:['Dead Bug','bw','bw','Abdominals'],plank:['Plank','time','bw','Abdominals'],
+ pushup:['Push Up','bw','bw','Chest'],bss_bw:['Bulgarian Split Squat (Bodyweight)','bw','bw','Quadriceps'],inv_row:['Inverted Row','bw','bw','Upper Back'],sl_bridge:['Single Leg Glute Bridge','bw','bw','Glutes'],pike_pu:['Pike Push Up','bw','bw','Shoulders'],cossack:['Cossack Squat','bw','bw','Quadriceps'],sl_calf:['Single Leg Calf Raise','bw','bw','Calves'],wall_sit:['Wall Sit','time','bw','Quadriceps'],bench_dip:['Bench Dip','bw','bw','Triceps'],diamond_pu:['Diamond Push Up','bw','bw','Triceps'],inv_row_uh:['Inverted Row (Underhand)','bw','bw','Biceps'],ytw:['Prone Y-T-W Raise','bw','bw','Shoulders'],superman:['Superman Hold','time','bw','Lower Back'],hollow:['Hollow Body Hold','time','bw','Abdominals'],sl_rdl_bw:['Single Leg Romanian Deadlift (Bodyweight)','bw','bw','Hamstrings'],slide_curl:['Sliding Leg Curl','bw','bw','Hamstrings'],rev_lunge_bw:['Reverse Lunge (Bodyweight)','bw','bw','Quadriceps'],side_plank:['Side Plank','time','bw','Abdominals'],step_up:['Step Up (Bodyweight)','bw','bw','Quadriceps'],archer_pu:['Archer Push Up','bw','bw','Chest'],hang_kr:['Hanging Knee Raise','bw','bw','Abdominals'],cable_crunch:['Cable Crunch','wr','cb','Abdominals'],pallof:['Pallof Press','wr','cb','Abdominals'],woodchop:['Cable Woodchop','wr','cb','Abdominals'],leg_raise:['Lying Leg Raise','bw','bw','Abdominals'],crunch:['Crunch','bw','bw','Abdominals'],crunch_hold:['Crunch Hold','time','bw','Abdominals'],v_up:['V Up','bw','bw','Abdominals'],heel_tap:['Heel Taps','bw','bw','Abdominals'],hang_lr:['Hanging Leg Raise','bw','bw','Abdominals'],rev_crunch:['Reverse Crunch','bw','bw','Abdominals'],bicycle:['Bicycle Crunch','bw','bw','Abdominals'],dead_bug:['Dead Bug','bw','bw','Abdominals'],plank:['Plank','time','bw','Abdominals'],
  stretch:['Stretching','time','other','Full Body'],cycling:['Cycling','time','other','Cardio'],
  st_breath:['Diaphragmatic Breathing','time','other','Mobility'],st_happy:['Happy Baby','time','bw','Mobility'],st_butterfly:['Supine Butterfly','time','bw','Mobility'],
  st_fig4:['Supine Figure-4 Stretch','time','bw','Mobility'],st_ham:['Band-Assisted Hamstring Stretch','time','bw','Mobility'],st_9090:['90/90 Hip Stretch','time','bw','Mobility'],
@@ -629,13 +629,13 @@ function plan25(){return[
  {id:'r25lb',folder:'f25',day:null,name:'Lower B – Deadlift',note:'',items:[X('deadlift',150,[Wu(5,110),...Ns(3,'4-6',175)],BRACE+' When all 3 sets hit 6, add 10 lb.'),X('rev_lunge',90,Ns(3,'8-10',50),'Goblet hold. Reps are per leg.'),X('hip_thrust',90,Ns(3,'8-12',120),'Pause 1 sec at the top.'),X('goblet',90,Ns(3,'10-12',60)),X('farmers',90,[0,1,2].map(()=>({t:'N',w:110,dist:40})),'80–90 lb dumbbell in each hand. Tall posture, quick steps.'),STRETCH()]}
 ]}
 const ABS={
- rvmon:()=>X('hang_kr',45,Ns(2,'10-15'),'Hang from the rack bar; bring knees to chest without swinging, 2s down. Too easy? Straight legs.'),
- rvtue:()=>X('cable_crunch',45,Ns(2,'12-15'),'Kneel facing the cable with the rope behind your head; crunch ribs toward hips. Hips stay still.'),
- rvwed:()=>X('pallof',45,Ns(2,'10-12'),'Stand side-on to the cable, handle at chest; press straight out and hold 2s without letting it twist you. Reps are per side.'),
- rvthu:()=>X('side_plank',15,Array.from({length:4},()=>({t:'N',d:30})),'Set 1 and 3 = left, 2 and 4 = right. Hips high.'),
- rvfri:()=>X('dead_bug',45,Ns(2,'8-10'),'Low back pressed into the floor; extend opposite arm and leg slowly, exhale fully. Reps are per side.'),
- rvsat:()=>X('woodchop',45,Ns(2,'10-12'),'Cable high to low across your body, rotate through the torso, arms long. Reps are per side.'),
- rvsun:()=>X('plank',30,Array.from({length:2},()=>({t:'N',d:45})),'Squeeze glutes and quads; pull elbows toward toes.')};
+ rvmon:()=>X('hang_kr',45,Ns(2,'10-15'),'Hang from the rack bar; bring knees to chest without swinging, 2s down.'),
+ rvtue:()=>X('crunch',45,Ns(2,'15-20'),'Hands at temples, ribs toward hips, 2s squeeze at the top. Low back stays down.'),
+ rvwed:()=>X('v_up',45,Ns(2,'8-12'),'Lift legs and torso together, reach for your toes, lower slowly. Too hard? Bend the knees (tuck-ups).'),
+ rvthu:()=>X('heel_tap',45,Ns(2,'20'),'Shoulders off the floor, knees bent; reach side to side to tap each heel. 20 = 10 per side.'),
+ rvfri:()=>X('crunch_hold',30,Array.from({length:2},()=>({t:'N',d:40})),'Crunch up and hold at the top, ribs pulled down, breathing slowly.'),
+ rvsat:()=>X('hang_lr',45,Ns(2,'8-12'),'Hang from the rack bar; raise straight legs to hip height or higher, no swinging. Too hard? Bend the knees.'),
+ rvsun:()=>X('rev_crunch',45,Ns(2,'12-15'),'Lying down, curl knees toward chest and lift the hips off the floor; lower slowly.')};
 function planVar(){return addAbs([
  {id:'rvmon',folder:'fvar',day:1,name:'Mon · Squat',note:'One warm-up set (about 60%), then straight into working sets. Barbell first, then one move to the dumbbell/cable room. Main lift: add 5 lb when every set feels like it had 2 reps left.',items:[X('squat',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('bss',60,Ns(2,'8-12',50),'Reps are per leg. Switching legs is part of your rest.'),X('calf',45,Ns(3,'10-15',50),'Full stretch at the bottom, 1-sec pause.')]},
  {id:'rvtue',folder:'fvar',day:2,name:'Tue · Push',note:'Accessories: start at the bottom of the rep range; when every set hits the top, add weight.',items:[X('bench',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('incline_db',60,Ns(2,'8-12',65)),X('sa_pushdown',30,Ns(3,'10-15'),'Reps are per arm. Do one arm, then the other; switching arms is your rest.')]},
@@ -673,7 +673,7 @@ function planBW(){const H=(n,sec)=>Array.from({length:n},()=>({t:'N',d:sec}));co
   X('pike_pu',60,Ns(3,'6-10'),'Hips high; lower the top of your head between your hands. Too easy? Feet up on the couch.'),
   X('bench_dip',45,Ns(3,'8-15'),'Hands on a sturdy chair, elbows straight back, lower until upper arms are parallel. Too easy? Feet up on another chair.'),
   X('diamond_pu',45,Ns(2,'6-12'),'Hands together under the chest, elbows tight. Triceps finisher.'),
-  X('plank',30,H(2,45),'Squeeze glutes and quads; pull elbows toward toes.')]},
+  X('crunch',45,Ns(2,'15-20'),'Hands at temples, ribs toward hips, 2s squeeze at the top.')]},
  {id:'rbw3',folder:'fbw',day:null,name:'BW 3 · Pull & Core',note:'Back, biceps and rear shoulders, then core.',items:[
   X('inv_row',60,Ns(4,'8-12'),'Under a sturdy table, overhand grip, pull your chest to the edge with your body straight. Too easy? Feet up on a chair.'),
   X('inv_row_uh',60,Ns(3,'8-12'),'Same row with palms facing you: hits the biceps. Squeeze 1s at the top.'),
@@ -685,12 +685,12 @@ function planBW(){const H=(n,sec)=>Array.from({length:n},()=>({t:'N',d:sec}));co
   X('sl_bridge',30,Ns(3,'10-15'),'Drive through the heel, squeeze 2s at the top. Reps are per leg. Too easy? Shoulders up on the couch.'),
   X('slide_curl',45,Ns(3,'6-10'),'Heels on a towel or socks on a smooth floor, hips up, curl the heels in and slide out slowly.'),
   X('rev_lunge_bw',45,Ns(2,'10-12'),'Step back, 3s down, back knee just off the floor. Reps are per leg.'),
-  X('side_plank',15,H(4,30),'Set 1 and 3 = left, 2 and 4 = right. Hips high, body straight.')]},
+  X('bicycle',45,Ns(2,'20'),'Slow and controlled: elbow toward the opposite knee, other leg long. 20 = 10 per side.')]},
  {id:'rbw5',folder:'fbw',day:null,name:'BW 5 · Full Body',note:'A bit of everything, harder variations.',items:[
   X('archer_pu',60,Ns(3,'6-10'),'Wide hands; lower toward one side, other arm straight. Alternate sides; reps are total. Too hard? Regular push-ups with a 3s descent.'),
   X('step_up',45,Ns(3,'8-12'),'Sturdy chair or step; drive through the top foot, no push from the back leg. Reps are per leg.'),
   X('inv_row',60,Ns(3,'8-12'),'Feet up on a chair if regular rows are easy.'),
-  X('hollow',30,H(2,30),'Low back pressed down.'),
+  X('v_up',45,Ns(2,'8-12'),'Lift legs and torso together, reach for your toes, lower slowly.'),
   X('plank',30,H(2,45),'Squeeze glutes and quads; pull elbows toward toes.')]}
 ]}
 const estMin=r=>Math.max(1,Math.round(r.items.reduce((a,it)=>a+it.sets.reduce((b,x)=>b+(x.d||0)+8,0),0)/60));
@@ -720,6 +720,10 @@ if((S.set.bwV||1)<2){const i=S.routines.findIndex(r=>r.id==='rbw15');if(i>=0)S.r
 S.set.bwV=2;
 if(!S.set.absV){for(const[id,mk]of Object.entries(ABS)){const r=S.routines.find(x=>x.id===id);if(!r)continue;const last=r.items[r.items.length-1];if(last&&EXd(last.ex).m==='Abdominals')continue;r.items.push(mk())}const b1=S.routines.find(x=>x.id==='rbw1');if(b1&&!b1.items.some(i=>i.ex==='leg_raise'))b1.items.push(planBW()[0].items.find(i=>i.ex==='leg_raise'))}
 S.set.absV=1;
+if(!S.set.absV2){const oldAb=new Set(['hang_kr','cable_crunch','pallof','side_plank','dead_bug','woodchop','plank']);for(const[id,mk]of Object.entries(ABS)){const r=S.routines.find(x=>x.id===id);if(!r)continue;const k=r.items.length-1;if(k>=0&&oldAb.has(r.items[k].ex))r.items[k]=mk()}
+ const bw=planBW(),sw=(rid,from,to)=>{const r=S.routines.find(x=>x.id===rid);if(!r)return;const k=r.items.findIndex(i=>i.ex===from);const n=bw.find(x=>x.id===rid).items.find(i=>i.ex===to);if(k>=0&&n)r.items[k]=n};
+ sw('rbw2','plank','crunch');sw('rbw4','side_plank','bicycle');sw('rbw5','hollow','v_up')}
+S.set.absV2=1;
 }
 prep(S);
 const IDB={p:null,
