@@ -213,6 +213,12 @@ textarea.inp{min-height:84px;resize:vertical}
 .pill2.on{background:var(--acc);color:var(--accInk)}
 /* calendar */
 .calhd{position:sticky;top:calc(env(safe-area-inset-top,0px) + 65px);z-index:5}
+.calseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.calseg button{min-height:40px;border-radius:10px;background:var(--card2);font-weight:600}
+.calseg .on{background:var(--acc);color:var(--accInk)}
+[data-ui=bold] .calseg button{border:2px solid #111;background:#fff}
+[data-ui=bold] .calseg .on{background:var(--acc)}
+html .cd .n.on.st{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--acc)}
 .calst{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:var(--card)}
 .calst div{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 4px;font-size:17px}
 .calst div+div{border-left:1px solid var(--line)}
@@ -767,6 +773,8 @@ const setCount=w=>w.ex.reduce((a,e)=>a+e.sets.length,0);
 const repsOf=w=>w.ex.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+(s.r||0),0),0);
 function dayStreak(set){const d=new Date();d.setHours(12,0,0,0);if(!set.has(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function weekStreak(){const wk=new Set(trainH().map(w=>sunday(w.start)));let t=sunday(Date.now());if(!wk.has(t))t-=7*864e5;let n=0;while(wk.has(t)){n++;t=sunday(t-3*864e5)}return n}
+function stretchStreak(){return dayStreak(stretchDays())}
+function stretchRest(){const sh=S.history.filter(w=>w.stretch);if(!sh.length)return null;return Math.max(0,daysBetween(Math.max(...sh.map(w=>w.start)),Date.now()))}
 function restDays(){const th=trainH();if(!th.length)return 0;const last=Math.max(...th.map(w=>w.start));return Math.max(0,daysBetween(last,Date.now()))}
 function prevSets(ex,rid,excl){
  let any=null;
@@ -845,14 +853,16 @@ function postHTML(w){
  return `<button class="post" data-act="detail" data-id="${esc(w.id)}">
  <div class="ph"><span class="av">${esc((S.profile.name||'?')[0].toUpperCase())}</span><div><b>${esc(S.profile.user)}</b><div class="mute sm">${rel(w.start)}</div></div></div>
  <h3>${esc(w.title)}</h3>
- <div class="pst"><div><span>Time</span><b>${fmtDur(w.end-w.start)}</b></div><div><span>Volume</span><b>${fmtN(volOf(w))} ${esc(w.unit)}s</b></div>${prs?`<div><span>Records</span><b>${IC.trophy}${prs}</b></div>`:''}</div>
+ <div class="pst"><div><span>Time</span><b>${fmtDur(w.end-w.start)}</b></div>${w.stretch?`<div><span>Stretches</span><b>${w.ex.length}</b></div><div><span>Holds</span><b>${setCount(w)}</b></div>`:`<div><span>Volume</span><b>${fmtN(volOf(w))} ${esc(w.unit)}s</b></div>`}${prs?`<div><span>Records</span><b>${IC.trophy}${prs}</b></div>`:''}</div>
  <div class="pex">${shown.map(e=>`<div class="pexr">${thumb(e.ex)}<span>${e.sets.length} set${e.sets.length===1?'':'s'} ${esc(EXd(e.ex).n)}</span></div>`).join('')}</div>
  ${ex.length>3?`<div class="more">See ${ex.length-3} more exercise${ex.length-3===1?'':'s'}</div>`:''}</button>`;
 }
 function feedHTML(){
- const h=hist();
- if(!h.length)return `<div class="empty">${IC.clip}<h3>No workouts yet</h3><p>Finish a workout and it shows up here.</p><button class="gb mt" data-act="go" data-s="settings">Import your Hevy history</button></div>`;
- return h.slice(0,ui.feedN).map(postHTML).join('')+(h.length>ui.feedN?`<button class="gb mt" data-act="feedmore">Show more</button>`:'');
+ const f=ui.feedF||'all',all=hist(),h=all.filter(w=>f==='all'||(f==='stretch'?w.stretch:!w.stretch));
+ const chips=`<div class="pills" style="margin:0 0 6px">${[['all','All'],['train','Workouts'],['stretch','Stretch']].map(([k,l])=>`<button class="pill2${f===k?' on':''}" data-act="feedf" data-f="${k}">${l}</button>`).join('')}</div>`;
+ if(!all.length)return `<div class="empty">${IC.clip}<h3>No sessions yet</h3><p>Finish a workout or stretch and it shows up here.</p><button class="gb mt" data-act="go" data-s="settings">Import your Hevy history</button></div>`;
+ if(!h.length)return chips+`<div class="empty"><h3>Nothing here yet</h3><p>${f==='stretch'?'Finish a stretch session and it shows up here.':'Finish a workout and it shows up here.'}</p></div>`;
+ return chips+h.slice(0,ui.feedN).map(postHTML).join('')+(h.length>ui.feedN?`<button class="gb mt" data-act="feedmore">Show more</button>`:'');
 }
 /* ----- tabs ----- */
 let installEvt=null;
@@ -873,7 +883,7 @@ function vHome(){
  if(sr){const sd=stretchDays(),doneS=sel===today&&sd.has(dkey(now));let ss=0;{const d=new Date();d.setHours(12,0,0,0);if(!sd.has(dkey(d)))d.setDate(d.getDate()-1);while(sd.has(dkey(d))){ss++;d.setDate(d.getDate()-1)}}
   card+=`<section class="card scard"><div class="rowsb"><div><div class="mute sm">Stretch · about ${estMin(sr)} min</div><button class="rtitle" data-act="ropen" data-r="${esc(sr.id)}"><h3>${esc(sr.name)}</h3></button></div><span class="chip">${ss} day${ss===1?'':'s'} in a row</span></div><button class="rexb" data-act="ropen" data-r="${esc(sr.id)}"><p class="rex">${esc(sr.items.map(i=>EXd(i.ex).n).join(', '))}</p></button>${doneS?'<div class="banner"><span>Stretched today ✓</span></div>':''}${S.active?'':`<button class="gb" data-act="startr" data-r="${esc(sr.id)}">Start Stretch</button>`}</section>`}
  const inst=!standalone()&&installEvt?`<div class="banner"><div><b>Install Lift15</b><span class="sm mute">Home-screen icon, full screen, works offline</span></div><button class="pbtn" data-act="install">Install</button></div>`:'';
- return hdrTab('Home')+`<main class="scr">${inst}${hero}${card}<div class="sec">Workouts</div>${feedHTML()}</main>`;
+ return hdrTab('Home')+`<main class="scr">${inst}${hero}${card}<div class="sec">History</div>${feedHTML()}</main>`;
 }
 function vWorkout(){
  const fol=S.folders.map(f=>{const rs=S.routines.filter(r=>r.folder===f.id);return `<div class="fold${f.open?'':' shut'}"><button data-act="fold" data-f="${esc(f.id)}">${IC.tri}${esc(f.name)} (${rs.length})</button><button class="ib" data-act="foldmenu" data-f="${esc(f.id)}" aria-label="Folder options">${IC.dots}</button></div>${f.open?rs.map(rcardHTML).join('')||'<p class="mute sm">No routines in this folder yet.</p>':''}`}).join('');
@@ -908,26 +918,29 @@ function vProfile(){
  <div class="pills">${[['dur','Duration'],['vol','Volume'],['reps','Reps']].map(([k,l])=>`<button class="pill2${ui.pM===k?' on':''}" data-act="pm" data-m="${k}">${l}</button>`).join('')}</div>
  <div class="sec">Dashboard</div>
  <div class="g2"><button class="tile" data-act="go" data-s="stats">${IC.stats}Statistics</button><button class="tile" data-act="go" data-s="exercises">${IC.dumb}Exercises</button><button class="tile" data-act="go" data-s="measures">${IC.body}Measures</button><button class="tile" data-act="go" data-s="calendar">${IC.cal}Calendar</button></div>
- <div class="sec">Workouts</div>${feedHTML()}</main>`;
+ <div class="sec">History</div>${feedHTML()}</main>`;
 }
 const TAB={home:vHome,workout:vWorkout,profile:vProfile};
 
 /* ----- sub screens ----- */
 const V={};
 V.calendar=()=>{
- const set=new Map();for(const w of hist())if(isTrain(w)&&!set.has(dkey(w.start)))set.set(dkey(w.start),w);
- const now=new Date(),first=S.history.length?new Date(Math.min(...S.history.map(w=>w.start))):now;
+ const mode=ui.calM||'train',pick=w=>mode==='stretch'?!!w.stretch:!w.stretch,src=S.history.filter(pick);
+ const set=new Map();for(const w of hist())if(pick(w)&&!set.has(dkey(w.start)))set.set(dkey(w.start),w);
+ const now=new Date(),first=src.length?new Date(Math.min(...src.map(w=>w.start))):now;
  let y=first.getFullYear(),m=first.getMonth();
  if(new Date(y,m,1)>new Date(now.getFullYear(),now.getMonth()-2,1)){const d=new Date(now.getFullYear(),now.getMonth()-2,1);y=d.getFullYear();m=d.getMonth()}
  let out='';const tk=dkey(now);
  while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){
   const fd=new Date(y,m,1),dim=new Date(y,m+1,0).getDate();let cells='';
   for(let k=0;k<fd.getDay();k++)cells+='<div class="cd"></div>';
-  for(let d=1;d<=dim;d++){const k=y+'-'+pad2(m+1)+'-'+pad2(d),w=set.get(k);cells+=w?`<button class="cd" data-act="detail" data-id="${esc(w.id)}"><span class="n on${k===tk?' td':''}">${d}</span><small>${esc(w.title)}</small></button>`:`<div class="cd"><span class="n${k===tk?' td':''}">${d}</span></div>`}
+  for(let d=1;d<=dim;d++){const k=y+'-'+pad2(m+1)+'-'+pad2(d),w=set.get(k);cells+=w?`<button class="cd" data-act="detail" data-id="${esc(w.id)}"><span class="n on${mode==='stretch'?' st':''}${k===tk?' td':''}">${d}</span><small>${esc(w.title)}</small></button>`:`<div class="cd"><span class="n${k===tk?' td':''}">${d}</span></div>`}
   out+=`<section class="mon"><h3>${fd.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3><div class="mg">${cells}</div></section>`;
   m++;if(m>11){m=0;y++}
  }
- return hdrSub('Calendar')+`<div class="calhd"><div class="calst"><div>${IC.flame}${weekStreak()} week streak</div><div>${IC.moon}${restDays()} rest day${restDays()===1?'':'s'}</div></div><div class="wkh">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}</div></div><main class="scr" style="padding-top:0">${out}</main>`;
+ const sr=stretchRest(),ss=stretchStreak();
+ const stats=mode==='stretch'?`<div>${IC.flame}${ss} day streak</div><div>${IC.moon}${sr==null?'No stretches yet':sr===0?'Stretched today':sr+' day'+(sr===1?'':'s')+' since last'}</div>`:`<div>${IC.flame}${weekStreak()} week streak</div><div>${IC.moon}${restDays()} rest day${restDays()===1?'':'s'}</div>`;
+ return hdrSub('Calendar')+`<div class="calhd"><div class="calseg"><button class="${mode==='train'?'on':''}" data-act="calm" data-m="train">Workouts</button><button class="${mode==='stretch'?'on':''}" data-act="calm" data-m="stretch">Stretch</button></div><div class="calst">${stats}</div><div class="wkh">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}</div></div><main class="scr" style="padding-top:0">${out}</main>`;
 };
 V.stats=()=>{
  const from=ui.stR==='all'?0:Date.now()-ui.stR*864e5,ws=trainH().filter(w=>w.start>=from);
@@ -1335,6 +1348,8 @@ document.addEventListener('click',ev=>{
   case'resume':openLog();break;
   case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}break;
   case'feedmore':ui.feedN+=20;render();break;
+  case'feedf':ui.feedF=d.f;ui.feedN=15;render();break;
+  case'calm':if(ui.calM!==d.m){ui.calM=d.m;render();scrollTo(0,document.body.scrollHeight)}break;
   case'detail':push({s:'detail',id:d.id});break;
   case'exopen':push({s:'exercise',ex:d.ex});break;
   case'exm':{const t=ui.stack[ui.stack.length-1];t.m=d.m;render();break}
