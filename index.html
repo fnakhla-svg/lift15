@@ -137,13 +137,16 @@ h1,h2,h3,h4,p{margin:0}
 .ck svg{width:20px;height:20px;stroke-width:2.8}
 .done .ck{background:var(--ckDone);color:var(--ckInk)}
 .addset{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;border-radius:8px;background:var(--card2);font-weight:600;margin-top:8px;font-size:15px}
-#rest{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px))}
-.rb{max-width:620px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px;border-radius:16px;background:var(--card2);position:relative;overflow:hidden;box-shadow:0 8px 24px rgb(0 0 0/.6)}
+#rest{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0}
+.rb{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--card);border-top:1px solid var(--line);position:relative}
+.rb::before{content:"";position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--card3)}
 .rb .rr{display:none}
-.rb .f{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--acc);transform-origin:left;transition:transform .25s linear}
-.rb b{text-align:center;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.rb button{min-height:40px;padding:0 14px;border-radius:9px;background:var(--card3);font-weight:600}
-.rb .sk{background:var(--acc);color:var(--accInk)}
+.rb .f{position:absolute;left:0;top:-1px;height:4px;width:100%;background:var(--acc);transform-origin:left;transition:transform .25s linear;z-index:1}
+.rb b{text-align:center;font:600 34px/1 var(--body);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.rb button{min-height:48px;min-width:64px;padding:0 18px;border-radius:12px;background:var(--card2);font-weight:600;font-size:17px}
+.rb .sk{background:var(--acc);color:var(--accInk);min-width:84px}
+.rb.go{grid-template-columns:minmax(0,1fr) auto}
+.rb.go b{text-align:left;font-size:19px;font-weight:600}
 /* sheets */
 #sheet{position:fixed;inset:0;z-index:40}
 .scrim{position:absolute;inset:0;background:rgb(0 0 0/.6)}
@@ -358,14 +361,6 @@ html[data-ui=pulse] body{background:radial-gradient(130% 46% at 50% -6%,rgb(var(
 [data-ui=pulse] .nb.on .pill{background:var(--acc);color:var(--accInk);box-shadow:0 0 16px rgb(var(--accRGB) / .35)}
 [data-ui=pulse] #mini{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 [data-ui=pulse] .mini{border-radius:20px;background:rgba(27,30,35,.94);border:1px solid var(--line)}
-[data-ui=pulse] .rb{grid-template-columns:auto minmax(0,1fr) auto auto auto;border-radius:999px;background:rgba(22,25,30,.95);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:7px 8px 7px 7px}
-[data-ui=pulse] .rb .f{display:none}
-[data-ui=pulse] .rb .rr{display:block;width:46px;height:46px;transform:rotate(-90deg)}
-[data-ui=pulse] .rr0{stroke:#2a2f36;stroke-width:4;fill:none}
-[data-ui=pulse] .rr1{stroke:var(--acc);stroke-width:4;fill:none;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
-[data-ui=pulse] .rb b{font:800 27px/1 var(--disp);text-align:left;padding-left:6px}
-[data-ui=pulse] .rb button{border-radius:999px;background:rgba(255,255,255,.08)}
-[data-ui=pulse] .rb .sk{background:var(--acc)}
 [data-ui=pulse] .sh{border-radius:28px 28px 0 0;background:#111317;border-top:1px solid var(--line)}
 [data-ui=pulse] .sht{font:800 20px/1.1 var(--disp);text-transform:uppercase}
 [data-ui=pulse] .pill2{border-radius:999px}
@@ -469,8 +464,8 @@ html[data-ui=bold]{color-scheme:light;--bg:#f6f5f1;--card:#fff;--card2:#efede7;-
 [data-ui=bold] .nb{font-weight:700;color:#111}
 [data-ui=bold] .nb.on{color:#111}
 [data-ui=bold] .nb.on .pill{background:var(--acc);border:2px solid #111;box-shadow:2px 2px 0 #111}
-[data-ui=bold] .mini,[data-ui=bold] .rb{background:#fff;border:2px solid #111;box-shadow:var(--sh)}
-[data-ui=bold] .rb .f{height:6px}
+[data-ui=bold] .mini{background:#fff;border:2px solid #111;box-shadow:var(--sh)}
+[data-ui=bold] .rb{background:#fff;border-top:2px solid #111}
 [data-ui=bold] .rb button{background:#fff;border:2px solid #111}
 [data-ui=bold] .rb .sk{background:var(--acc)}
 [data-ui=bold] .sh{border:2px solid #111;border-bottom:0;border-radius:18px 18px 0 0;background:#fff}
@@ -1238,8 +1233,8 @@ function restTick(force){
  if(r&&now>=r.end){ui.rest=null;ui.restDone=now;ui.goMsg=r.hold?'Hold done. Next stretch!':'Rest over. Next set!';beep();try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
   if(r.hold&&S.active&&S.active.id===r.hold.id){const e=S.active.ex[r.hold.i],st=e&&e.sets[r.hold.j];if(st&&!st.done){if(!st.d)st.d=clock(r.total);st.done=true;save();if(curKey()==='log'){render();return}}}}
  const mode=curKey()==='log'?(ui.rest?'run':(now-ui.restDone<3500?'go':'')):'';
- if(force||el.dataset.m!==mode){el.dataset.m=mode;el.hidden=!mode;el.innerHTML=mode==='run'?`<div class="rb"><div class="f"></div><svg class="rr" viewBox="0 0 50 50"><circle class="rr0" cx="25" cy="25" r="21"/><circle class="rr1" cx="25" cy="25" r="21" stroke-dasharray="131.95"/></svg><button data-act="rm">−15</button><b id="rt"></b><button data-act="rp">+15</button><button class="sk" data-act="rs">Skip</button></div>`:mode==='go'?`<div class="rb" style="grid-template-columns:1fr auto"><b style="text-align:left;font-size:18px;padding-left:6px">${ui.goMsg||'Rest over. Next set!'}</b><button class="sk" data-act="rs">OK</button></div>`:''}
- if(mode==='run'){const left=(ui.rest.end-now)/1000;$('#rt').textContent=(ui.rest.hold?'Hold ':'')+clock(Math.ceil(left));const fr=Math.max(0,Math.min(1,left/ui.rest.total));el.querySelector('.f').style.transform=`scaleX(${fr})`;const rr=el.querySelector('.rr1');if(rr)rr.style.strokeDashoffset=(131.95*(1-fr)).toFixed(2)}
+ if(force||el.dataset.m!==mode){el.dataset.m=mode;el.hidden=!mode;el.innerHTML=mode==='run'?`<div class="rb"><div class="f"></div><svg class="rr" viewBox="0 0 50 50"><circle class="rr0" cx="25" cy="25" r="21"/><circle class="rr1" cx="25" cy="25" r="21" stroke-dasharray="131.95"/></svg><button data-act="rm">−15</button><b id="rt"></b><button data-act="rp">+15</button><button class="sk" data-act="rs">Skip</button></div>`:mode==='go'?`<div class="rb go"><b>${ui.goMsg||'Rest over. Next set!'}</b><button class="sk" data-act="rs">OK</button></div>`:''}
+ if(mode==='run'){const left=(ui.rest.end-now)/1000;$('#rt').textContent=(ui.rest.hold?'Hold ':'')+(left>=600?'':'0')+clock(Math.ceil(left));const fr=Math.max(0,Math.min(1,left/ui.rest.total));el.querySelector('.f').style.transform=`scaleX(${fr})`;const rr=el.querySelector('.rr1');if(rr)rr.style.strokeDashoffset=(131.95*(1-fr)).toFixed(2)}
  const mr=$('#mrest');if(mr)mr.textContent=ui.rest?(ui.rest.hold?'· Hold ':'· Rest ')+clock(Math.ceil((ui.rest.end-now)/1000)):'';
 }
 function tick(){const a=S.active;if(a){const t=clock((Date.now()-a.start)/1000);const d=$('#dur');if(d)d.textContent=t;const m=$('#mt');if(m)m.textContent=t}restTick(false)}
