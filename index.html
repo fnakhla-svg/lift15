@@ -414,6 +414,35 @@ html .fsum .ring span{font-size:9.5px;letter-spacing:.06em}
 [data-ui=bold] .fbar{background:#e6e2d8}
 [data-ui=bold] .gres div{background:#efede7}
 
+.fsh{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+html .fsh .sec{margin:0}
+.fsh .tb{min-height:36px;padding:0 2px}
+.fsumc{padding:14px 14px 18px}
+.fsum2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.fside{text-align:center;padding-bottom:18px}
+.fside b{display:block;font:700 24px/1.1 var(--disp);font-variant-numeric:tabular-nums}
+.fside span{font-size:13px;color:var(--mute)}
+.fgau{position:relative;width:176px;height:156px}
+.fgau svg{width:176px;height:176px;display:block;overflow:visible}
+.fgau div{position:absolute;left:0;right:0;top:0;height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fgau b{font:800 40px/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fgau span{font-size:14px;color:var(--mute);margin-top:6px}
+.fgau b.w{font-size:35px}
+.fg0{fill:none;stroke:var(--card3);stroke-width:9;stroke-linecap:round}
+.fg1{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .6s}
+.fg1.over{stroke:var(--red)}
+.fgd{fill:var(--acc);stroke:var(--card);stroke-width:3}
+.fgd.over{fill:var(--red)}
+[data-ui=pulse] .fg1{filter:drop-shadow(0 0 6px rgb(var(--accRGB) / .5))}
+[data-skin=mono] .fg1{filter:none}
+.fmc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:4px;text-align:center}
+.fmc span{font-size:14px;font-weight:600}
+.fbar2{height:8px;border-radius:4px;background:var(--card3);margin:9px 0 8px;overflow:hidden}
+.fbar2 i{display:block;height:100%;min-width:8px;border-radius:4px;background:var(--acc)}
+.fbar2 i.bp{background:var(--mp)}.fbar2 i.bc{background:var(--mc)}.fbar2 i.bf{background:var(--mf)}
+.fmc b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-ui=bold] .fbar2{background:#e6e2d8}
+[data-skin=midnight] .fgau b,[data-skin=midnight] .fside b{letter-spacing:-.03em}
 /* ===================== PULSE ===================== */
 html[data-ui=pulse]{color-scheme:dark;--bg:#08090b;--card:#121418;--card2:#1b1e23;--card3:#272b31;--ink:#f3f5f7;--mute:#8b919b;--line:#22262c;--grid:#1f2328;--acc:#c6ff3d;--accInk:#0a0b0d;--acc2:#c6ff3d;--accD:rgba(198,255,61,.13);--av:linear-gradient(135deg,#c6ff3d,#35d7ff);--avInk:#0a0b0d;--th:#1b1e23;--thInk:#c6ff3d;--rowAlt:transparent;--okrow:rgba(198,255,61,.12);--ckDone:#c6ff3d;--ckInk:#0a0b0d;--navbg:rgba(19,21,25,.88);--sep:transparent;--navh:92px;--yellow:#ffd23f;--accRGB:198 255 61;--disp:"Barlow Condensed",system-ui,sans-serif;--body:"Inter V",system-ui,-apple-system,Roboto,sans-serif}
 html[data-ui=pulse] body{background:radial-gradient(130% 46% at 50% -6%,rgb(var(--accRGB) / .09),transparent 60%) fixed,var(--bg)}
@@ -1628,9 +1657,10 @@ function entRow(e){
 /* ----- diary tab ----- */
 function vFood(){
  const dk=curDk(),D=fDayR(dk),t=sumV(D.e.map(entV)),G=S.food.goals,gk=G.kcal,eat=t.kcal||0,rem=gk?gk-eat:null,C=326.73,pct=gk?Math.min(eat/gk,1):0,st=dayStreak(foodDays());
- const ring=`<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rg0" cx="60" cy="60" r="52"/><circle class="rg1${gk&&eat>gk?' over':''}" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}"/></svg><div><b>${fmtN(gk?Math.abs(rem):eat)}</b><span>${gk?(rem<0?'kcal over':'kcal left'):'kcal'}</span></div></div>`;
- const mb=(k,l)=>{const g=G[k],x=t[k]||0;return `<div><div class="k"><span>${l}</span><b>${fmtN(x)}${g?' / '+fmtN(g):''} g</b></div><div class="fbar"><i class="b${k}" style="width:${g?Math.min(100,x/g*100):0}%"></i></div></div>`};
- const sum=`<section class="card fsumc"><div class="fsum">${ring}<div class="fmx">${mb('p','Protein')}${mb('c','Carbs')}${mb('f','Fat')}</div></div>${gk?`<div class="feq"><div><b>${fmtN(gk)}</b><span>Goal</span></div><i>−</i><div><b>${fmtN(eat)}</b><span>Food</span></div><i>=</i><div><b class="${rem<0?'redt':''}">${fmtN(rem)}</b><span>Remaining</span></div></div>`:`<button class="gb mt" data-act="go" data-s="fgoals">${IC.target} Set calorie and macro goals</button>`}</section>`;
+ const A=2*Math.PI*52,arc=A*.75,over=!!(gk&&eat>gk),th=(135+270*pct)*Math.PI/180,dx=(60+52*Math.cos(th)).toFixed(1),dy=(60+52*Math.sin(th)).toFixed(1);
+ const gauge=`<div class="fgau"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="fg0" cx="60" cy="60" r="52" stroke-dasharray="${arc.toFixed(1)} ${A.toFixed(1)}" transform="rotate(135 60 60)"/>${pct>0?`<circle class="fg1${over?' over':''}" cx="60" cy="60" r="52" stroke-dasharray="${(arc*pct).toFixed(1)} ${A.toFixed(1)}" transform="rotate(135 60 60)"/>`:''}<circle class="fgd${over?' over':''}" cx="${dx}" cy="${dy}" r="6"/></svg><div><b class="${over?'redt ':''}${gk&&Math.abs(rem)>=999.5?'w':''}">${gk?fmtN(Math.abs(rem)):'—'}</b><span>${gk?(over?'Over':'Remaining'):'No goal set'}</span></div></div>`;
+ const mc=(k,l)=>{const g=G[k],x=t[k]||0;return `<div class="fmc"><span>${l}</span><div class="fbar2"><i class="b${k}" style="width:${g?Math.min(100,x/g*100):0}%"></i></div><b>${fmtN(x)}${g?' / '+fmtN(g):''} g</b></div>`};
+ const sum=`<div class="fsh"><span class="sec">Summary</span><button class="tb" data-act="go" data-s="fnut">Details</button></div><section class="card fsumc"><div class="fsum2"><div class="fside"><b>${fmtN(eat)}</b><span>Eaten</span></div>${gauge}<div class="fside"><b>${gk?fmtN(gk):'—'}</b><span>Goal</span></div></div><div class="fmc3">${mc('c','Carbs')}${mc('p','Protein')}${mc('f','Fat')}</div>${gk?'':`<button class="gb mt" data-act="go" data-s="fgoals">${IC.target} Set calorie and macro goals</button>`}</section>`;
  const meals=MEALS.map((m,i)=>{const es=D.e.filter(e=>e.meal===i),kc=es.reduce((a,e)=>a+(entV(e).kcal||0),0);return `<section class="card fmeal"><div class="fmh"><h3>${m}</h3><span class="kc">${es.length?fmtN(kc):''}</span><button class="ib" data-act="fmealmenu" data-m="${i}" aria-label="${m} options">${IC.dots}</button></div>${es.map(entRow).join('')}<button class="fadd" data-act="faddopen" data-m="${i}">${IC.plus} Add food</button></section>`}).join('');
  const w=D.w||0;
  const water=`<section class="card fmeal"><div class="fmh"><h3>Water</h3><span class="kc">${w} cup${w===1?'':'s'}</span></div><div class="fwat"><button class="gb" data-act="fwater" data-n="-1" aria-label="Remove a cup">−</button><span class="mute xs">1 cup = 250 ml</span><button class="gb" data-act="fwater" data-n="1" aria-label="Add a cup">+</button></div></section>`;
