@@ -443,6 +443,21 @@ html .fsh .sec{margin:0}
 .fmc b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 [data-ui=bold] .fbar2{background:#e6e2d8}
 [data-skin=midnight] .fgau b,[data-skin=midnight] .fside b{letter-spacing:-.03em}
+.fclaude{margin-top:12px;min-height:52px;font-size:16px;background:var(--accD);color:var(--acc2);border:1px solid var(--acc)}
+.fclaude svg{width:22px;height:22px}
+.fclx{display:flex;justify-content:space-between;gap:8px;margin-top:2px}
+.fclx .tb{font-size:14px;display:flex;align-items:center}
+.aiimg{display:block;width:100%;max-height:36vh;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.aii{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.aii.off .aim{opacity:.45}
+.aick{width:30px;height:30px;border-radius:50%;border:2px solid var(--card3);display:grid;place-items:center;flex:none;color:transparent}
+.aick.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.aick svg{width:18px;height:18px}
+.aim{flex:1;min-width:0}.aim b{display:block;font-weight:600}.aim span{display:block;margin-top:2px}
+.aii .gin .in{width:72px}
+.tag.t-ai{background:rgba(92,200,255,.24)}
+[data-ui=pulse] .fclaude{border-radius:18px}
+[data-ui=bold] .fclaude{border:2px solid #111;color:#111}
 /* ===================== PULSE ===================== */
 html[data-ui=pulse]{color-scheme:dark;--bg:#08090b;--card:#121418;--card2:#1b1e23;--card3:#272b31;--ink:#f3f5f7;--mute:#8b919b;--line:#22262c;--grid:#1f2328;--acc:#c6ff3d;--accInk:#0a0b0d;--acc2:#c6ff3d;--accD:rgba(198,255,61,.13);--av:linear-gradient(135deg,#c6ff3d,#35d7ff);--avInk:#0a0b0d;--th:#1b1e23;--thInk:#c6ff3d;--rowAlt:transparent;--okrow:rgba(198,255,61,.12);--ckDone:#c6ff3d;--ckInk:#0a0b0d;--navbg:rgba(19,21,25,.88);--sep:transparent;--navh:92px;--yellow:#ffd23f;--accRGB:198 255 61;--disp:"Barlow Condensed",system-ui,sans-serif;--body:"Inter V",system-ui,-apple-system,Roboto,sans-serif}
 html[data-ui=pulse] body{background:radial-gradient(130% 46% at 50% -6%,rgb(var(--accRGB) / .09),transparent 60%) fixed,var(--bg)}
@@ -1629,7 +1644,7 @@ async function offSearch(q){
 }
 
 /* ----- shared pieces ----- */
-const srcTag=f=>f.src==='usda'?'USDA':f.src==='off'?'Label':f.src==='rec'?'Recipe':'Mine';
+const srcTag=f=>f.src==='usda'?'USDA':f.src==='off'?'Label':f.src==='rec'?'Recipe':f.src==='ai'?'Claude':'Mine';
 function fRow(f){
  const us=fUnits(f),a=defAmt(f),u=us[a.ui]||us[0],kc=(f.v.kcal||0)*u.m*a.q;
  return `<div class="frow"><button class="frm" data-act="fopen" data-fid="${esc(f.id)}"><b>${esc(f.n)}</b><span class="mute xs"><span class="tag t-${f.src}">${srcTag(f)}</span>${esc([f.b,amtTxt(a.q,u.l)].filter(Boolean).join(' · '))} · ${fmtN(kc)} kcal</span></button><button class="fplus" data-act="fqa" data-fid="${esc(f.id)}" aria-label="Add ${esc(f.n)}">${IC.plus}</button></div>`;
@@ -1679,6 +1694,7 @@ function foodCardHTML(){
 V.fadd=top=>{
  loadUSDA();const rec=top.mode==='rec';
  return hdrSub(rec?'Add Ingredient':'Add to '+MEALS[top.meal])+`<main class="scr"><div class="fsrch">${IC.search}<input class="inp" data-q="fs" placeholder="Search, e.g. ribeye, eggs, butter" aria-label="Search foods" autocomplete="off" enterkeyhint="search" value="${esc(top.q||'')}"></div>
+ ${rec?'':`<label class="gb filebtn fclaude mt">${IC.camera} Snap a photo for Claude<input type="file" accept="image/*" capture="environment" data-file="aiphoto" aria-label="Take a meal photo for Claude"></label><div class="fclx"><label class="tb filebtn">Choose a photo<input type="file" accept="image/*" data-file="aiphoto" aria-label="Choose a meal photo"></label><button class="tb" data-act="faipaste">Paste Claude's answer</button></div>`}
  <div class="${rec?'g2':'g3'} mt"><button class="tile2" data-act="fscan">${IC.barcode}Scan barcode</button>${rec?'':`<button class="tile2" data-act="fquick">${IC.bolt}Quick add</button>`}<button class="tile2" data-act="fnew">${IC.pen}Create food</button></div>
  <div id="fsl">${faddList(top)}</div></main>`;
 };
@@ -1725,6 +1741,7 @@ function fdPanel(top,f,us){
 function srcNote(f){
  if(f.src==='usda')return `<p class="help" style="margin-top:0">USDA lab-analyzed data (Standard Reference, release 28), per 100 g as published. Pick the entry that matches how you weighed it: raw and cooked meat differ a lot. USDA food #${esc(f.id.slice(1))}.</p>`;
  if(f.src==='off')return `<p class="help" style="margin-top:0">From the package label via Open Food Facts, a crowd-sourced database (Open Database License). Barcode ${esc(f.code||'')}. Check it against your label once. If anything differs, fix it and Lift15 uses your copy from then on.</p><button class="gb mt" data-act="ffix">${IC.pen} Fix and save as my food</button>`;
+ if(f.src==='ai')return `<p class="help" style="margin-top:0">Claude's estimate from a meal photo${f.at?' on '+esc(new Date(f.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}. Treat it as rough: weigh it or check a label when you can, and change the grams above if you know better.</p>`;
  if(f.src==='rec')return `<p class="help" style="margin-top:0">Your recipe: makes ${fq(f.ns)} serving${+f.ns===1?'':'s'}${f.sg?`, about ${fmtN(f.sg)} g each`:''}, from ${f.ing.length} ingredient${f.ing.length===1?'':'s'}.</p><button class="gb mt" data-act="frecedit">${IC.pen} Edit recipe</button><button class="gb red mt" data-act="fhide">Delete recipe</button>`;
  return `<p class="help" style="margin-top:0">Your own food, entered from its label${f.code?' (barcode '+esc(f.code)+')':''}.</p><button class="gb mt" data-act="fedit">${IC.pen} Edit food</button><button class="gb red mt" data-act="fhide">Delete food</button>`;
 }
@@ -2045,6 +2062,111 @@ document.addEventListener('input',ev=>{
  if(d.gp){const P=S.food.prof;if(d.gp==='ft'||d.gp==='in'){const ft=num(($('[data-gp=ft]')||{}).value)||0,inch=num(($('[data-gp=in]')||{}).value)||0;P.hcm=ft||inch?(ft*12+inch)*2.54:null}else P[d.gp]=num(t.value);save();gRefresh();return}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='bcin'){ev.preventDefault();FA.fbc()}});
+/* ----- meal photo -> Claude (the user's own Claude app) -> "Add to Lift15" link ----- */
+Object.assign(IC,{camera:'<svg viewBox="0 0 24 24"><path d="M4 8h3.2l1.8-2.5h6L16.8 8H20v11H4z"/><circle cx="12" cy="13.5" r="3.6"/></svg>',spark:'<svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>'});
+const aiBase=()=>new URL('./',location.href).href.split('#')[0];
+function aiPrompt(){return `Estimate the calories and macros of the meal in this photo for my Lift15 food log.
+
+1. List each food you can see with your best estimate of its weight as eaten (grams), calories, protein, carbs and fat. Say what you assumed (cut of meat, cooking fat, sauces) and how sure you are.
+2. Then give me one markdown link labelled Add to Lift15, written exactly in this format (the two foods here are only placeholders):
+[Add to Lift15](${aiBase()}#ai=Ribeye_steak~220~477~60~0~26;Butter~10~72~0~0~8)
+Use one Name~grams~kcal~protein~carbs~fat block per food, separated by semicolons. Names use only letters, numbers and underscores (underscores for spaces). Numbers are plain numbers with no units.`}
+function aiParse(txt){
+ const m=String(txt||'').match(/#?\bai=([^\s)\]"'<>]+)/);if(!m)return null;
+ let raw=m[1];try{raw=decodeURIComponent(raw)}catch(e){}
+ const items=[];
+ for(const part of raw.split(/[;|]/)){
+  const f=part.split('~');if(f.length<6)continue;
+  const n=f[0].replace(/[_+]+/g,' ').replace(/\s+/g,' ').trim(),nums=f.slice(1,6).map(x=>num(String(x).replace(/[^\d.]/g,'')));
+  if(!n||nums.some(x=>x==null||x<0))continue;
+  const[g,kcal,p,c,fa]=nums;items.push({n:n.slice(0,80),g0:g,g,v0:{kcal,p,c,f:fa},on:true});
+ }
+ return items.length?items:null;
+}
+function aiDefaults(){const P=S.food.aiPend;if(P&&Date.now()-P.t<6*36e5)return{dk:P.dk,meal:P.meal};const h=new Date().getHours();return{dk:todayK(),meal:h<11?0:h<16?1:h<21?2:3}}
+function aiOpen(items,ctx){
+ const top=topS();
+ if(top&&top.s==='fai'){top.items=items;render();return}
+ if(ctx){push({s:'fai',items,dk:ctx.dk,meal:ctx.meal});return}
+ const d=aiDefaults(),n=ui.stack.length+(ui.logOpen?1:0);
+ ui.tab='food';ui.fDay=d.dk===todayK()?null:d.dk;ui.stack=[];ui.logOpen=false;
+ if(ui.sheet){ui.sheet=false;const sh=$('#sheet');sh.hidden=true;sh.innerHTML=''}
+ hop(n,()=>push({s:'fai',items,dk:d.dk,meal:d.meal}));
+}
+function aiCheckHash(){
+ if(!/^#ai=/.test(location.hash))return;
+ const items=aiParse(location.hash);history.replaceState(history.state,'',location.pathname+location.search);
+ if(items)aiOpen(items);else toast("That Claude link didn't have any foods in it.");
+}
+addEventListener('hashchange',aiCheckHash);
+const aiV=i=>{const x=i.g0>0?(num(i.g)||0)/i.g0:1,o={};for(const k of NK)o[k]=['kcal','p','c','f'].includes(k)?i.v0[k]*x:null;return o};
+const aiTot=top=>sumV(top.items.filter(i=>i.on).map(aiV));
+const aiLine=it=>{const v=aiV(it);return `${fmtN(v.kcal)} kcal · P ${r1(v.p)} g · C ${r1(v.c)} g · F ${r1(v.f)} g${labelOff(it.v0)!=null?" · these numbers don't add up":''}`};
+function aiBtnTxt(top){const n=top.items.filter(i=>i.on).length;return `Add ${n} item${n===1?'':'s'} to ${MEALS[top.meal]}`}
+V.fai=top=>{
+ const rows=top.items.map((it,k)=>`<div class="aii${it.on?'':' off'}"><button class="aick${it.on?' on':''}" data-act="faitog" data-k="${k}" aria-pressed="${it.on}" aria-label="Include ${esc(it.n)}">${IC.check}</button><div class="aim"><b>${esc(it.n)}</b><span class="mute xs" id="aiv${k}">${aiLine(it)}</span></div>${it.g0>0?`<span class="gin"><input class="in" data-aig="${k}" inputmode="decimal" value="${esc(fq(it.g))}" aria-label="${esc(it.n)}, grams"><span class="mute sm">g</span></span>`:''}</div>`).join('');
+ return hdrSub('Claude Estimate',`<button class="tb" data-act="faiadd">Add</button>`)+`<main class="scr">
+ <div class="card fam"><div class="setr"><b>Meal</b><select class="sel" data-aim aria-label="Meal">${MEALS.map((m,k)=>`<option value="${k}"${k===top.meal?' selected':''}>${m}</option>`).join('')}</select></div><div class="setr"><b>Day</b><span>${esc(dkLbl(top.dk))}</span></div></div>
+ <div class="sec">Foods Claude saw</div>${rows}
+ <div class="sec">Total</div><div id="aitot">${macroCols(aiTot(top))}</div>
+ <p class="help">Photo estimates are rough, and the portion size is usually the biggest miss. Change the grams for anything you weighed or know, and untick anything Claude got wrong.</p>
+ <button class="bb mt" data-act="faiadd" id="aibtn">${aiBtnTxt(top)}</button></main>`;
+};
+FA.faitog=d=>{const t=topS();if(!t||t.s!=='fai')return;const it=t.items[+d.k];it.on=!it.on;render()};
+FA.faiadd=()=>{
+ const t=topS();if(!t||t.s!=='fai')return;const on=t.items.filter(i=>i.on&&(i.g0>0?num(i.g)>0:true));
+ if(!on.length){toast('Tick at least one food');return}
+ const D=fDay(t.dk),now=Date.now();
+ for(const it of on){
+  const v={};for(const k of NK)v[k]=null;let f,u,q;
+  if(it.g0>0){for(const k of['kcal','p','c','f'])v[k]=it.v0[k]*100/it.g0;f={id:uid('a'),n:it.n,src:'ai',per:'100g',v,us:[],hid:true,at:now};u={l:'g',m:.01};q=num(it.g)}
+  else{for(const k of['kcal','p','c','f'])v[k]=it.v0[k];f={id:uid('a'),n:it.n,src:'ai',per:'srv',v,us:[{l:'1 portion',m:1}],hid:true,at:now};u={l:'1 portion',m:1};q=1}
+  S.food.foods[f.id]=f;D.e.push({id:uid('e'),meal:t.meal,f:f.id,u:u.l,m:u.m,q,t:now});
+ }
+ S.food.aiPend=null;save();ui.fDay=t.dk===todayK()?null:t.dk;
+ popWhile(s=>s.s==='fai'||FLOW.has(s.s));toast(`Added ${on.length} item${on.length===1?'':'s'} to ${MEALS[t.meal]}`);
+};
+let AIF=null,AIU=null;
+async function shrinkImg(f){
+ const bmp=await createImageBitmap(f,{imageOrientation:'from-image'}),M=1568,sc=Math.min(1,M/Math.max(bmp.width,bmp.height));
+ const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw new Error('blob');
+ return new File([b],'meal-'+dkey(Date.now())+'.jpg',{type:'image/jpeg'});
+}
+function aiShareSheet(file){
+ AIF=file;if(AIU)URL.revokeObjectURL(AIU);AIU=URL.createObjectURL(file);
+ sheet('Send to Claude',`<img class="aiimg" src="${AIU}" alt="Your meal photo"><p class="shb">Tap below and pick <b>Claude</b> in the share menu. The instructions go along with the photo and are also copied, so paste them in if Claude doesn't show them.</p><p class="shb">When Claude answers, tap its <b>Add to Lift15</b> link and the foods open here for you to check.</p><button class="bb mt" data-act="faishare">${IC.spark} Send to Claude</button><button class="gb mt" data-act="faisave">Save the photo instead</button>`,[['Cancel','gb']]);
+}
+FA.faishare=async()=>{
+ const txt=aiPrompt();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{});
+ if(AIF&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[AIF]}))){
+  try{await navigator.share({files:[AIF],text:txt});closeSheet();toast('Waiting for Claude… tap its Add to Lift15 link');return}
+  catch(e){if(e&&e.name==='AbortError')return}
+ }
+ toast("Sharing isn't available here. Save the photo, attach it in Claude and paste.");
+};
+FA.faisave=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(aiPrompt()).catch(()=>{});if(!AIF)return;const a=document.createElement('a');a.href=AIU;a.download=AIF.name;document.body.appendChild(a);a.click();a.remove();toast('Photo saved and instructions copied. Attach the photo in Claude, then paste.')};
+FA.faipaste=async()=>{
+ const t=topS(),ctx=t&&t.s==='fadd'?{dk:t.dk,meal:t.meal}:null;let txt='';
+ try{if(navigator.clipboard&&navigator.clipboard.readText)txt=await navigator.clipboard.readText()}catch(e){}
+ const items=aiParse(txt);if(items){aiOpen(items,ctx);return}
+ sheet("Paste Claude's answer",`<p class="shb">Copy Claude's reply (or just its Add to Lift15 link) and paste it here.</p><textarea class="inp" data-v="t" rows="5" aria-label="Claude's answer"></textarea>`,[['Use it','bb',v=>{const it=aiParse(v.t);if(it)aiOpen(it,ctx);else toast("Couldn't find an Add to Lift15 link in that.")}],['Cancel','gb']]);
+};
+document.addEventListener('change',async ev=>{
+ const t=ev.target;if(!t.dataset||t.dataset.file!=='aiphoto'||!t.files||!t.files[0])return;
+ const f0=t.files[0],top=topS();if(!top||top.s!=='fadd')return;
+ S.food.aiPend={dk:top.dk,meal:top.meal,t:Date.now()};save();
+ let file=f0;try{file=await shrinkImg(f0)}catch(e){}
+ aiShareSheet(file);
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target,d=t.dataset,top=topS();if(!top||top.s!=='fai')return;
+ if(d.aig!=null){const it=top.items[+d.aig];it.g=t.value;const el=$('#aiv'+d.aig);if(el)el.textContent=aiLine(it);const tt=$('#aitot');if(tt)tt.innerHTML=macroCols(aiTot(top));return}
+ if(d.aim!=null){top.meal=+t.value;const b=$('#aibtn');if(b)b.textContent=aiBtnTxt(top)}
+});
+/* another window (e.g. a link opened in a browser tab) may have saved newer data: pick it up when we come back */
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!ready||!idbOK)return;IDB.get('state').then(d=>{if(d&&d.routines&&(d.mod||0)>(S.mod||0)){prep(d);recomputePRs();applyUI();render()}}).catch(()=>{})});
+
 
 /* ================= events ================= */
 function routine(id){return S.routines.find(r=>r.id===id)}
@@ -2150,7 +2272,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(cu
 addEventListener('appinstalled',()=>{installEvt=null;toast('Lift15 installed');render()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 applyUI();recomputePRs();render();
-bootStorage().then(()=>{if(!S.set.uiChosen||!S.set.ui2Seen){S.set.uiChosen=true;S.set.ui2Seen=true;saveNow();setTimeout(()=>sheet('Pick your look',`<p class="shb" style="margin-bottom:12px">Same app, same data. Switch any time in Profile → Settings.</p>${uiPicker()}`,[['Use this look','bb',()=>render()]]),250)}});
+bootStorage().then(()=>{aiCheckHash();if(!S.set.uiChosen||!S.set.ui2Seen){S.set.uiChosen=true;S.set.ui2Seen=true;saveNow();setTimeout(()=>sheet('Pick your look',`<p class="shb" style="margin-bottom:12px">Same app, same data. Switch any time in Profile → Settings.</p>${uiPicker()}`,[['Use this look','bb',()=>render()]]),250)}});
 window.__lift15={get S(){return S},importHevy,importPack,render,applyUI};
 }
 </script>
