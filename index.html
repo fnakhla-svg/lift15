@@ -458,6 +458,32 @@ html .fsh .sec{margin:0}
 .tag.t-ai{background:rgba(92,200,255,.24)}
 [data-ui=pulse] .fclaude{border-radius:18px}
 [data-ui=bold] .fclaude{border:2px solid #111;color:#111}
+.pcard{margin-bottom:4px}
+.pk{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.pk svg{width:14px;height:14px}
+.pnone h3{font-size:19px;font-weight:700;margin-top:6px}
+.pcard h2{margin-top:6px}
+.pmeta{margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.pstrip{margin:14px 0 4px}
+.wd.rest b{color:var(--mute);font-weight:500}
+.wd.sel.rest b{color:inherit}
+.okc{display:inline-flex;align-items:center;gap:3px;color:var(--green);font-weight:600}
+.okc::before{content:"·";color:var(--mute);margin-right:3px}
+.okc svg{width:14px;height:14px}
+.pnext{margin-top:10px;text-align:center}
+.pins{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+.pins::-webkit-scrollbar{display:none}
+.pin{flex:0 0 78%;scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px}
+.pin:only-child{flex-basis:100%}
+.pin .rtitle small{display:block;font-size:12px;font-weight:600}
+.pin .rtitle b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pin .rtitle span{display:block;margin-top:2px}
+.abadge{margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--accD);color:var(--acc2)}
+.rpin{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--acc2)}
+.rpin svg{width:17px;height:17px}
+[data-ui=pulse] .pin{border-radius:22px;border:1px solid var(--line)}
+[data-ui=bold] .pin{border:2px solid #111;background:#fff}
+[data-ui=bold] .today .pk,[data-ui=bold] .today .okc{color:#111}
 /* ===================== PULSE ===================== */
 html[data-ui=pulse]{color-scheme:dark;--bg:#08090b;--card:#121418;--card2:#1b1e23;--card3:#272b31;--ink:#f3f5f7;--mute:#8b919b;--line:#22262c;--grid:#1f2328;--acc:#c6ff3d;--accInk:#0a0b0d;--acc2:#c6ff3d;--accD:rgba(198,255,61,.13);--av:linear-gradient(135deg,#c6ff3d,#35d7ff);--avInk:#0a0b0d;--th:#1b1e23;--thInk:#c6ff3d;--rowAlt:transparent;--okrow:rgba(198,255,61,.12);--ckDone:#c6ff3d;--ckInk:#0a0b0d;--navbg:rgba(19,21,25,.88);--sep:transparent;--navh:92px;--yellow:#ffd23f;--accRGB:198 255 61;--disp:"Barlow Condensed",system-ui,sans-serif;--body:"Inter V",system-ui,-apple-system,Roboto,sans-serif}
 html[data-ui=pulse] body{background:radial-gradient(130% 46% at 50% -6%,rgb(var(--accRGB) / .09),transparent 60%) fixed,var(--bg)}
@@ -795,12 +821,12 @@ const ABS={
  rvsun:()=>X('rev_crunch',45,Ns(2,'12-15'),'Lying down, curl knees toward chest and lift the hips off the floor; lower slowly.')};
 function planVar(){return addAbs([
  {id:'rvmon',folder:'fvar',day:1,name:'Mon · Squat',note:'One warm-up set (about 60%), then straight into working sets. Barbell first, then one move to the dumbbell/cable room. Main lift: add 5 lb when every set feels like it had 2 reps left.',items:[X('squat',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('bss',60,Ns(2,'8-12',50),'Reps are per leg. Switching legs is part of your rest.'),X('calf',45,Ns(3,'10-15',50),'Full stretch at the bottom, 1-sec pause.')]},
- {id:'rvtue',folder:'fvar',day:2,name:'Tue · Push',note:'Accessories: start at the bottom of the rep range; when every set hits the top, add weight.',items:[X('bench',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('incline_db',60,Ns(2,'8-12',65)),X('sa_pushdown',30,Ns(3,'10-15'),'Reps are per arm. Do one arm, then the other; switching arms is your rest.')]},
- {id:'rvwed',folder:'fvar',day:3,name:'Wed · Pull',note:'No warm-up set needed: the first chin-up set is bodyweight-light.',items:[X('chin',120,Ns(3,'3-5'),'Add weight once 5 clean reps feel easy.'),X('db_row',60,Ns(3,'8-12',65),'One arm at a time: same-side knee and hand on a flat bench, back flat. Reps are per arm.'),X('hammer',45,Ns(3,'8-12',30))]},
+ {id:'rvtue',folder:'fvar',day:2,name:'Tue · Push',note:'Accessories: start at the bottom of the rep range; when every set hits the top, add weight.',items:[X('bench',120,[Wu(5,null,.6),...Ns(3,5,160)]),X('incline_db',60,Ns(2,'8-12',65)),X('sa_pushdown',30,Ns(4,'10-15'),'Reps are per arm. Do one arm, then the other; switching arms is your rest.')]},
+ {id:'rvwed',folder:'fvar',day:3,name:'Wed · Pull',note:'No warm-up set needed: the first chin-up set is bodyweight-light.',items:[X('chin',120,Ns(3,'3-5'),'Add weight once 5 clean reps feel easy.'),X('db_row',60,Ns(3,'8-12',65),'One arm at a time: same-side knee and hand on a flat bench, back flat. Reps are per arm.'),X('hammer',45,Ns(4,'8-12',30))]},
  {id:'rvthu',folder:'fvar',day:4,name:'Thu · Hinge',note:'Add 10 lb to deadlifts when all three sets feel smooth.',items:[X('deadlift',120,[Wu(3,null,.6),...Ns(3,3,180)]),X('hip_thrust_db',60,Ns(3,'8-12'),'One dumbbell across the hips, upper back on the bench. Pause 1 sec at the top.'),X('ham_curl',45,Ns(2,'8-12',20))]},
- {id:'rvfri',folder:'fvar',day:5,name:'Fri · Shoulders',note:'',items:[X('ohp',120,[Wu(5,null,.6),...Ns(3,5,105)],'Back against the pad.'),X('lat_raise',45,Ns(3,'12-15',25),'Strict, no swinging.'),X('oh_ext',45,Ns(3,'10-15'),'Hits the long head of the triceps.')]},
- {id:'rvsat',folder:'fvar',day:6,name:'Sat · Upper Mix',note:'',items:[X('cg_bench',120,[Wu(5,null,.6),...Ns(3,6)]),X('lat_pd',60,Ns(3,'8-12',100)),X('cable_curl',45,Ns(3,'10-12',50))]},
- {id:'rvsun',folder:'fvar',day:0,name:'Sun · Light',note:'Easy day, about 60% effort. Or swap it for Peloton zone 2. Stretching lives in the Daily Stretch folder.',items:[X('goblet',60,Ns(3,10,60)),X('pushup',45,Ns(3,'10-15'),'Stop 2 reps short of failure.'),X('face_pull',45,Ns(3,15,45))]}
+ {id:'rvfri',folder:'fvar',day:5,name:'Fri · Shoulders',note:'',items:[X('ohp',120,[Wu(5,null,.6),...Ns(3,5,105)],'Back against the pad.'),X('lat_raise',45,Ns(4,'12-15',25),'Strict, no swinging.'),X('oh_ext',45,Ns(4,'10-15'),'Hits the long head of the triceps.')]},
+ {id:'rvsat',folder:'fvar',day:6,name:'Sat · Upper Mix',note:'',items:[X('cg_bench',120,[Wu(5,null,.6),...Ns(3,6)]),X('lat_pd',60,Ns(3,'8-12',100)),X('cable_curl',45,Ns(4,'10-12',50))]},
+ {id:'rvsun',folder:'fvar',day:0,name:'Sun · Light',note:'Easy day, about 60% effort. Or swap it for Peloton zone 2. Stretching lives in the Daily Stretch folder.',items:[X('goblet',60,Ns(3,10,60)),X('pushup',45,Ns(3,'10-15'),'Stop 2 reps short of failure.'),X('face_pull',45,Ns(3,15,45)),X('lat_raise',45,Ns(2,'12-15',25),'Strict, no swinging. Extra shoulder work on the light day.')]}
 ])}
 function addAbs(rs){rs.forEach(r=>{if(ABS[r.id])r.items.push(ABS[r.id]())});return rs}
 const T=(...secs)=>secs.map(d=>({t:'N',d}));
@@ -851,7 +877,7 @@ function planBW(){const H=(n,sec)=>Array.from({length:n},()=>({t:'N',d:sec}));co
   X('plank',30,H(2,45),'Squeeze glutes and quads; pull elbows toward toes.')]}
 ]}
 const estMin=r=>Math.max(1,Math.round(r.items.reduce((a,it)=>a+it.sets.reduce((b,x)=>b+(x.d||0)+8,0),0)/60));
-function blank(){return{v:1,profile:{name:'Fouad Nakhla',user:'fnakhla12'},set:{unit:'lb',bar:45,wake:true,sound:true,ui:'pulse',uiChosen:false},customEx:{},
+function blank(){return{v:1,profile:{name:'Fouad Nakhla',user:'fnakhla12'},set:{unit:'lb',bar:45,wake:true,sound:true,ui:'pulse',uiChosen:false,activeF:'fvar',pins:[]},customEx:{},
  folders:[{id:'fvar',name:'Variety Plan',open:true},{id:'fstr',name:'Daily Stretch',kind:'stretch',open:true},{id:'fbw',name:'Bodyweight · 5 Day',open:true},{id:'f15',name:'15-Min Daily Plan',open:false},{id:'f25',name:'2025 Training Plan',open:false}],routines:[...planVar(),...planStretch(),...planBW(),...plan15().map(r=>Object.assign(r,{day:null})),...plan25()],active:null,history:[],measures:[],food:blankFood()}}
 
 /* ================= state ================= */
@@ -882,6 +908,10 @@ if(!S.set.absV2){const oldAb=new Set(['hang_kr','cable_crunch','pallof','side_pl
  const bw=planBW(),sw=(rid,from,to)=>{const r=S.routines.find(x=>x.id===rid);if(!r)return;const k=r.items.findIndex(i=>i.ex===from);const n=bw.find(x=>x.id===rid).items.find(i=>i.ex===to);if(k>=0&&n)r.items[k]=n};
  sw('rbw2','plank','crunch');sw('rbw4','side_plank','bicycle');sw('rbw5','hollow','v_up')}
 S.set.absV2=1;
+if(!S.set.varV4){const add=(rid,ex,to)=>{const r=S.routines.find(x=>x.id===rid),it=r&&r.items.find(i=>i.ex===ex);if(!it)return;const ws=it.sets.filter(x=>x.t!=='W');if(ws.length===to-1)it.sets.push(clone(ws[ws.length-1]))};add('rvtue','sa_pushdown',4);add('rvwed','hammer',4);add('rvfri','lat_raise',4);add('rvfri','oh_ext',4);add('rvsat','cable_curl',4);
+ const su=S.routines.find(x=>x.id==='rvsun');if(su&&!su.items.some(i=>i.ex==='lat_raise')){const k=su.items.findIndex(i=>EXd(i.ex).m==='Abdominals'),it=X('lat_raise',45,Ns(2,'12-15',25),'Strict, no swinging. Extra shoulder work on the light day.');if(k>=0)su.items.splice(k,0,it);else su.items.push(it)}}
+S.set.varV4=1;
+if(!Array.isArray(S.set.pins))S.set.pins=[];
 }
 prep(S);
 const IDB={p:null,
@@ -1024,7 +1054,7 @@ function vHome(){
  const now=new Date(),today=now.getDay(),sel=ui.homeDay??today,set=logged();
  const mon=new Date(day0(now));mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
  const strip=[0,1,2,3,4,5,6].map(k=>{const d=new Date(mon);d.setDate(mon.getDate()+k);const dow=d.getDay();return `<button class="wd${set.has(dkey(d))?' log':''}${dow===today?' now':''}${dow===sel?' sel':''}" data-act="hday" data-d="${dow}" aria-label="${DAYS[dow]}"><small>${'SMTWTFS'[dow]}</small><b>${d.getDate()}</b><i></i></button>`}).join('');
- const r=S.routines.find(x=>x.day===sel&&!isStrR(x)),sr=S.routines.find(x=>x.day===sel&&isStrR(x));
+ const r=homeRoutine(sel),sr=S.routines.find(x=>x.day===sel&&isStrR(x));
  const ds=dayStreak(set);
  let wc=0;for(let k=0;k<7;k++){const d=new Date(mon);d.setDate(mon.getDate()+k);if(set.has(dkey(d)))wc++}
  const lastW=hist().find(isTrain),C=326.73;
@@ -1039,14 +1069,51 @@ function vHome(){
  const inst=!standalone()&&installEvt?`<div class="banner"><div><b>Install Lift15</b><span class="sm mute">Home-screen icon, full screen, works offline</span></div><button class="pbtn" data-act="install">Install</button></div>`:'';
  return hdrTab('Home')+`<main class="scr">${inst}${hero}${card}<div class="sec">History</div>${feedHTML()}</main>`;
 }
+/* ----- active plan + pinned routines (Workout tab) ----- */
+function rMin(r){if(isStrR(r))return estMin(r);let t=0,n=0;for(const it of r.items){const k=EXd(it.ex).k;n++;it.sets.forEach((x,j)=>{t+=x.t==='W'?50:k==='time'?(x.d||0)+10:40;if(j<it.sets.length-1)t+=x.t==='W'?60:(it.rest||0)})}t+=Math.max(0,n-1)*60;return Math.max(1,Math.round(t/60))}
+const DOW7=[1,2,3,4,5,6,0];
+function planInfo(fid){
+ const f=fid&&S.folders.find(x=>x.id===fid);if(!f)return null;
+ const rs=S.routines.filter(r=>r.folder===fid),H=hist(),today=new Date().getDay();
+ const mon=new Date(day0(Date.now()));mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const wk0=mon.getTime();
+ if(!rs.length)return{f,rs,slots:[],cur:null,dayBased:false};
+ if(rs.some(r=>r.day!=null)){
+  const slots=DOW7.map((dow,k)=>{const r=rs.find(x=>x.day===dow)||null,dt=new Date(wk0);dt.setDate(dt.getDate()+k);const ds=dt.getTime(),de=ds+864e5;return{key:'d'+dow,lab:'SMTWTFS'[dow],num:dt.getDate(),r,dow,now:dow===today,done:!!(r&&H.find(w=>w.rid===r.id&&w.start>=ds&&w.start<de))}});
+  const ti=slots.findIndex(x=>x.now);let ni=-1;for(let k=1;k<=7;k++){const x=slots[(ti+k)%7];if(x.r){ni=(ti+k)%7;break}}
+  return{f,rs,slots,cur:slots[ti],next:ni>=0?slots[ni]:null,dayBased:true};
+ }
+ let last=-1;for(const w of H){const k=rs.findIndex(r=>r.id===w.rid);if(k>=0){last=k;break}}
+ const ni=(last+1)%rs.length,slots=rs.map((r,k)=>({key:'r'+k,lab:'Day',num:k+1,r,now:k===ni,done:!!H.find(w=>w.rid===r.id&&w.start>=wk0)}));
+ return{f,rs,slots,cur:slots[ni],next:rs.length>1?slots[(ni+1)%rs.length]:null,dayBased:false};
+}
+function homeRoutine(sel){const P=planInfo(S.set.activeF);if(!P||!P.rs.length)return S.routines.find(x=>x.day===sel&&!isStrR(x));if(P.dayBased)return P.rs.find(x=>x.day===sel)||null;return P.cur&&P.cur.r}
+function planCardHTML(){
+ const P=planInfo(S.set.activeF);
+ if(!P)return `<section class="card pcard pnone"><div class="pk">${IC.pin} Active plan</div><h3>Pin the plan you're following</h3><p class="mute sm" style="margin-top:4px">Its workout for today sits right here, with the week at a glance.</p><button class="bb mt" data-act="pchange">Choose a plan</button></section>`;
+ if(!P.rs.length)return `<section class="card pcard"><div class="rowsb"><div><div class="pk">${IC.pin} ${esc(P.f.name)}</div><h3>No routines in this folder yet</h3></div><button class="ib" data-act="pmenu" aria-label="Active plan options">${IC.dots}</button></div></section>`;
+ const sel=P.slots.find(x=>x.key===ui.wSel)||P.cur,r=sel.r;
+ const when=P.dayBased?(sel.now?'Today':DAYS[sel.dow]):(sel.now?'Up next':'Day '+sel.num);
+ const strip=`<div class="week pstrip" style="grid-template-columns:repeat(${P.slots.length},minmax(0,1fr))">${P.slots.map(x=>`<button class="wd${x.done?' log':''}${x.now?' now':''}${x===sel?' sel':''}${x.r?'':' rest'}" data-act="pday" data-k="${x.key}" aria-label="${esc((P.dayBased?DAYS[x.dow]:'Day '+x.num)+': '+(x.r?x.r.name:'rest'))}" aria-pressed="${x===sel}"><small>${x.lab}</small><b>${x.num}</b><i></i></button>`).join('')}</div>`;
+ const done=sel.done?`<span class="okc">${IC.check}Done${P.dayBased?'':' this week'}</span>`:'';
+ const head=`<div class="rowsb"><div style="min-width:0"><div class="pk">${IC.pin} ${esc(P.f.name)}</div>${r?`<button class="rtitle" data-act="ropen" data-r="${esc(r.id)}"><h2>${esc(r.name)}</h2></button>`:'<h2>Rest day</h2>'}<div class="mute sm pmeta">${when}${r?` · ~${rMin(r)} min · ${r.items.length} exercises`:''}${done}</div></div><button class="ib" data-act="pmenu" aria-label="Active plan options">${IC.dots}</button></div>`;
+ const body=r?`<button class="rexb" data-act="ropen" data-r="${esc(r.id)}"><p class="rex">${esc(r.items.map(i=>EXd(i.ex).n).join(', '))}</p></button>${S.active?`<button class="bb" data-act="resume">Resume Workout</button>`:`<button class="${sel.done?'gb':'bb'}" data-act="startr" data-r="${esc(r.id)}">${sel.done?'Do it again':'Start '+(sel.now?'':DAYS[sel.dow]?DAYS[sel.dow]+"'s ":'')+'Routine'}</button>`}`:`<p class="rex">Nothing planned. Rest, stretch, or tap another day to pull it forward.</p>`;
+ const nx=sel===P.cur&&P.next&&P.next.r?`<p class="pnext mute sm">${P.dayBased?(P.next.dow===(new Date().getDay()+1)%7?'Tomorrow':DAYS[P.next.dow]):'After that'}: ${esc(P.next.r.name)}</p>`:'';
+ return `<section class="card today pcard">${head}${strip}${body}${nx}</section>`;
+}
+function pinsHTML(){
+ const today=new Date().getDay(),sr=S.routines.find(r=>r.day===today&&isStrR(r)),pins=(S.set.pins||[]).map(routine).filter(Boolean);
+ const items=[...(sr&&!pins.includes(sr)?[{r:sr,auto:1}]:[]),...pins.map(r=>({r}))];
+ if(!items.length)return '';
+ return `<div class="sec">Pinned</div><div class="pins">${items.map(({r,auto})=>`<article class="pin"><button class="rtitle" data-act="ropen" data-r="${esc(r.id)}"><small class="mute">${auto?"Today's stretch":esc((S.folders.find(f=>f.id===r.folder)||{name:'My Routines'}).name)}</small><b>${esc(r.name)}</b><span class="mute xs">~${rMin(r)} min · ${r.items.length} exercises</span></button><button class="pbtn" data-act="startr" data-r="${esc(r.id)}">Start</button></article>`).join('')}</div>`;
+}
 function vWorkout(){
- const fol=S.folders.map(f=>{const rs=S.routines.filter(r=>r.folder===f.id);return `<div class="fold${f.open?'':' shut'}"><button data-act="fold" data-f="${esc(f.id)}">${IC.tri}${esc(f.name)} (${rs.length})</button><button class="ib" data-act="foldmenu" data-f="${esc(f.id)}" aria-label="Folder options">${IC.dots}</button></div>${f.open?rs.map(rcardHTML).join('')||'<p class="mute sm">No routines in this folder yet.</p>':''}`}).join('');
+ const fol=S.folders.map(f=>{const rs=S.routines.filter(r=>r.folder===f.id);return `<div class="fold${f.open?'':' shut'}"><button data-act="fold" data-f="${esc(f.id)}">${IC.tri}${esc(f.name)} (${rs.length})${f.id===S.set.activeF?'<span class="abadge">Active</span>':''}</button><button class="ib" data-act="foldmenu" data-f="${esc(f.id)}" aria-label="Folder options">${IC.dots}</button></div>${f.open?rs.map(rcardHTML).join('')||'<p class="mute sm">No routines in this folder yet.</p>':''}`}).join('');
  const loose=S.routines.filter(r=>!S.folders.some(f=>f.id===r.folder));
- return hdrTab('Workout')+`<main class="scr"><div class="sec" style="margin-top:4px">Quick Start</div><button class="gb" data-act="empty">${IC.plus} Start Empty Workout</button>
+ return hdrTab('Workout')+`<main class="scr">${planCardHTML()}${pinsHTML()}<div class="sec">Quick Start</div><button class="gb" data-act="empty">${IC.plus} Start Empty Workout</button>
  <div class="sec">Routines</div><div class="g2"><button class="tile" data-act="newr">${IC.clip}New Routine</button><button class="tile" data-act="newf">${IC.folder}New Folder</button></div>
  ${fol}${loose.length?`<div class="fold"><button>${IC.tri}My Routines (${loose.length})</button></div>${loose.map(rcardHTML).join('')}`:''}</main>`;
 }
-const rcardHTML=r=>`<article class="rcard"><div class="rowsb"><button class="rtitle" data-act="ropen" data-r="${esc(r.id)}"><h3>${esc(r.name)}</h3></button><button class="ib" style="margin:-10px -10px 0 0" data-act="rmenu" data-r="${esc(r.id)}" aria-label="Routine options">${IC.dots}</button></div><button class="rexb" data-act="ropen" data-r="${esc(r.id)}"><p class="rex">${esc(r.items.map(i=>EXd(i.ex).n).join(', '))||'No exercises yet'}</p></button><button class="bb" data-act="startr" data-r="${esc(r.id)}">Start Routine</button></article>`;
+const rcardHTML=r=>`<article class="rcard"><div class="rowsb"><button class="rtitle" data-act="ropen" data-r="${esc(r.id)}"><h3>${(S.set.pins||[]).includes(r.id)?`<span class="rpin">${IC.pin}</span>`:''}${esc(r.name)}</h3></button><button class="ib" style="margin:-10px -10px 0 0" data-act="rmenu" data-r="${esc(r.id)}" aria-label="Routine options">${IC.dots}</button></div><button class="rexb" data-act="ropen" data-r="${esc(r.id)}"><p class="rex">${esc(r.items.map(i=>EXd(i.ex).n).join(', '))||'No exercises yet'}</p></button><button class="bb" data-act="startr" data-r="${esc(r.id)}">Start Routine</button></article>`;
 function profData(range,metric){
  if(range!=='all')return weekData(range,metric);
  const th=trainH();if(!th.length)return weekData(12,metric);
@@ -2164,6 +2231,12 @@ document.addEventListener('input',ev=>{
  if(d.aig!=null){const it=top.items[+d.aig];it.g=t.value;const el=$('#aiv'+d.aig);if(el)el.textContent=aiLine(it);const tt=$('#aitot');if(tt)tt.innerHTML=macroCols(aiTot(top));return}
  if(d.aim!=null){top.meal=+t.value;const b=$('#aibtn');if(b)b.textContent=aiBtnTxt(top)}
 });
+
+/* ----- active plan actions ----- */
+Object.assign(IC,{pin:'<svg viewBox="0 0 24 24"><path d="M9 3.5h6l-1 5.5 3.5 4h-11L10 9z"/><path d="M12 13v7.5"/></svg>'});
+FA.pday=d=>{const P=planInfo(S.set.activeF),x=P&&P.slots.find(z=>z.key===d.k);ui.wSel=!x||x===P.cur?null:d.k;render()};
+FA.pchange=()=>{const fs=S.folders.filter(f=>f.kind!=='stretch');menu('Active plan',[...fs.map(f=>[(f.id===S.set.activeF?'✓ ':'')+esc(f.name),'',()=>{S.set.activeF=f.id;ui.wSel=null;save();render();scrollTo(0,0)}]),['No active plan','',()=>{S.set.activeF=null;ui.wSel=null;save();render()}]])};
+FA.pmenu=()=>{const P=planInfo(S.set.activeF),sel=P&&(P.slots.find(x=>x.key===ui.wSel)||P.cur),r=sel&&sel.r;menu(P?P.f.name:'Active plan',[['Change active plan','',FA.pchange],...(r?[['Edit '+esc(r.name),'',()=>openEditor(r,false)]]:[]),['Unpin this plan','',()=>{S.set.activeF=null;ui.wSel=null;save();render()}]])};
 /* another window (e.g. a link opened in a browser tab) may have saved newer data: pick it up when we come back */
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!ready||!idbOK)return;IDB.get('state').then(d=>{if(d&&d.routines&&(d.mod||0)>(S.mod||0)){prep(d);recomputePRs();applyUI();render()}}).catch(()=>{})});
 
@@ -2199,10 +2272,10 @@ document.addEventListener('click',ev=>{
   case'prange':menu('Range',[[ 'Last 3 months','',()=>{ui.pR=12;render()}],['Last 6 months','',()=>{ui.pR=26;render()}],['Last 12 months','',()=>{ui.pR=52;render()}],['All time','',()=>{ui.pR='all';render()}]]);break;
   case'str':ui.stR=d.r==='all'?'all':+d.r;render();break;
   case'fold':{const f=S.folders.find(x=>x.id===d.f);if(f){f.open=!f.open;save();render()}break}
-  case'foldmenu':{const f=S.folders.find(x=>x.id===d.f);menu(f.name,[['Add routine to this folder','',()=>openEditor({id:uid('r'),folder:f.id,day:null,name:'',note:'',items:[]},true)],['Rename folder','',()=>sheet('Rename folder','<input class="inp" data-v="n" value="'+esc(f.name)+'">',[['Save','bb',v=>{f.name=(v.n||'').trim()||f.name;save();render()}],['Cancel','gb']])],['Delete folder','red',()=>confirmS('Delete folder?','Its routines move to My Routines.','Delete',()=>{S.folders=S.folders.filter(x=>x!==f);S.routines.forEach(r=>{if(r.folder===f.id)r.folder=null});save();render()},1)]]);break}
+  case'foldmenu':{const f=S.folders.find(x=>x.id===d.f);menu(f.name,[f.id===S.set.activeF?['Unpin as active plan','',()=>{S.set.activeF=null;ui.wSel=null;save();render()}]:['Pin as active plan','',()=>{S.set.activeF=f.id;ui.wSel=null;save();render();scrollTo(0,0);toast(f.name+' is pinned to the top')}],['Add routine to this folder','',()=>openEditor({id:uid('r'),folder:f.id,day:null,name:'',note:'',items:[]},true)],['Rename folder','',()=>sheet('Rename folder','<input class="inp" data-v="n" value="'+esc(f.name)+'">',[['Save','bb',v=>{f.name=(v.n||'').trim()||f.name;save();render()}],['Cancel','gb']])],['Delete folder','red',()=>confirmS('Delete folder?','Its routines move to My Routines.','Delete',()=>{S.folders=S.folders.filter(x=>x!==f);S.routines.forEach(r=>{if(r.folder===f.id)r.folder=null});save();render()},1)]]);break}
   case'newf':sheet('New folder','<input class="inp" data-v="n" placeholder="Folder name">',[['Create','bb',v=>{const n=(v.n||'').trim();if(n){S.folders.push({id:uid('f'),name:n,open:true});save();render()}}],['Cancel','gb']]);break;
   case'newr':openEditor({id:uid('r'),folder:S.folders[0]?S.folders[0].id:null,day:null,name:'',note:'',items:[]},true);break;
-  case'rmenu':{const r=routine(d.r);menu(r.name,[['Edit Routine','',()=>openEditor(r,false)],['Duplicate Routine','',()=>{const c=clone(r);c.id=uid('r');c.name=r.name+' (copy)';c.day=null;S.routines.splice(S.routines.indexOf(r)+1,0,c);save();render()}],['Move to folder','',()=>menu('Move to',[...S.folders.map(f=>[esc(f.name),'',()=>{r.folder=f.id;save();render()}]),['My Routines','',()=>{r.folder=null;save();render()}]])],['Delete Routine','red',()=>confirmS('Delete routine?',esc(r.name)+' will be removed. Workout history stays.','Delete',()=>{S.routines=S.routines.filter(x=>x!==r);save();const t=ui.stack[ui.stack.length-1];if(t&&t.s==='routine'&&t.id===r.id)back();else render()},1)]]);break}
+  case'rmenu':{const r=routine(d.r);const pinned=(S.set.pins||[]).includes(r.id);menu(r.name,[[pinned?'Unpin from top':'Pin to top','',()=>{S.set.pins=pinned?S.set.pins.filter(x=>x!==r.id):[...(S.set.pins||[]),r.id];save();render();if(!pinned){scrollTo(0,0);toast('Pinned to the top of Workout')}}],['Edit Routine','',()=>openEditor(r,false)],['Duplicate Routine','',()=>{const c=clone(r);c.id=uid('r');c.name=r.name+' (copy)';c.day=null;S.routines.splice(S.routines.indexOf(r)+1,0,c);save();render()}],['Move to folder','',()=>menu('Move to',[...S.folders.map(f=>[esc(f.name),'',()=>{r.folder=f.id;save();render()}]),['My Routines','',()=>{r.folder=null;save();render()}]])],['Delete Routine','red',()=>confirmS('Delete routine?',esc(r.name)+' will be removed. Workout history stays.','Delete',()=>{S.routines=S.routines.filter(x=>x!==r);save();const t=ui.stack[ui.stack.length-1];if(t&&t.s==='routine'&&t.id===r.id)back();else render()},1)]]);break}
   case'rdel':{const id=d.r;confirmS('Delete routine?','Workout history stays.','Delete',()=>{S.routines=S.routines.filter(x=>x.id!==id);save();back()},1);break}
   /* log */
   case'finish':{const n=logStats().n;if(!n){sheet('No completed sets',`<p class="shb">Tick off at least one set to save this workout, or discard it.</p>`,[['Keep going','bb'],['Discard Workout','gb red',discardActive]]);break}push({s:'save',title:a.title,desc:'',end:Date.now()});break}
