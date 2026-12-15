@@ -1,17 +1,30 @@
 {
-  "name": "Lift15",
-  "short_name": "Lift15",
-  "description": "Workout tracker: 15-minute daily plan, set logging, rest timer, history and records.",
+  "name": "HealthOS",
+  "short_name": "HealthOS",
+  "description": "Workouts, stretching and food tracking: daily plans, set logging, food diary and progress.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "icons": [
-    {"src": "icon3-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon3-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon3-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon4-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon4-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon4-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

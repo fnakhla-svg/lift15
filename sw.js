@@ -1,6 +1,6 @@
-const CACHE='lift15-v16';
+const CACHE='lift15-v17';
 const DATA='lift15-data-sr28';
-const ASSETS=['./','index.html','manifest.webmanifest','icon3-192.png','icon3-512.png','icon3-maskable-512.png','fonts/barlow-condensed-latin-700-normal.woff2','fonts/barlow-condensed-latin-800-normal.woff2','fonts/inter-latin-wght-normal.woff2','fonts/space-grotesk-latin-wght-normal.woff2'];
+const ASSETS=['./','index.html','manifest.webmanifest','icon4-192.png','icon4-180.png','icon4-512.png','icon4-maskable-512.png','fonts/barlow-condensed-latin-700-normal.woff2','fonts/barlow-condensed-latin-800-normal.woff2','fonts/inter-latin-wght-normal.woff2','fonts/space-grotesk-latin-wght-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>caches.open(DATA)).then(c=>c.add('usda-sr28.json').catch(()=>{})).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==DATA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
