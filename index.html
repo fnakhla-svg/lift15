@@ -486,6 +486,13 @@ html .fsh .sec{margin:0}
 [data-ui=pulse] .pin{border-radius:22px;border:1px solid var(--line)}
 [data-ui=bold] .pin{border:2px solid #111;background:#fff}
 [data-ui=bold] .today .pk,[data-ui=bold] .today .okc{color:#111}
+.hdra{display:flex;align-items:center;gap:2px}
+.fstar svg{width:24px;height:24px}
+.fstar.on{color:#ffc53d}.fstar.on svg{fill:currentColor}
+.fsr{display:inline-flex;vertical-align:-2px;margin-right:5px;color:#ffc53d}
+.fsr svg{width:15px;height:15px;fill:currentColor}
+.tag.t-ref{background:rgba(48,209,88,.2)}
+[data-ui=bold] .fstar.on,[data-ui=bold] .fsr{color:#d98e00}
 /* ===================== PULSE ===================== */
 html[data-ui=pulse]{color-scheme:dark;--bg:#08090b;--card:#121418;--card2:#1b1e23;--card3:#272b31;--ink:#f3f5f7;--mute:#8b919b;--line:#22262c;--grid:#1f2328;--acc:#c6ff3d;--accInk:#0a0b0d;--acc2:#c6ff3d;--accD:rgba(198,255,61,.13);--av:linear-gradient(135deg,#c6ff3d,#35d7ff);--avInk:#0a0b0d;--th:#1b1e23;--thInk:#c6ff3d;--rowAlt:transparent;--okrow:rgba(198,255,61,.12);--ckDone:#c6ff3d;--ckInk:#0a0b0d;--navbg:rgba(19,21,25,.88);--sep:transparent;--navh:92px;--yellow:#ffd23f;--accRGB:198 255 61;--disp:"Barlow Condensed",system-ui,sans-serif;--body:"Inter V",system-ui,-apple-system,Roboto,sans-serif}
 html[data-ui=pulse] body{background:radial-gradient(130% 46% at 50% -6%,rgb(var(--accRGB) / .09),transparent 60%) fixed,var(--bg)}
@@ -889,7 +896,7 @@ try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
 function prep(x){S=x;
 if(!S||!S.routines)S=blank();
 S=Object.assign(blank(),S);S.set=Object.assign(blank().set,S.set);
-{const bf=blankFood();S.food=Object.assign(bf,S.food||{});S.food.goals=Object.assign(blankFood().goals,S.food.goals);S.food.prof=Object.assign(blankFood().prof,S.food.prof);for(const k of['days','foods','last'])if(!S.food[k]||typeof S.food[k]!=='object')S.food[k]={};if(!Array.isArray(S.food.meals))S.food.meals=[]}
+{const bf=blankFood();S.food=Object.assign(bf,S.food||{});S.food.goals=Object.assign(blankFood().goals,S.food.goals);S.food.prof=Object.assign(blankFood().prof,S.food.prof);for(const k of['days','foods','last'])if(!S.food[k]||typeof S.food[k]!=='object')S.food[k]={};if(!Array.isArray(S.food.meals))S.food.meals=[];if(!Array.isArray(S.food.fav))S.food.fav=[]}
 if(!S.set.varDone&&!S.folders.some(f=>f.id==='fvar')){const pv=planVar(),days=new Set(pv.map(r=>r.day));S.routines.forEach(r=>{const f=S.folders.find(x=>x.id===r.folder);if(!(f&&f.kind==='stretch')&&days.has(r.day))r.day=null});S.routines.unshift(...pv);S.folders.unshift({id:'fvar',name:'Variety Plan',open:true});const f15=S.folders.find(f=>f.id==='f15');if(f15)f15.open=false}
 S.set.varDone=true;
 if((S.set.varV||1)<2){const pv=planVar(),ids=new Set(pv.map(r=>r.id));S.routines=S.routines.map(r=>{if(!ids.has(r.id))return r;const n=pv.find(x=>x.id===r.id);n.day=r.day;n.folder=r.folder;return n})}
@@ -1576,7 +1583,7 @@ const FLOW=new Set(['fadd','food','scan','fnew']);
 const OFFT={};let USDA=null,usdaP=null,usdaErr=false,fsT=null;
 
 /* ----- model ----- */
-function blankFood(){return{goals:{kcal:null,p:null,c:null,f:null},prof:{sex:'m',age:null,hcm:null,wt:null,bf:null,act:1.375,rate:0,ppl:1,carb:50},days:{},foods:{},last:{},meals:[]}}
+function blankFood(){return{fav:[],goals:{kcal:null,p:null,c:null,f:null},prof:{sex:'m',age:null,hcm:null,wt:null,bf:null,act:1.375,rate:0,ppl:1,carb:50},days:{},foods:{},last:{},meals:[]}}
 const todayK=()=>dkey(Date.now());
 const curDk=()=>ui.fDay||todayK();
 const dkT=dk=>new Date(dk+'T12:00:00').getTime();
@@ -1590,8 +1597,16 @@ const fq=q=>String(Math.round((+q||0)*100)/100);
 const r1=v=>v==null?'—':Math.abs(v)<10?String(Math.round(v*10)/10):fmtN(v);
 const normCode=c=>{c=String(c||'').replace(/\D/g,'');if(c.length===12)c='0'+c;return c};
 function amtTxt(q,l){return /^(g|oz|lb|ml|fl oz)$/.test(l)?fq(q)+' '+l:+q===1?l:fq(q)+' × '+l}
-function getFood(id){if(!id)return null;if(S.food.foods[id])return S.food.foods[id];if(OFFT[id])return OFFT[id];if(USDA&&id[0]==='u'){const r=USDA.byId.get(id);if(r)return usdaFood(r)}return null}
-function usdaFood(r){return{id:r.id,n:r.n,src:'usda',per:'100g',v:r.v,us:r.pt.map(p=>({l:p.l,m:p.g/100}))}}
+const REF_FOODS=[
+ {id:'x05338',boost:7,n:'Rice, white, jasmine, cooked (boiled in water, no salt or fat)',src:'ref',per:'100g',v:{kcal:115,p:2.4,f:0.2,c:25.7,fib:0,sug:0.1,sat:0,mono:0.1,poly:0.1,trans:null,chol:null,na:0,k:10,ca:0,fe:0,va:0,vc:0,vd:0},us:[{l:'1 cup (158 g)',m:1.58}],al:'jasmine rice thai fragrant hom mali',
+  note:'Norwegian Food Composition Database (Matvaretabellen, Norwegian Food Safety Authority), food 05.338 “Rice, Jasmin, cooked”, per 100 g. Calculated from uncooked jasmine rice (food 05.306). The cup weight (158 g) is USDA’s for cooked long-grain white rice. Cooked rice varies with how much water it soaks up, so for the most accurate number weigh it dry and log the uncooked entry.'},
+ {id:'x05306',n:'Rice, white, jasmine, uncooked (dry)',src:'ref',per:'100g',v:{kcal:355,p:7.5,f:0.7,c:79.6,fib:0,sug:0.2,sat:0.1,mono:0.2,poly:0.2,trans:null,chol:null,na:1,k:56,ca:0,fe:0,va:0,vc:0,vd:0},us:[{l:'1/4 cup dry (45 g)',m:.45},{l:'1 cup dry (185 g)',m:1.85}],al:'jasmine rice thai fragrant hom mali raw',
+  note:'Norwegian Food Composition Database (Matvaretabellen, Norwegian Food Safety Authority), food 05.306 “Rice, Jasmin, uncooked”, per 100 g; protein and fat are lab-analysed. Cup weight (185 g) is USDA’s for uncooked long-grain white rice; 45 g is the usual label serving. Weighing rice dry is the most accurate way to log it: 100 g dry makes about 300 g cooked.'}
+];
+const REFB=new Map(REF_FOODS.map(f=>[f.id,f]));
+function getFood(id){if(!id)return null;if(S.food.foods[id])return S.food.foods[id];if(OFFT[id])return OFFT[id];if(REFB.has(id))return REFB.get(id);if(USDA&&id[0]==='u'){const r=USDA.byId.get(id);if(r)return usdaFood(r)}return null}
+function usdaFood(r){if(r.ref)return REFB.get(r.id);return{id:r.id,n:r.n,src:'usda',per:'100g',v:r.v,us:r.pt.map(p=>({l:p.l,m:p.g/100}))}}
+let REFROWS=null;const refRows=()=>REFROWS||(REFROWS=REF_FOODS.map(f=>({id:f.id,ref:1,n:f.n,g:20,w:words(f.n+' '+f.al),fs:words(f.n.split(',')[0]).length,len:f.n.length,bonus:f.boost||5,pw:[],bw:[]})));
 function fUnits(f){
  const u=(f.us||[]).map(x=>({l:x.l,m:x.m})),ml=!!f.liq;
  if(f.per==='100g'){u.push({l:ml?'ml':'g',m:.01},{l:ml?'fl oz':'oz',m:ml?.295735:.283495});if(!ml)u.push({l:'lb',m:4.53592})}
@@ -1664,17 +1679,14 @@ function mScore(toks,w,fsN,len){
 }
 function fSearch(q){
  const toks=words(q);if(!toks.length)return{own:[],usda:[]};
- const useB=id=>{const L=S.food.last[id];return L?12+Math.min(L.n,10):0};
+ const fav=new Set(S.food.fav),useB=id=>{const L=S.food.last[id];return(L?12+Math.min(L.n,10):0)+(fav.has(id)?25:0)};
  const own=[];
- for(const f of Object.values(S.food.foods)){if(f.hid||f.src==='usda')continue;const r=mScore(toks,words(f.n+' '+(f.b||'')),words(f.n.split(',')[0]).length,f.n.length);if(!r.miss)own.push({f,s:r.s+useB(f.id)})}
+ for(const f of Object.values(S.food.foods)){if(f.hid||((f.src==='usda'||f.src==='ref')&&!fav.has(f.id)))continue;const r=mScore(toks,words(f.n+' '+(f.b||'')),words(f.n.split(',')[0]).length,f.n.length);if(!r.miss)own.push({f,s:r.s+useB(f.id)})}
  own.sort((a,b)=>b.s-a.s);
- let us=[];
- if(USDA){
-  const tset=new Set(toks),pen=r=>{let p=0;for(const[x,v]of r.pw)if(!tset.has(x))p+=v;if(r.bw.length&&!toks.some(t=>r.bw.some(b=>b.startsWith(t))))p+=4;return p};
-  const run=allow=>{const out=[];for(const r of USDA.rows){const m=mScore(toks,r.w,r.fs,r.len);if(m.miss>allow)continue;out.push({r,s:m.s+r.bonus-pen(r)-(GPEN[r.g]||0)-m.miss*12+useB(r.id)})}return out};
+  let us=[];const tset=new Set(toks),pen=r=>{let p=0;for(const[x,v]of r.pw)if(!tset.has(x))p+=v;if(r.bw.length&&!toks.some(t=>r.bw.some(b=>b.startsWith(t))))p+=4;return p};
+  const rows=USDA?[...refRows(),...USDA.rows]:refRows(),run=allow=>{const out=[];for(const r of rows){if(fav.has(r.id))continue;const m=mScore(toks,r.w,r.fs,r.len);if(m.miss>allow)continue;out.push({r,s:m.s+r.bonus-pen(r)-(GPEN[r.g]||0)-m.miss*12+useB(r.id)})}return out};
   us=run(0);if(us.length<6&&toks.length>1){const seen=new Set(us.map(x=>x.r));us=us.concat(run(1).filter(x=>!seen.has(x.r)))}
   us.sort((a,b)=>b.s-a.s);us=us.slice(0,50);
- }
  return{own:own.slice(0,12).map(x=>x.f),usda:us.map(x=>usdaFood(x.r))};
 }
 
@@ -1713,10 +1725,10 @@ async function offSearch(q){
 }
 
 /* ----- shared pieces ----- */
-const srcTag=f=>f.src==='usda'?'USDA':f.src==='off'?'Label':f.src==='rec'?'Recipe':f.src==='ai'?'Claude':'Mine';
+const srcTag=f=>f.src==='usda'?'USDA':f.src==='ref'?'Ref':f.src==='off'?'Label':f.src==='rec'?'Recipe':f.src==='ai'?'Claude':'Mine';
 function fRow(f){
  const us=fUnits(f),a=defAmt(f),u=us[a.ui]||us[0],kc=(f.v.kcal||0)*u.m*a.q;
- return `<div class="frow"><button class="frm" data-act="fopen" data-fid="${esc(f.id)}"><b>${esc(f.n)}</b><span class="mute xs"><span class="tag t-${f.src}">${srcTag(f)}</span>${esc([f.b,amtTxt(a.q,u.l)].filter(Boolean).join(' · '))} · ${fmtN(kc)} kcal</span></button><button class="fplus" data-act="fqa" data-fid="${esc(f.id)}" aria-label="Add ${esc(f.n)}">${IC.plus}</button></div>`;
+ return `<div class="frow"><button class="frm" data-act="fopen" data-fid="${esc(f.id)}"><b>${S.food.fav.includes(f.id)?`<span class="fsr">${IC.star}</span>`:''}${esc(f.n)}</b><span class="mute xs"><span class="tag t-${f.src}">${srcTag(f)}</span>${esc([f.b,amtTxt(a.q,u.l)].filter(Boolean).join(' · '))} · ${fmtN(kc)} kcal</span></button><button class="fplus" data-act="fqa" data-fid="${esc(f.id)}" aria-label="Add ${esc(f.n)}">${IC.plus}</button></div>`;
 }
 function donut(v){
  const pc=(v.p||0)*4,cc=(v.c||0)*4,fc=(v.f||0)*9,t=pc+cc+fc,C=2*Math.PI*40;let off=0;
@@ -1771,8 +1783,8 @@ function faddList(top){
  const q=(top.q||'').trim();
  if(q){
   const r=fSearch(q);let h='';
-  const own=r.own.filter(f=>f.id!==top.rid);if(own.length)h+=`<div class="sec">Your foods</div>`+own.map(fRow).join('');
-  h+=`<div class="sec">Whole foods · USDA lab data</div>`+(USDA?(r.usda.map(fRow).join('')||'<p class="mute sm">No match in the USDA list. Try fewer or simpler words.</p>'):usdaErr?`<p class="mute sm">Couldn't load the food list.</p><button class="gb" data-act="fusdare">Try again</button>`:'<p class="mute sm">Loading the food list…</p>');
+  const own=r.own.filter(f=>f.id!==top.rid);if(own.length)h+=`<div class="sec">Favourites and your foods</div>`+own.map(fRow).join('');
+  h+=`<div class="sec">Whole foods · lab data</div>`+(USDA?(r.usda.map(fRow).join('')||'<p class="mute sm">No match in the USDA list. Try fewer or simpler words.</p>'):usdaErr?`<p class="mute sm">Couldn't load the food list.</p><button class="gb" data-act="fusdare">Try again</button>`:'<p class="mute sm">Loading the food list…</p>');
   h+=`<div class="sec">Packaged foods · Open Food Facts</div>`;
   if(top.offQ===q&&top.offSt==='done')h+=top.off.length?top.off.map(id=>fRow(getFood(id))).join(''):'<p class="mute sm">No packaged foods found. Try the brand name, or scan the barcode.</p>';
   else if(top.offQ===q&&top.offSt==='load')h+='<p class="mute sm">Searching…</p>';
@@ -1780,10 +1792,13 @@ function faddList(top){
   else h+=`<button class="gb" data-act="foff">${IC.search} Search packaged foods for “${esc(q)}”</button>`;
   return h;
  }
- const rec=top.mode==='rec',tabs=[['recent','Recent'],['freq','Frequent'],['mine','My Foods'],...(rec?[]:[['meals','Meals']]),['recipes','Recipes']],t=top.tab||'recent';
+ const rec=top.mode==='rec',tabs=[['fav','Favourites'],['recent','Recent'],['freq','Frequent'],['mine','My Foods'],...(rec?[]:[['meals','Meals']]),['recipes','Recipes']],t=top.tab||'recent';
  let h=`<div class="pills fpills">${tabs.map(([k,l])=>`<button class="pill2${t===k?' on':''}" data-act="ftab" data-t="${k}">${l}</button>`).join('')}</div>`;
  const vis=id=>{const f=getFood(id);return f&&!f.hid&&f.v?f:null};
- if(t==='recent'||t==='freq'){
+ if(t==='fav'){
+  const ls=S.food.fav.map(vis).filter(f=>f&&(!rec||f.id!==top.rid)).sort((a,b)=>a.n.localeCompare(b.n));
+  h+=ls.length?ls.map(fRow).join(''):`<div class="empty"><p>Tap the <span class="fsr">${IC.star}</span> on any food to keep it here. Favourites also come first when you search.</p></div>`;
+ }else if(t==='recent'||t==='freq'){
   const ls=Object.entries(S.food.last).map(([id,L])=>({f:vis(id),L})).filter(x=>x.f&&(!rec||x.f.id!==top.rid)).sort((a,b)=>t==='recent'?b.L.t-a.L.t:b.L.n-a.L.n||b.L.t-a.L.t).slice(0,40);
   h+=ls.length?ls.map(x=>fRow(x.f)).join(''):`<div class="empty"><p>${t==='recent'?'Foods you log show up here.':'Your most-logged foods show up here.'} Search above, scan a barcode, or create a food.</p></div>`;
  }else if(t==='mine'){
@@ -1808,6 +1823,7 @@ function fdPanel(top,f,us){
  return `${macroCols(v)}${g?`<p class="mute xs" style="text-align:center;margin-top:8px">${fmtN(g)} ${f.liq?'ml':'g'} in total</p>`:''}${bad!=null?`<div class="warn">These numbers don't add up: ${fmtN(f.v.kcal*x)} kcal listed, but the protein, carbs and fat work out to about ${fmtN(bad*x)} kcal. Check it against the label${f.src==='off'?', then use “Fix and save as my food” below':''}.</div>`:''}<div class="sec">Nutrition facts</div>${factsHTML(v)}`;
 }
 function srcNote(f){
+ if(f.src==='ref')return `<p class="help" style="margin-top:0">${esc(f.note)}</p>`;
  if(f.src==='usda')return `<p class="help" style="margin-top:0">USDA lab-analyzed data (Standard Reference, release 28), per 100 g as published. Pick the entry that matches how you weighed it: raw and cooked meat differ a lot. USDA food #${esc(f.id.slice(1))}.</p>`;
  if(f.src==='off')return `<p class="help" style="margin-top:0">From the package label via Open Food Facts, a crowd-sourced database (Open Database License). Barcode ${esc(f.code||'')}. Check it against your label once. If anything differs, fix it and HealthOS uses your copy from then on.</p><button class="gb mt" data-act="ffix">${IC.pen} Fix and save as my food</button>`;
  if(f.src==='ai')return `<p class="help" style="margin-top:0">Claude's estimate from a meal photo${f.at?' on '+esc(new Date(f.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}. Treat it as rough: weigh it or check a label when you can, and change the grams above if you know better.</p>`;
@@ -1823,7 +1839,8 @@ V.food=top=>{
   if(pre){let k=us.findIndex(u=>u.l===pre.l&&Math.abs(u.m-pre.m)<1e-9);if(k<0){top.xu={l:pre.l,m:pre.m};k=us.length}top.ui=k;top.q=pre.q}else{const a=defAmt(f);top.ui=a.ui;top.q=a.q}
  }
  const us=unitsFor(top,f),mode=top.mode||'diary',isE=!!top.eid;
- return hdrSub(isE?'Edit Entry':mode==='diary'?'Add Food':'Ingredient',`<button class="tb" data-act="fsave">${isE||mode==='ring'?'Save':'Add'}</button>`)+`<main class="scr">
+ const fv=S.food.fav.includes(f.id);
+ return hdrSub(isE?'Edit Entry':mode==='diary'?'Add Food':'Ingredient',`<span class="hdra"><button class="ib fstar${fv?' on':''}" data-act="ffav" aria-pressed="${fv}" aria-label="${fv?'Remove from':'Add to'} favourites">${IC.star}</button><button class="tb" data-act="fsave">${isE||mode==='ring'?'Save':'Add'}</button></span>`)+`<main class="scr">
  <h2 class="fdn">${esc(f.n)}</h2><div class="mute sm" style="margin-top:6px"><span class="tag t-${f.src}">${srcTag(f)}</span>${esc(f.b||'')}</div>
  <div class="card mt fam">
   <div class="setr"><b>Servings</b><input class="in" data-fq inputmode="decimal" value="${esc(fq(top.q))}" aria-label="Number of servings"></div>
@@ -2040,7 +2057,9 @@ FA.fday=d=>{const n=ui.stack.length;ui.fDay=d.d===todayK()?null:d.d;ui.tab='food
 FA.fdshift=d=>{const k=dkAdd(curDk(),+d.n);ui.fDay=k===todayK()?null:k;render()};
 FA.fdtoday=()=>{ui.fDay=null;render()};
 FA.fwater=d=>{const D=fDay(curDk());D.w=Math.max(0,(D.w||0)+(+d.n));save();render()};
-FA.faddopen=d=>push({s:'fadd',dk:curDk(),meal:+d.m,mode:'diary',q:'',tab:'recent'});
+Object.assign(IC,{star:'<svg viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>'});
+FA.ffav=()=>{const t=topS(),f=t&&getFood(t.fid);if(!f)return;const on=S.food.fav.includes(f.id);if(on)S.food.fav=S.food.fav.filter(x=>x!==f.id);else{ensureFood(f);S.food.fav.push(f.id)}save();const b=$('.fstar');if(b){b.classList.toggle('on',!on);b.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-label',(on?'Add to':'Remove from')+' favourites')}toast(on?'Removed from favourites':'Added to favourites')};
+FA.faddopen=d=>push({s:'fadd',dk:curDk(),meal:+d.m,mode:'diary',q:'',tab:S.food.fav.length?'fav':'recent'});
 FA.ftab=d=>{const t=topS();if(t&&t.s==='fadd'){t.tab=d.t;refreshFS()}};
 FA.fusdare=()=>{loadUSDA();refreshFS()};
 FA.fopen=d=>{const t=topS();if(!t)return;const f=getFood(d.fid);if(!f)return;if(f.src==='off')OFFT[f.id]=OFFT[f.id]||f;push({s:'food',id:d.fid,fid:d.fid,dk:t.dk,meal:t.meal,mode:t.mode==='rec'?'rec':'diary'})};
