@@ -34,10 +34,55 @@ def usda(ndb):
     return {'id': f'u{ndb}', 'n': r[1], 'src': 'usda', 'per': '100g', 'v': v, 'us': us}
 
 
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from recipe_foods import A, REF
+REFJ = {'x05338': None, 'x05306': None}  # jasmine rice: already in the app's REF_FOODS
+
+
 def food(fid):
     if isinstance(fid, int):
         return usda(fid)
+    if isinstance(fid, str) and fid.startswith('u'):
+        return usda(int(fid[1:]))
+    if fid in REF:
+        r = REF[fid]
+        return {'id': fid, 'n': r['n'], 'src': 'ref', 'per': '100g', 'v': r['v'], 'us': r['us'], 'al': r['al'], 'note': r['note']}
+    if fid in REFJ:
+        return {'id': fid, 'v': JAS[fid]}
     return cow[fid]
+
+
+JAS = {'x05338': dict(kcal=115, p=2.4, f=0.2, c=25.7, fib=0, sug=0.1, sat=0, mono=0.1, poly=0.1, trans=None, chol=None, na=0, k=10, ca=0, fe=0, va=0, vc=0, vd=0),
+       'x05306': dict(kcal=355, p=7.5, f=0.7, c=79.6, fib=0, sug=0.2, sat=0.1, mono=0.2, poly=0.2, trans=None, chol=None, na=1, k=56, ca=0, fe=0, va=0, vc=0, vd=0)}
+
+
+def parse_dsl(path):
+    out, cur = [], None
+    for ln, line in enumerate(open(path, encoding='utf-8'), 1):
+        line = line.rstrip('\n').strip()
+        if not line or line.startswith('//'):
+            continue
+        if line.startswith('= '):
+            f = [x.strip() for x in line[2:].split('|')]
+            k, p, c, fat = (float(x) for x in f[3].split())
+            cur = dict(key=f[0], n=f[1], ns=float(f[2]), nt=(k, p, c, fat), ing=[], est=len(f) > 4 and f[4] == 'est', note='')
+            out.append(cur)
+        elif line.startswith('# '):
+            cur['note'] = (cur['note'] + ' ' + line[2:]).strip()
+        else:
+            f = [x.strip() for x in line.split('|')]
+            al, g = f[0].split()
+            hh = f[1] if len(f) > 1 else ''
+            if al in A:
+                fid, nm = A[al]
+            else:
+                fid, nm = (int(al[1:]) if al[0] == 'u' and al[1:].isdigit() else al), None
+            if len(f) > 2 and f[2]:
+                nm = f[2]
+            if nm is None:
+                raise SystemExit(f'line {ln}: unknown ingredient {al!r} needs a name')
+            cur['ing'].append((nm, fid, float(g), hh))
+    return out
 
 
 # Ingredient: (short name, food id, grams, as written in the recipe)
@@ -231,6 +276,13 @@ R = [
     ], note="Ingredients from the linked Woks of Life recipe (Notion only had the link). It calls for beef rough flank or well-marbled chuck; this uses your stewing beef. Most of the wine's alcohol cooks off in the long braise, so 1 cup is counted as 60 g."),
 ]
 
+DSL = parse_dsl(__file__.rsplit('/', 1)[0] + '/notion_recipes.txt')
+have = {r['n'] for r in R}
+for r in DSL:
+    if r['n'] in have:
+        raise SystemExit('duplicate recipe ' + r['n'])
+    R.append(r)
+
 out_foods, out_rec, seen = [], [], set()
 rep = []
 for rc in R:
@@ -240,7 +292,7 @@ for rc in R:
     ing = []
     for nm, fid, g, hh in rc['ing']:
         f = food(fid)
-        if f['id'].startswith('u') and f['id'] not in seen:
+        if (f['id'].startswith('u') or f['id'].startswith('x_')) and f['id'] not in seen:
             seen.add(f['id'])
             out_foods.append(f)
         for k in NK:
@@ -254,6 +306,18 @@ for rc in R:
     ns = rc['ns']
     v = {k: (None if miss[k] or not has[k] else round(tot[k] / ns, 3)) for k in NK}
     kc, p, c, fat = rc['nt']
+    if rc.get('est'):
+        v = {k: None for k in NK}
+        v.update(kcal=kc, p=p, c=c, f=fat)
+    if rc.get('est'):
+        o = {'id': 'nr_' + rc['key'], 'n': rc['n'], 'b': 'Notion estimate', 'src': 'rec', 'per': 'srv', 'v': v,
+             'us': [{'l': '1 serving', 'm': 1}], 'ns': ns, 'ing': [], 'nr': 1, 'est': 1,
+             'nt': {'kcal': kc, 'p': p, 'c': c, 'f': fat}}
+        if rc.get('note'):
+            o['note'] = rc['note']
+        out_rec.append(o)
+        rep.append(f"{rc['n'][:44]:44} {ns:>2.0f} | ESTIMATE ONLY {kc:5.0f} {p:4.0f}P {c:4.0f}C {fat:4.0f}F")
+        continue
     o = {'id': 'nr_' + rc['key'], 'n': rc['n'], 'b': 'Notion', 'src': 'rec', 'per': 'srv', 'v': v,
          'us': [{'l': '1 serving', 'm': 1}], 'ns': ns, 'ing': ing, 'nr': 1,
          'nt': {'kcal': kc, 'p': p, 'c': c, 'f': fat}, 'raw': round(sum(i['q'] for i in ing))}
@@ -263,8 +327,8 @@ for rc in R:
     if notes:
         o['note'] = ' '.join(notes)
     out_rec.append(o)
-    lbl = (4 * v['p'] + 4 * (v['c'] - v['fib']) + 2 * v['fib'] + 9 * v['f'])
-    rep.append(f"{rc['n'][:44]:44} {ns:>2} | ours {v['kcal']:5.0f} {v['p']:4.0f}P {v['c']:4.0f}C {v['f']:4.0f}F (label-math {lbl:4.0f}) | notion {kc:4} {p:3}P {c:3}C {fat:3}F | dKcal {v['kcal'] - kc:+5.0f}")
+    lbl = (4 * v['p'] + 4 * (v['c'] - (v['fib'] or 0)) + 2 * (v['fib'] or 0) + 9 * v['f'])
+    rep.append(f"{rc['n'][:44]:44} {ns:>2.0f} | ours {v['kcal']:5.0f} {v['p']:4.0f}P {v['c']:4.0f}C {v['f']:4.0f}F (label-math {lbl:4.0f}) | notion {kc:4.0f} {p:3.0f}P {c:3.0f}C {fat:3.0f}F | dKcal {v['kcal'] - kc:+5.0f}")
 
 json.dump({'foods': out_foods, 'recipes': out_rec}, sys.stdout, ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(rep), file=sys.stderr)

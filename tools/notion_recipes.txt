@@ -1,0 +1,1716 @@
+// Notion Recipes, converted to grams. Format:
+// = key | Name | serves | Notion kcal P C F [| est]
+// # note
+// ingredient grams | as written [| name]   (ingredient = short name in recipe_foods.py, uNDB, or cw_*)
+
+= applepie | Apple Pie Protein Ice Cream | 1 | 380 39 42 8
+# Cinnamon, nutmeg and salt left out. The Notion page's own note says about 220 kcal.
+whey 30 | 1 scoop
+apple 161 | 1 medium, peeled
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+graham 15 | 1 graham cracker
+
+= arugula | Arugula Parmesan Salad with Lemon Vinaigrette | 2 | 310 12 4 28
+# The recipe gives no amount for the Parmesan curls or the seeds; this counts 1 oz Parmesan and 1 tbsp seeds.
+arug 142 | 5 oz
+parmh 28 | shaved curls, about 1 oz
+sunseed 9 | about 1 tbsp
+oil 40.5 | 3 tbsp
+lemj 23 | 1.5 tbsp
+dijon 5 | 1 tsp
+garlic 2 | 1 small clove
+
+= greencurry | Aussie Fitness Green Curry Chicken Traybake | 4 | 890 55 94 32
+# Green curry paste (3 tbsp) and curry powder left out: USDA has no curry paste, and it adds roughly 10 kcal a serving.
+cht 907 | 2 lb thigh fillets
+rpep 119 | 1 red pepper
+gpep 119 | 1 green pepper
+onion 110 | 1 onion
+limej 66 | juice of 1.5 limes
+fish 27 | 1.5 tbsp
+coco 283 | 300 mL (200 + 100)
+garlic 9 | 3 cloves
+ginger 6 | 2 cm
+broc 300 | 1 head, florets
+rice 370 | 2 cups uncooked
+gon 30 | 2
+
+= chickenparm | Baked Chicken Parmesan with Spaghetti | 5 | 880 59 104 24
+# Counts about 20 g of the 1/2 cup dredging flour (the rest stays on the plate) and cooking spray rather than the 2 tbsp olive oil option (that would add about 50 kcal a serving). Extra marinara for serving isn't counted.
+chb 680 | 4 breasts, about 1.5 lb
+panko 60 | 1 cup
+parm 33 | 1/3 cup
+egg 100 | 2
+flour 20 | 1/2 cup for dredging, about 20 g sticks
+marinara 396 | 1.5 cups
+mozz 113 | 1 cup shredded
+pasta 454 | 1 lb spaghetti
+
+= bananapb | Banana PB Chip Protein Ice Cream | 1 | 440 43 49 12
+# Vanilla and salt left out. PB2 is counted as defatted peanut flour, which is what it is. The Notion page's own note says about 280 kcal.
+whey 30 | 1 scoop
+banana 118 | 1 medium
+fairlife 194 | 3/4 cup
+pb2 6 | 1 tbsp
+grk2 28 | 2 tbsp plain Greek yogurt
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+choc 11 | 1 tbsp mini chocolate chips
+
+= bakedpenne | Baked Penne with Meat Sauce | 6 | 720 41 68 30
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it).
+pasta 454 | 1 lb penne
+gb 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 70 | 1 small
+garlic 9 | 3 cloves
+marinara 739 | 1 jar (700 mL)
+mozz 170 | 1.5 cups shredded
+parm 25 | 1/4 cup
+
+= bbqsweetpotato | BBQ Chicken & Sweet Potato Sheet Pan | 5 | 500 36 49 18
+# Extra BBQ sauce for serving isn't counted.
+cht 907 | 2 lb
+bbq 95 | 1/3 cup
+swpot 360 | 2 large, peeled
+broc 213 | 3 cups florets
+oil 27 | 2 tbsp
+
+= beefbroccoli | Beef & Broccoli Stir Fry with Rice | 4 | 690 42 79 21
+# Uses your grass-fed flank steak.
+flank 680 | 1.5 lb
+soy 64 | 1 tbsp + 3 tbsp
+cs 5.4 | 1 tsp + 1 tsp
+soil 4.5 | 1 tsp
+oyster 18 | 1 tbsp
+bsugar 13.8 | 1 tbsp
+voil 28 | 2 tbsp
+broc 284 | 4 cups florets
+garlic 9 | 3 cloves
+ginger 2 | 1 tsp
+sesame 3 | garnish
+jas 370 | 2 cups jasmine rice, uncooked
+
+= bibimbap | Bibimbap-Style Ground Beef Bowl | 4 | 930 45 82 44
+# Gochujang (2 tbsp) left out: USDA has no data for it (roughly 20 kcal a serving). Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). One fried egg per bowl.
+gb 680 | 1.5 lb
+soy 48 | 3 tbsp
+soil 40.8 | 1 tbsp x 3 (beef, veg, sauce)
+bsugar 13.8 | 1 tbsp
+garlic 9 | 3 cloves
+spin 60 | 2 cups
+carrot 122 | 2
+zuc 196 | 1 medium
+jas 370 | 2 cups jasmine rice, uncooked
+egg 200 | 4 (one per bowl)
+butter 14.2 | 1 tbsp
+vin 15 | 1 tbsp rice vinegar
+sugar 4.2 | 1 tsp
+sesame 5 | garnish
+gon 15 | garnish
+
+= birthdaycake | Birthday Cake Protein Ice Cream | 1 | 360 38 36 8
+# Extracts and salt left out. Sugar-free pudding mix is counted with regular instant pudding data (a few kcal high). The Notion page's own note says about 230 kcal.
+whey 30 | 1 scoop
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+pudding 8 | 1 tbsp sugar-free pudding mix
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+sprinkles 24 | 2 tbsp
+
+= bolognese | Bolognese Sauce | 8 | 430 33 12 26
+# Sauce only (pasta and Parmesan for serving aren't counted). Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it).
+gb 907 | 2 lb
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+carrot 122 | 2
+celery 80 | 2 stalks
+garlic 12 | 4 cloves
+tpaste 33 | 2 tbsp
+crushed 794 | 1 can (800 mL)
+beefbroth 240 | 1 cup
+
+= butterchicken | Butter Chicken (Murgh Makhani) with Naan | 5 | 1030 43 114 44
+# Counts one store-bought naan (about 90 g) a serving; the recipe doesn't say how many. Spices left out.
+cht 680 | 1.5 lb
+yog 123 | 1/2 cup plain yogurt
+lemj 15 | 1 tbsp
+butter 56.8 | 2 tbsp + 2 tbsp
+oil 13.5 | 1 tbsp
+onion 150 | 1 large
+garlic 12 | 4 cloves
+ginger 6 | 1 tbsp
+tpaste 33 | 2 tbsp
+crushed 400 | 1 can (400 mL)
+cream 238 | 1 cup heavy cream
+sugar 4.2 | 1 tsp
+rice 370 | 2 cups basmati, uncooked
+naan 450 | 5 naan
+
+= carbonarapizza | Carbonara Pizza Sauce | 8 | 70 4 1 5
+# Just the sauce, as in Notion. The bacon or pancetta, mozzarella and dough are separate.
+hh 182 | 3/4 cup half-and-half
+egg 100 | 2
+parm 37.5 | 1/4 to 1/2 cup (3/8 cup counted)
+garlic 3 | grated
+
+= carnivoreice | Carnivore Ice Cream (Egg & Cream) | 1 | 610 13 8 59
+# Includes the optional tablespoon of honey (64 kcal, 17 g carbs); skip it for strict carnivore. Vanilla and salt left out.
+yolk 51 | 3 egg yolks
+cream 119 | 1/2 cup heavy cream
+milkw 61 | 1/4 cup whole milk
+honey 21 | 1 tbsp
+
+= burritobowls | Chicken Burrito Bowls | 6 | 720 43 66 31
+# The recipe gives no amount of sour cream; 2 tbsp a bowl is counted. Pico de gallo is counted as tomatoes. Spices left out.
+cht 907 | 2 lb
+oil 13.5 | 1 tbsp
+limej 88 | juice of 2 limes
+rice 370 | 2 cups long grain, uncooked
+cil 4 | 1/4 cup
+butter 14.2 | 1 tbsp
+bbean 240 | 1 can (400 mL), drained
+corn 136 | 1 cup
+tom 160 | 1 cup pico de gallo | Pico de gallo (as tomatoes)
+mex 113 | 1 cup shredded
+sourcream 144 | 2 tbsp a bowl
+avocal 136 | 1 avocado
+
+= caesarpasta | Chicken Caesar Pasta Salad | 5 | 640 32 56 31
+cht 454 | 1 lb
+oil 40.5 | 1 tbsp + 2 tbsp
+pasta 340 | 12 oz penne
+romaine 94 | 2 cups chopped
+parm 60 | 1/2 cup + 2 tbsp
+croutons 40 | 1 cup
+mayo 73 | 1/3 cup
+lemj 30 | 2 tbsp
+garlic 3 | 1 clove
+dijon 5 | 1 tsp
+worc 6 | 1 tsp
+
+= enchiladabake | Chicken Enchilada Rice Bake | 6 | 610 35 68 22
+# Rice is 2 cups uncooked. Sour cream, avocado and cilantro for serving aren't counted; spices left out.
+cht 680 | 1.5 lb
+rice 370 | 2 cups, uncooked
+bbean 240 | 1 can (400 mL), drained
+corn 136 | 1 cup
+enchsauce 400 | 1 can (400 mL)
+mex 113 | 1 cup shredded
+
+= fajitasheet | Chicken Fajita Sheet Pan | 5 | 740 48 62 32
+# Served over rice (2 cups uncooked). The toppings have no amounts; counted: 1 cup shredded cheese, 1 avocado, and 2 tbsp each of sour cream and salsa a plate. Spices left out.
+cht 907 | 2 lb
+rpep 238 | 2 bell peppers
+onion 150 | 1 large red onion
+oil 27 | 2 tbsp
+limej 44 | juice of 1 lime
+rice 370 | 2 cups, uncooked
+mex 113 | about 1 cup
+sourcream 120 | 2 tbsp a plate
+avocal 136 | 1 avocado
+salsa 180 | 2 tbsp a plate
+
+= friedrice | Chicken Fried Rice | 5 | 490 33 40 21
+# Optional Shaoxing wine and white pepper left out.
+cht 680 | 1.5 lb
+jasc 632 | 4 cups cooked jasmine
+egg 150 | 3
+peascarrots 134 | 1 cup frozen
+sprouts 104 | 1 cup
+gon 45 | 3
+onion 70 | 1 small
+soy 54 | 1 tbsp + 2 tbsp + 1 tsp dark
+cs 2.7 | 1 tsp
+soil 4.5 | 1 tsp
+sugar 2.1 | 1/2 tsp
+voil 42 | 3 tbsp
+
+= kabsa | Chicken Kabsa (Saudi Rice) | 6 | 510 24 50 22
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Optional nuts or seeds and the spices left out.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+oil 13.5 | 1 tbsp
+rice 370 | 2 cups basmati, uncooked
+onion 150 | 1 large
+garlic 9 | 3 cloves
+dtom 400 | 1 can (400 mL)
+tpaste 33 | 2 tbsp
+broth 600 | 2.5 cups
+cil 4 | garnish
+
+= katsucurry | Chicken Katsu Curry with Rice | 5 | 800 44 95 25
+# Counts about 20 g of the dredging flour and about 3 tbsp of frying oil soaked up by the breading (pan-frying in 1/2 inch of oil). Curry made with water; 3 to 4 roux blocks taken as about 80 g.
+chb 680 | 4 breasts, about 1.5 lb
+flour 20 | 1/2 cup for dredging, about 20 g sticks
+egg 100 | 2
+panko 90 | 1.5 cups
+voil 40 | frying oil absorbed, about 3 tbsp
+butter 14.2 | 1 tbsp
+onion 70 | 1 small
+carrot 61 | 1
+pot 213 | 1 medium potato
+jcurry 80 | 3 to 4 blocks
+jas 370 | 2 cups rice, uncooked
+cab 140 | 2 cups shredded
+
+= korma | Chicken Korma with Rice | 5 | 970 43 117 37
+# Counts one store-bought naan (about 90 g) a serving; the recipe doesn't say how many. Spices left out.
+cht 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+butter 14.2 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 9 | 3 cloves
+ginger 6 | 1 tbsp
+coco 377 | 1 can (400 mL)
+yog 123 | 1/2 cup plain yogurt
+tpaste 33 | 2 tbsp
+sugar 4.2 | 1 tsp
+pot 213 | 1 medium potato
+cil 4 | garnish
+rice 370 | 2 cups basmati, uncooked
+naan 450 | 5 naan
+
+= lomein | Chicken Lo Mein | 4 | 480 30 50 18
+# Fresh lo mein noodles are counted with USDA's fresh pasta data.
+cht 454 | 1 lb
+soy 70 | 1 tbsp + 3 tbsp + 1 tsp dark
+cs 2.7 | 1 tsp
+soil 9 | 1 tsp + 1 tsp
+oyster 18 | 1 tbsp
+sugar 4.2 | 1 tsp
+freshnood 340 | 12 oz fresh lo mein noodles
+voil 32.7 | 2 tbsp + 1 tsp
+garlic 9 | 3 cloves
+bokchoy 170 | 2 baby bok choy
+carrot 61 | 1
+gon 45 | 3
+
+= marsala | Chicken Marsala with Mashed Potatoes | 4 | 700 44 48 34
+# Counts about 15 g of the dredging flour. The Marsala is reduced by half, so half of it is counted (most of the alcohol cooks off).
+chb 680 | 1.5 lb
+flour 15 | 1/3 cup for dredging, about 15 g sticks
+oil 27 | 2 tbsp
+butter 113.6 | 2 tbsp + 2 tbsp + 4 tbsp (mash)
+mush 227 | 8 oz
+garlic 6 | 2 cloves
+marsala 92 | 3/4 cup, reduced by half
+broth 120 | 1/2 cup
+pars 8 | 2 tbsp
+pot 907 | 2 lb Yukon Gold
+milk2 81 | 1/3 cup milk
+
+= piccata | Chicken Piccata with Angel Hair Pasta | 4 | 720 50 72 24
+# Counts about 15 g of the dredging flour. The drizzle of olive oil on the pasta isn't counted.
+chb 680 | 1.5 lb
+flour 15 | 1/3 cup for dredging, about 15 g sticks
+oil 27 | 2 tbsp
+butter 56.8 | 2 tbsp + 2 tbsp
+broth 120 | 1/2 cup
+lemj 61 | 1/4 cup
+capers 26 | 3 tbsp
+pars 8 | 2 tbsp
+pasta 340 | 12 oz angel hair
+
+= shawarma | Chicken Shawarma Rice Bowl | 6 | 730 35 57 39
+# Toppings with no amount are counted as 2 tbsp hummus and 1 tbsp tahini or garlic sauce a bowl. Rice cooked in about 3 cups of broth. Pickling liquid and spices left out.
+cht 907 | 2 lb
+oil 27 | 2 tbsp
+lemj 15 | 1 tbsp
+rice 370 | 2 cups basmati, uncooked
+butter 14.2 | 1 tbsp
+broth 720 | about 3 cups
+cuc 301 | 1 English cucumber
+tom 149 | 1 cup cherry tomatoes
+onion 70 | 1 small red onion, pickled
+hummus 180 | 2 tbsp a bowl
+tahini 90 | 1 tbsp a bowl
+
+= souvlaki | Chicken Souvlaki Plate with Pita | 5 | 930 48 94 40
+# Counts one large pita and about 1/4 cup tzatziki a plate (the recipe gives no amounts). All the marinade oil is counted.
+cht 907 | 2 lb
+oil 81 | 1/4 cup + 2 tbsp
+lemj 93 | 3 tbsp + 1 lemon
+garlic 9 | 3 cloves
+rice 370 | 2 cups basmati, uncooked
+butter 28.4 | 2 tbsp
+cuc 301 | 1 English cucumber
+tom 149 | 1 cup cherry tomatoes
+onion 28 | 1/4 red onion
+feta 75 | 1/2 cup
+rwv 15 | 1 tbsp
+pita 300 | 1 large pita a plate
+tzatziki 300 | about 1/4 cup a plate
+
+= teriyaki | Chicken Teriyaki Rice Bowl | 5 | 600 40 66 19
+cht 907 | 2 lb
+mirin 36 | 2 tbsp
+soy 54 | 3 tbsp + 1 tsp dark
+bsugar 13.8 | 1 tbsp
+ginger 2 | 1 tsp
+soil 4.5 | 1 tsp
+cs 8 | 1 tbsp
+voil 14 | 1 tbsp
+jas 370 | 2 cups jasmine, uncooked
+broc 213 | 3 cups florets
+oil 13.5 | 1 tbsp
+sesame 5 | garnish
+gon 15 | garnish
+
+= thightacos | Chicken Thigh Tacos with Slaw & Lime Crema | 5 | 720 47 51 38
+# The recipe gives no tortilla count or cheese amount; counted 3 small corn tortillas a person and about 1/3 cup crumbled feta. Spices left out.
+cht 907 | 2 lb
+oil 27 | 1 tbsp + 1 tbsp
+limej 74 | 1 lime + 1 tbsp + 1 tbsp
+cab 140 | 2 cups shredded
+cil 4 | 2 tbsp
+sourcream 77 | 1/3 cup
+tortc 390 | 15 small corn tortillas
+avocal 136 | 1 avocado
+feta 50 | about 1/3 cup crumbled
+
+= tikka | Chicken Tikka Masala with Rice | 5 | 680 33 63 32
+# Optional naan not counted. Spices left out.
+cht 680 | 1.5 lb
+yog 123 | 1/2 cup plain yogurt
+lemj 15 | 1 tbsp
+butter 14.2 | 1 tbsp
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 12 | 4 cloves
+ginger 6 | 1 tbsp
+crushed 400 | 1 can (400 mL)
+cream 238 | 1 cup heavy cream
+sugar 4.2 | 1 tsp
+cil 4 | garnish
+rice 370 | 2 cups basmati, uncooked
+
+= tinga | Chicken Tinga Tacos | 6 | 620 31 88 16
+# Counts 3 small corn tortillas a person and the optional rice (2 cups uncooked). Chipotles in adobo (a few kcal) and spices left out.
+cht 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 100 | 1 small + diced white onion to serve
+garlic 9 | 3 cloves
+crushed 400 | 1 can (400 mL)
+limej 44 | juice of 1 lime
+tortc 468 | 18 small corn tortillas
+avocal 136 | 1 avocado
+cil 4 | garnish
+rice 370 | 2 cups, uncooked
+
+= tortillasoup | Chicken Tortilla Soup | 6 | 490 34 24 30
+# Toppings have no amounts; counted a bowl: about 15 g crushed chips, 2 tbsp shredded cheese and 1 tbsp sour cream, plus 1 avocado for the pot. Spices left out.
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 9 | 3 cloves
+jal 14 | 1 jalapeño
+dtom 400 | 1 can (400 mL)
+bbean 240 | 1 can (400 mL), drained
+corn 136 | 1 cup
+broth 1440 | 6 cups
+cht 680 | 1.5 lb
+limej 44 | juice of 1 lime
+chips 90 | about 15 g a bowl
+mex 85 | 2 tbsp a bowl
+avocal 136 | 1 avocado
+sourcream 72 | 1 tbsp a bowl
+
+= yakitori | Chicken Yakitori Rice Bowl | 4 | 690 43 85 17
+# Pickled ginger left out.
+soy 64 | 1/4 cup
+mirin 36 | 2 tbsp
+sake 15 | 1 tbsp
+sugar 12.5 | 1 tbsp
+cs 2.7 | 1 tsp
+cht 680 | 1.5 lb
+voil 14 | 1 tbsp
+jas 370 | 2 cups jasmine, uncooked
+edamame 118 | 1 cup frozen shelled
+gon 30 | 2
+sesame 5 | garnish
+
+= chimichurri | Chimichurri Steak with Roasted Potatoes | 4 | 770 45 30 53
+# Uses your grass-fed striploin, 1.5 lb (the low end of the recipe's 1.5 to 2 lb); 2 lb adds about 113 kcal and 11 g protein a serving. All the chimichurri is counted.
+strip 680 | 1.5 lb
+oil 148.5 | 1 tbsp + 1/2 cup + 2 tbsp
+pars 60 | 1 cup
+garlic 9 | 3 cloves
+rwv 45 | 3 tbsp
+pot 680 | 1.5 lb yellow potatoes
+
+= brownieice | Chocolate Brownie Protein Ice Cream | 1 | 410 40 37 15
+# Vanilla and salt left out. Uses a typical whey label for the chocolate protein powder, and regular pudding-mix data for the sugar-free mix. The Notion page's own note says about 260 kcal.
+whey 30 | 1 scoop chocolate protein powder
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+cocoa 5.4 | 1 tbsp
+pudding 8 | 1 tbsp sugar-free chocolate pudding mix
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+darkchoc 21 | 2 tbsp dark chocolate chips
+
+= ctcice | Cinnamon Toast Crunch Protein Ice Cream | 1 | 280 38 20 7
+# Cinnamon, vanilla and salt left out. Regular pudding-mix data for the sugar-free mix. The Notion page's own note says about 210 kcal.
+whey 30 | 1 scoop
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+pudding 8 | 1 tbsp sugar-free vanilla pudding mix
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+ctc 4 | 2 tbsp cereal
+
+= meatloaf | Classic Meatloaf with Mashed Potatoes | 6 | 640 36 43 35
+# Uses your grass-fed ground beef, counted raw with all its fat. Includes the mashed potatoes and green beans. Thyme, salt and pepper left out.
+gb 907 | 2 lb
+crumbs 54 | 1/2 cup
+egg 100 | 2
+milk2 162 | 1/3 cup + 1/3 cup (mash)
+onion 70 | 1 small
+garlic 6 | 2 cloves
+worc 17 | 1 tbsp
+ketchup 91 | 1/3 cup
+bsugar 27.5 | 2 tbsp
+dijon 15 | 1 tbsp mustard
+pot 907 | 2 lb Yukon Gold
+butter 71 | 4 tbsp + 1 tbsp
+greenbeans 454 | 1 lb
+
+= cookiescream | Cookies & Cream Protein Ice Cream | 1 | 420 39 41 13
+# Vanilla and salt left out. Regular pudding-mix data for the sugar-free mix. The Notion page's own note says about 280 kcal.
+whey 30 | 1 scoop
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+pudding 8 | 1 tbsp sugar-free vanilla pudding mix
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+oreo 36 | 3 Oreos
+
+= tuscanchicken | Creamy Tuscan Chicken with Orzo | 5 | 630 36 45 33
+cht 680 | 1.5 lb
+oil 18 | 1 tbsp + 1 tsp
+garlic 9 | 3 cloves
+sundried 55 | 1/2 cup, oil-packed
+broth 240 | 1 cup
+cream 238 | 1 cup heavy cream
+spin 90 | 3 cups
+parm 25 | 1/4 cup
+orzo 300 | 1.5 cups dry
+
+= tuscanbeef | Creamy Tuscan Ground Beef Orzo | 5 | 650 28 45 39
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Optional lemon and pepper flakes left out.
+gb 454 | 1 lb
+oil 18 | 1 tbsp + 1 tsp
+garlic 9 | 3 cloves
+sundried 55 | 1/2 cup, oil-packed
+beefbroth 240 | 1 cup
+cream 238 | 1 cup heavy cream
+spin 90 | 3 cups
+parm 33 | 1/3 cup
+orzo 300 | 1.5 cups dry
+
+= honeywings | Crispy Baked Honey Garlic Wings | 5 | 870 38 71 47
+# Wings are weighed with the bone; about 30% of the raw weight is bone, so 3 lb counts as about 950 g of meat and skin. Celery, carrots and ranch have no amounts: 1 cup each of celery and carrot sticks and 2 tbsp ranch a person are counted. Baking powder and spices left out.
+wing 953 | 3 lb wings (about 950 g without bone)
+oil 13.5 | 1 tbsp
+soy 48 | 3 tbsp
+honey 63 | 3 tbsp
+butter 14.2 | 1 tbsp
+garlic 9 | 3 cloves
+soil 4.5 | 1 tsp
+vin 5 | 1 tsp rice vinegar
+sesame 5 | garnish
+gon 15 | garnish
+jas 370 | 2 cups jasmine, uncooked
+celery 101 | about 1 cup sticks
+carrot 128 | about 1 cup sticks
+ranch 150 | 2 tbsp a person
+
+= crispythighs | Crispy Chicken Thighs with Garlic Rice | 5 | 670 29 59 34
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off; the skin is counted, including the fat that renders into the pan.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+oil 27 | 1 tbsp + 1 tbsp
+rice 370 | 2 cups long grain, uncooked
+broth 480 | 2 cups
+butter 28.4 | 2 tbsp
+garlic 12 | 4 cloves
+pars 8 | 2 tbsp
+broc 213 | 3 cups florets
+
+= cynthiacharsiu | Cynthia's Char Siu | 16 | 690 22 12 61
+# The recipe says to add enough sugar to cover the meat; 180 g (about 7/8 cup) is counted, so weigh what you use. Uses USDA's average pork belly; a leaner belly comes out lower. Ginger juice, white pepper, garlic powder and salt left out.
+porkbelly 2722 | 6 lb
+garlic 40 | 1 head
+soy 200 | 1/2 cup + 1/4 cup dark
+sake 30 | 2 tbsp Chinese wine
+sugar 180 | to cover the meat
+
+= dandan | Dan Dan Noodles | 4 | 830 36 89 37
+tahini 30 | 2 tbsp
+soy 64 | 2 tbsp + 2 tbsp
+vin 15 | 1 tbsp rice vinegar
+sugar 8.4 | 1 tsp + 1 tsp
+voil 28 | 1 tbsp chili oil + 1 tbsp oil
+porkgr 454 | 1 lb ground pork
+pasta 454 | 1 lb dried wheat noodles
+spin 120 | 4 cups
+gon 45 | 3
+sesame 5 | garnish
+
+= datenightcarbonara | Date Night Carbonara | 2 | 1380 62 116 74
+# Guanciale counted with USDA's raw pork jowl; all the rendered fat stays in the sauce.
+pasta 300 | 300 g spaghetti
+guanciale 200 | 200 g
+yolk 68 | 4 egg yolks
+egg 50 | 1 egg
+romano 100 | 100 g Pecorino Romano
+
+= eggfriedrice | Egg Fried Rice | 4 | 350 11 48 11
+# Optional add-ins (chicken, shrimp, ham) aren't counted.
+ricec 632 | 4 cups cooked rice
+egg 200 | 4
+soy 32 | 2 tbsp
+soil 13.6 | 1 tbsp
+butter 14.2 | 1 tbsp
+peascarrots 134 | 1 cup frozen
+gon 45 | 3
+garlic 6 | 2 cloves
+
+= garlicshrimp | Garlic Shrimp Stir Fry | 4 | 170 23 4 8
+# Just the stir fry; the rice or noodles it's served over aren't part of the recipe, so log those separately.
+shrimp 454 | 1 lb, peeled
+soy 32 | 2 tbsp
+soil 13.6 | 1 tbsp
+honey 21 | 1 tbsp
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+oil 13.5 | 1 tbsp
+broc 142 | 2 cups florets
+rpep 119 | 1
+snappeas 63 | 1 cup
+carrot 61 | 1
+sesame 5 | garnish
+
+= gingerbeef | Ginger Beef Noodle Stir Fry | 4 | 710 41 59 32
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Fresh ramen or udon counted with USDA's fresh pasta data.
+soy 48 | 3 tbsp
+oyster 18 | 1 tbsp
+hoisin 16 | 1 tbsp
+sugar 4.2 | 1 tsp
+soil 9 | 1 tsp + a splash
+gb 680 | 1.5 lb
+voil 14 | 1 tbsp
+ginger 6 | 1 tbsp
+garlic 12 | 4 cloves
+rpep 119 | 1
+broc 142 | 2 cups florets
+freshnood 397 | 14 oz fresh ramen or udon
+gon 45 | 3
+sesame 5 | garnish
+
+= greeklemonrice | Greek Chicken & Lemon Rice Bowl | 5 | 730 46 62 32
+# Tzatziki made with 2% Greek yogurt (the recipe doesn't say which). Spices left out.
+cht 907 | 2 lb
+oil 54 | 2 tbsp + 1 tbsp + 1 tbsp
+lemj 77 | 1 tbsp + 1 lemon + 1 tbsp
+rice 370 | 2 cups basmati, uncooked
+butter 28.4 | 2 tbsp
+cuc 451 | 1 English cucumber + 1/2 for tzatziki
+tom 149 | 1 cup cherry tomatoes
+onion 28 | 1/4 red onion
+feta 75 | 1/2 cup
+rwv 15 | 1 tbsp
+grk2 227 | 1 cup Greek yogurt
+garlic 3 | 1 clove
+
+= greeklemonpotatoes | Greek Lemon Chicken & Potatoes | 5 | 630 29 27 46
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Tzatziki has no amount; about 1/4 cup a plate is counted. Optional olives left out.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+pot 680 | 1.5 lb baby potatoes
+oil 81 | 1/4 cup + 2 tbsp
+lemj 94 | juice of 2 lemons
+garlic 12 | 4 cloves
+broth 120 | 1/2 cup
+cuc 301 | 1 English cucumber
+tom 149 | 1 cup cherry tomatoes
+onion 28 | 1/4 red onion
+feta 75 | 1/2 cup
+rwv 15 | 1 tbsp
+tzatziki 300 | about 1/4 cup a plate
+
+= greekturkey | Greek Turkey Meatball Couscous Bowl | 5 | 560 37 47 24
+# Tzatziki has no amount; about 2 tbsp a bowl is counted.
+turk 680 | 1.5 lb
+crumbs 36 | 1/3 cup
+egg 50 | 1
+garlic 6 | 2 cloves
+pars 15 | 1/4 cup
+oil 13.5 | 1 tbsp
+couscous 260 | 1.5 cups dry
+broth 360 | 1.5 cups
+butter 14.2 | 1 tbsp
+lemj 15 | 1 tbsp
+cuc 301 | 1 English cucumber
+tom 149 | 1 cup cherry tomatoes
+feta 75 | 1/2 cup
+tzatziki 150 | about 2 tbsp a bowl
+
+= quesadillas | Ground Beef Quesadillas with Salad | 4 | 970 44 70 59
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Counts 7 large flour tortillas (the recipe says 6 to 8), and 2 tbsp each of sour cream and salsa a person.
+gb 454 | 1 lb
+mex 170 | 1.5 cups shredded
+tortf 490 | 7 large flour tortillas
+butter 14.2 | for the pan
+romaine 94 | 2 cups
+tom 149 | 1 cup cherry tomatoes
+avocal 136 | 1 avocado
+limej 44 | juice of 1 lime
+oil 7 | drizzle
+sourcream 96 | 2 tbsp a person
+salsa 144 | 2 tbsp a person
+
+= turkeycouscous | Ground Turkey Couscous Bowl | 5 | 690 42 67 28
+# Spices left out.
+turk 680 | 1.5 lb
+oil 27 | 1 tbsp + 1 tbsp
+lemj 68 | 1/2 lemon + 1 tbsp + 2 tbsp
+couscous 346 | 2 cups dry
+broth 480 | 2 cups
+butter 14.2 | 1 tbsp
+chick 253 | 1 can (400 mL), drained
+cuc 301 | 1 English cucumber
+tom 149 | 1 cup cherry tomatoes
+feta 75 | 1/2 cup
+pars 8 | chopped
+tahini 45 | 3 tbsp
+garlic 2 | 1 small clove
+
+= stuffedpeppers | Ground Turkey Stuffed Peppers | 4 | 520 43 28 27
+# One large pepper a serving. Spices left out.
+rpep 656 | 4 large bell peppers
+turk 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 70 | 1 small
+garlic 6 | 2 cloves
+ricec 158 | 1 cup cooked rice
+tsauce 408 | 1 can (400 mL) tomato sauce
+mex 113 | 1 cup shredded
+
+= honeygarlicchicken | Honey Garlic Chicken with Rice | 5 | 640 40 78 18
+# Includes the optional sriracha.
+cht 907 | 2 lb
+oil 27 | 1 tbsp + 1 tbsp
+garlic 12 | 4 cloves
+honey 113 | 1/3 cup
+soy 48 | 3 tbsp
+vin 15 | 1 tbsp rice vinegar
+sriracha 19.5 | 1 tbsp
+jas 370 | 2 cups jasmine, uncooked
+greenbeans 454 | 1 lb
+
+= honeymustard | Honey Mustard Chicken with Roasted Potatoes | 5 | 540 27 35 33
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Thyme left out.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+pot 680 | 1.5 lb baby potatoes
+greenbeans 454 | 1 lb
+oil 40.5 | 2 tbsp + 1 tbsp
+dijon 45 | 3 tbsp
+honey 63 | 3 tbsp
+garlic 6 | 2 cloves
+
+= honeysesameshrimp | Honey Sesame Shrimp Stir Fry | 4 | 520 29 87 6
+honey 63 | 3 tbsp
+soy 32 | 2 tbsp
+vin 15 | 1 tbsp rice vinegar
+soil 4.5 | 1 tsp
+cs 2.7 | 1 tsp
+garlic 6 | 2 cloves
+shrimp 454 | 1 lb, peeled
+voil 14 | 1 tbsp
+rpep 119 | 1
+snappeas 63 | 1 cup
+sesame 5 | garnish
+gon 15 | garnish
+jas 370 | 2 cups jasmine, uncooked
+
+= porkchops | Honey Soy Glazed Pork Chops with Rice | 4 | 680 42 83 18
+# Four boneless chops counted at USDA's 170 g a chop. USDA's loin-chop data includes the fat cap; trimmed chops come in lower.
+porkchop 680 | 4 boneless chops, 1 inch thick
+oil 27 | 1 tbsp + 1 tbsp
+soy 48 | 3 tbsp
+honey 42 | 2 tbsp
+vin 15 | 1 tbsp rice vinegar
+soil 4.5 | 1 tsp
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+cs 2.7 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+greenbeans 454 | 1 lb
+
+= stickysriracha | Ice Karim Sticky Sriracha Chicken Bowls | 4 | 810 51 89 26
+# Gochujang (1 tbsp) left out: USDA has no data for it (about 10 kcal a serving). Counts 5 garlic cloves and 2.5 tbsp sriracha (middle of the ranges); cooking spray left out.
+cht 907 | 2 lb
+butter 28.4 | 2 tbsp
+garlic 15 | 4 to 6 cloves
+honey 42 | 2 tbsp
+sriracha 49 | 2 to 3 tbsp
+soy 32 | 2 tbsp
+jas 370 | 2 cups jasmine, uncooked
+carrot 122 | 2
+avocal 136 | 1 avocado
+sesame 5 | garnish
+gon 15 | garnish
+
+= streetcorn | Ice Karim Street Corn Chicken Bowl | 4 | 750 49 92 20
+# Spices, Tajín and cooking spray left out.
+chb 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+corn 272 | 2 cups
+lmayo 60 | 1/4 cup light mayo
+cotija 30 | 1/4 cup crumbled
+limej 44 | juice of 1 lime
+jal 14 | 1 jalapeño
+cil 8 | 2 to 3 tbsp
+avocal 136 | 1 avocado
+jas 370 | 2 cups jasmine, uncooked
+
+= keema | Indian Keema (Spiced Ground Beef) with Rice | 5 | 630 33 67 24
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Spices left out.
+gb 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 12 | 4 cloves
+ginger 6 | 1 tbsp
+dtom 400 | 1 can (400 mL)
+peas 134 | 1 cup frozen
+cil 4 | garnish
+rice 370 | 2 cups basmati, uncooked
+
+= sausagepeppers | Italian Sausage & Peppers with Penne | 5 | 1010 45 84 53
+# Parmesan for serving has no amount; 1/4 cup is counted.
+sausage 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 150 | 1 large
+rpep 238 | 2 bell peppers
+garlic 9 | 3 cloves
+marinara 739 | 1 jar (700 mL)
+pasta 454 | 1 lb penne
+parm 25 | about 1/4 cup
+
+= japcurry | Japanese Chicken Curry (Kare) with Rice | 6 | 530 28 67 16
+# Made with water. 4 to 5 roux blocks taken as about 104 g.
+cht 680 | 1.5 lb
+voil 14 | 1 tbsp
+onion 150 | 1 large
+carrot 122 | 2
+pot 426 | 2 medium Yukon Gold
+jcurry 104 | 4 to 5 blocks
+jas 370 | 2 cups rice, uncooked
+
+= kofta | Kofta Kebab Rice Plate | 5 | 770 34 65 39
+# Uses your grass-fed ground beef, counted raw. Hummus has no amount; 2 tbsp a plate is counted. Optional pita and spices left out.
+gb 680 | 1.5 lb
+onion 98 | 1 small + 1/4 red onion
+garlic 9 | 3 cloves
+pars 23 | 1/4 cup + garnish
+oil 40.5 | 1 tbsp + 2 tbsp
+tom 246 | 2 tomatoes
+cuc 301 | 1 English cucumber
+lemj 45 | 1 tbsp + 2 tbsp
+rice 370 | 2 cups basmati, uncooked
+hummus 150 | 2 tbsp a plate
+tahini 45 | 3 tbsp
+
+= beefbulgogi | Korean Beef Bulgogi Bowl | 5 | 720 39 65 31
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Optional sriracha left out.
+gb 907 | 2 lb
+soy 64 | 1/4 cup
+bsugar 27.5 | 2 tbsp
+soil 15.9 | 1 tbsp + 1/2 tsp
+garlic 9 | 3 cloves
+ginger 2 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+cuc 301 | 1 English cucumber
+vin 30 | 2 tbsp rice vinegar
+sugar 4.2 | 1 tsp
+carrot 122 | 2
+gon 45 | 3
+sesame 5 | garnish
+
+= chickenbulgogi | Korean Chicken Bulgogi Bowl | 5 | 600 40 66 19
+# Optional sriracha or gochujang left out.
+cht 907 | 2 lb
+soy 64 | 1/4 cup
+soil 31.7 | 2 tbsp + 1 tsp
+bsugar 27.5 | 2 tbsp
+garlic 9 | 3 cloves
+ginger 2 | 1 tsp
+applejuice 31 | 2 tbsp
+cuc 301 | 1 English cucumber
+vin 30 | 2 tbsp rice vinegar
+sugar 4.2 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+carrot 122 | 2
+gon 45 | 3
+sesame 5 | garnish
+
+= kungpao | Kung Pao Chicken with Rice | 4 | 680 40 79 22
+# Dried chilies left out.
+cht 680 | 1.5 lb
+soy 48 | 1 tbsp + 2 tbsp
+cs 5.4 | 1 tsp + 1 tsp
+soil 4.5 | 1 tsp
+vin 15 | 1 tbsp rice vinegar
+hoisin 16 | 1 tbsp
+sugar 4.2 | 1 tsp
+voil 28 | 2 tbsp
+garlic 9 | 3 cloves
+ginger 2 | 1 tsp
+rpep 119 | 1
+gon 30 | 2
+sesame 18 | 2 tbsp
+jas 370 | 2 cups jasmine, uncooked
+broc 213 | 3 cups florets
+
+= lambkofta | Lamb Kofta Bulgur Bowl | 5 | 600 32 36 36
+# Made with ground beef, as in Notion: your grass-fed ground beef, counted raw. The kofta frying oil isn't measured; 1 tbsp is counted. The pickling vinegar and sugar mostly stay in the jar and aren't counted.
+gb 680 | 1.5 lb
+onion 180 | 1 small + 1 red onion (pickled)
+garlic 9 | 3 cloves
+pars 15 | 1/4 cup
+bulgur 210 | 1.5 cups dry
+broth 600 | 2.5 cups
+butter 14.2 | 1 tbsp
+eggplant 548 | 1 large
+oil 40.5 | 2 tbsp + 1 tbsp for the kofta
+tahini 45 | 3 tbsp
+lemj 30 | 2 tbsp
+
+= fatteh | Lebanese Chicken Fatteh Bowl | 4 | 660 53 37 34
+# Greek yogurt counted as 2% (the recipe doesn't say).
+cht 680 | 1.5 lb
+oil 27 | 1 tbsp + 1 tbsp
+pita 120 | 2 large pitas
+chick 253 | 1 can (400 mL), drained
+grk2 454 | 2 cups plain Greek yogurt
+garlic 6 | 2 cloves
+lemj 30 | 2 tbsp
+tahini 30 | 2 tbsp
+butter 28.4 | 2 tbsp
+sesame 18 | 2 tbsp
+pars 8 | chopped
+
+= lemonshrimp | Lemon Garlic Shrimp Couscous Bowl | 4 | 510 33 51 19
+shrimp 454 | 1 lb, peeled
+butter 42.6 | 2 tbsp + 1 tbsp
+garlic 12 | 4 cloves
+lemj 62 | 1 lemon + 1 tbsp
+couscous 260 | 1.5 cups dry
+broth 360 | 1.5 cups
+tom 149 | 1 cup cherry tomatoes
+cuc 150 | 1/2 English cucumber
+feta 50 | 1/3 cup
+oil 27 | 2 tbsp
+pars 8 | chopped
+
+= orzosoup | Lemon Herb Chicken Orzo Soup | 6 | 240 18 23 8
+# Includes the optional spinach.
+oil 13.5 | 1 tbsp
+cht 454 | 1 lb
+onion 110 | 1 yellow onion
+carrot 183 | 3
+celery 120 | 3 stalks
+garlic 12 | 4 cloves
+broth 1440 | 6 cups
+orzo 200 | 1 cup dry
+lemj 47 | juice of 1 lemon
+spin 60 | 2 cups
+pars 8 | 2 tbsp
+
+= mapotofu | Mapo Tofu with Ground Pork & Rice | 4 | 760 34 78 34
+# Doubanjiang (1 tbsp) and Sichuan pepper left out: USDA has no data for the bean paste (a few kcal a serving).
+soy 16 | 1 tbsp
+sugar 4.2 | 1 tsp
+broth 120 | 1/2 cup
+cs 2.7 | 1 tsp
+porkgr 454 | 1 lb ground pork
+softtofu 397 | 1 block (14 oz)
+voil 14 | 1 tbsp
+garlic 9 | 3 cloves
+ginger 2 | 1 tsp
+gon 30 | 2
+soil 4.5 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+
+= marryme | Marry Me Ground Beef Rigatoni | 5 | 810 36 73 41
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Spinach counted at 2.5 cups.
+gb 454 | 1 lb
+oil 18 | 1 tbsp + 1 tsp
+garlic 9 | 3 cloves
+sundried 55 | 1/2 cup, oil-packed
+broth 240 | 1 cup
+cream 238 | 1 cup heavy cream
+parm 67 | 2/3 cup
+spin 75 | 2 to 3 cups
+pasta 454 | 1 lb rigatoni
+
+= medbake | Mediterranean Chicken & Vegetable Bake | 5 | 590 45 48 24
+# Served over orzo (1.5 cups dry); the lemon and oil it's tossed with aren't measured and aren't counted. Optional olives left out.
+cht 907 | 2 lb
+zuc 392 | 2 zucchini
+tom 149 | 1 cup cherry tomatoes
+onion 110 | 1 red onion
+oil 40.5 | 3 tbsp
+lemj 47 | juice of 1 lemon
+feta 75 | 1/2 cup
+orzo 300 | 1.5 cups dry
+
+= mexstreetcorn | Mexican Street Corn Chicken Bowl | 4 | 1000 48 106 43
+# Rice is 2 cups uncooked. Spices and chipotle left out.
+cht 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+limej 118 | 2 limes + 1 tbsp + 1 tbsp
+rice 370 | 2 cups, uncooked
+cil 4 | 1/4 cup
+butter 28.4 | 1 tbsp + 1 tbsp
+corn 272 | 2 cups
+mayo 55 | 1/4 cup
+cotija 30 | 1/4 cup crumbled
+bbean 240 | 1 can, drained
+avocal 136 | 1 avocado
+sourcream 58 | 1/4 cup
+
+= mishacurry | Misha's Indian Curry | 4 | 240 24 0 15
+# The recipe says 1/2 kilo of chicken without the cut; boneless skinless thighs are counted. Whole spices, chili powders and fresh herbs left out. Rice, roti or pulao on the side aren't counted.
+voil 27 | 2 tbsp oil
+onion 110 | 1 medium
+garlic 4 | ginger-garlic paste, 1 tbsp (half)
+ginger 4 | ginger-garlic paste, 1 tbsp (half)
+tom 246 | 2 medium tomatoes
+yog 30 | 2 tbsp yogurt
+jal 10 | 2 green chilies
+cht 500 | 1/2 kilo chicken
+
+= onepanbutter | One-Pan Butter Chicken | 6 | 350 24 8 26
+# Just the curry; rice or naan on the side aren't counted. Spices left out.
+cht 680 | 1.5 lb
+butter 14.2 | 1 tbsp
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 9 | 3 cloves
+ginger 6 | 1 tbsp
+tpaste 33 | 2 tbsp
+coco 377 | 1 can (400 mL) full-fat coconut milk
+crushed 400 | 1 can (400 mL)
+cil 4 | garnish
+
+= braisedchicken | One-Pot Braised Chicken with Potatoes & Tomatoes | 5 | 450 26 28 26
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Optional wine and crusty bread left out.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+pot 675 | 4 to 5 yellow potatoes (about 1.5 lb)
+tom 280 | 4 to 5 roma tomatoes
+onion 110 | 1 yellow onion
+garlic 12 | 4 cloves
+oil 13.5 | 1 tbsp
+broth 120 | 1/2 cup
+pars 8 | garnish
+
+= alfredo | One-Pot Chicken Alfredo Pasta | 5 | 840 47 70 40
+cht 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+garlic 12 | 4 cloves
+broth 720 | 3 cups
+cream 238 | 1 cup heavy cream
+pasta 454 | 1 lb penne
+broc 142 | 2 cups florets
+parm 100 | 1 cup grated
+butter 28.4 | 2 tbsp
+
+= weddingsoup | One-Pot Italian Wedding Soup | 6 | 350 26 28 15
+# Parmesan and bread for serving aren't counted.
+turk 454 | 1 lb
+crumbs 36 | 1/3 cup
+egg 50 | 1
+garlic 15 | 2 + 3 cloves
+parm 25 | 1/4 cup
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+carrot 122 | 2
+celery 80 | 2 stalks
+broth 1920 | 8 cups
+orzo 200 | 1 cup dry
+spin 90 | 3 cups
+lemj 23 | juice of 1/2 lemon
+
+= orangechicken | Orange Chicken with Rice | 5 | 680 34 81 23
+# Pan-fried: counts about 50 g of the 1/2 cup coating cornstarch and about 4 tbsp of frying oil soaked up or left in the pan.
+cht 680 | 1.5 lb
+cs 58 | 1/2 cup coating (about 50 g sticks) + 1 tbsp sauce
+egg 100 | 2
+voil 55 | frying oil absorbed, about 4 tbsp
+oj 83 | 1/3 cup
+soy 32 | 2 tbsp
+vin 30 | 2 tbsp rice vinegar
+bsugar 41.4 | 3 tbsp
+soil 4.5 | 1 tsp
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+greenbeans 454 | 1 lb
+
+= pbcupice | PB Cup Protein Ice Cream | 1 | 360 44 23 12
+# Vanilla and salt left out. PB2 is counted as defatted peanut flour. The Notion page's own note says about 250 kcal.
+whey 30 | 1 scoop chocolate protein powder
+fairlife 194 | 3/4 cup
+pb2 12 | 2 tbsp
+grk2 28 | 2 tbsp plain Greek yogurt
+sfsyrup 15 | 1 tbsp sugar-free maple syrup
+choc 11 | 1 tbsp mini chocolate chips
+
+= carnitas | Pork Carnitas Rice Bowl | 6 | 820 49 70 37
+# Rice is 2 cups uncooked. Toppings with no amount are counted a bowl as 2 tbsp salsa and 2 tbsp sour cream, plus 1 avocado for the pot. All the pork fat is counted, though some stays in the slow cooker; the onion is discarded and isn't counted. Spices left out.
+porkshoulder 1361 | 3 lb boneless pork shoulder
+oil 13.5 | 1 tbsp
+garlic 12 | 4 cloves
+oj 124 | 1/2 cup
+limej 88 | juice of 2 limes
+rice 370 | 2 cups, uncooked
+bbean 240 | 1 can, drained
+corn 136 | 1 cup
+salsa 216 | 2 tbsp a bowl
+avocal 136 | 1 avocado
+sourcream 144 | 2 tbsp a bowl
+
+= rattail | Rat Tail Noodles | 6 | 690 39 75 26
+# The sauces have no amounts in the recipe; counted: 3 tbsp soy, 2 tbsp dark soy, 2 tbsp oyster sauce, 1 tbsp fish sauce, 1 tbsp sesame oil, 2 tbsp caramel sauce (as brown sugar) and 2 tbsp oil. Extra-lean ground pork counted as lean pork loin. Half a pack of dried shrimp taken as 50 g. Cooking wine left out. Adjust the lines to match what you use.
+riceflour 400 | 1 pack (400 g)
+tapioca 111 | 111 g
+drshrimp 50 | half a pack
+mush 126 | 6 to 8 mushrooms
+u10060 907 | 2 lb extra-lean ground pork | Extra-lean ground pork (as lean pork loin)
+soy 80 | 3 tbsp + 2 tbsp dark
+oyster 36 | 2 tbsp
+fish 18 | 1 tbsp
+soil 13.6 | 1 tbsp
+bsugar 27.5 | 2 tbsp caramel sauce
+voil 28 | 2 tbsp
+cs 8 | 1 tbsp slurry
+garlic 6 | 2 cloves
+
+= garlicbread | Restaurant-Style Garlic Bread | 4 | 420 12 45 21
+# One large baguette taken as 280 g.
+bread 280 | 1 large baguette
+butter 85.2 | 6 tbsp
+garlic 12 | 4 cloves
+pars 8 | 2 tbsp
+parm 25 | 1/4 cup
+
+= saltedcaramel | Salted Caramel Protein Ice Cream | 1 | 300 38 25 6
+# Vanilla and salt left out. Sugar-free pudding, syrup and caramel drizzle are counted with USDA's regular pudding-mix and sugar-free syrup data. The Notion page's own note says about 200 kcal.
+whey 30 | 1 scoop
+fairlife 194 | 3/4 cup
+grk2 28 | 2 tbsp plain Greek yogurt
+pudding 8 | 1 tbsp sugar-free pudding mix
+sfsyrup 30 | 1 tbsp syrup + 1 tbsp drizzle
+
+= sesamechicken | Sesame Chicken Rice Bowl | 5 | 620 32 78 19
+# Counts about 50 g of the 1/2 cup coating cornstarch.
+cht 680 | 1.5 lb
+cs 52.7 | 1/2 cup coating (about 50 g sticks) + 1 tsp
+voil 28 | 2 tbsp
+soy 48 | 3 tbsp
+honey 42 | 2 tbsp
+vin 15 | 1 tbsp rice vinegar
+soil 13.6 | 1 tbsp
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+broc 213 | 3 cups florets
+sesame 18 | 2 tbsp
+gon 30 | 2
+
+= shakshuka | Shakshuka with Crusty Bread | 4 | 440 21 54 17
+# Crusty bread has no amount; about 75 g a person is counted. Spices left out.
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+rpep 119 | 1
+garlic 12 | 4 cloves
+crushed 794 | 1 can (800 mL)
+sugar 2.1 | 1/2 tsp
+egg 275 | 5 to 6 eggs
+feta 75 | 1/2 cup
+pars 4 | garnish
+bread 300 | about 75 g a person
+
+= sheetpanthighs | Sheet Pan Chicken Thighs & Roasted Veg | 5 | 510 28 34 30
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Spices left out.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+oil 40.5 | 3 tbsp
+pot 454 | 1 lb baby potatoes
+broc 142 | 2 cups florets
+swpot 180 | 1 large sweet potato
+rpep 119 | 1
+
+= shrimpbulgur | Shrimp & Veggie Bulgur Bowl | 4 | 550 33 41 30
+# Bulgur made with water (the recipe offers water or broth). Optional feta left out.
+bulgur 210 | 1.5 cups dry
+butter 42.6 | 1 tbsp + 2 tbsp
+shrimp 454 | 1 lb, peeled
+garlic 11 | 3 cloves + 1 small
+lemj 53 | 1/2 lemon + 2 tbsp
+zuc 392 | 2 zucchini
+tom 149 | 1 cup cherry tomatoes
+oil 54 | 1 tbsp + 3 tbsp
+pars 8 | garnish
+
+= shrimpfriedrice | Shrimp Fried Rice (Woks of Life) | 4 | 470 32 48 16
+# Optional Shaoxing wine and white pepper left out.
+shrimp 454 | 1 lb, peeled
+jasc 632 | 4 cups cooked jasmine
+egg 150 | 3
+peascarrots 134 | 1 cup frozen
+gon 45 | 3
+garlic 9 | 3 cloves
+voil 42 | 3 tbsp
+soy 38 | 2 tbsp + 1 tsp dark
+sugar 2.1 | 1/2 tsp
+soil 4.5 | 1 tsp
+
+= padthai | Shrimp Pad Thai | 4 | 460 29 54 14
+# Tamarind paste counted with USDA's tamarind pulp. Optional sriracha left out.
+fish 54 | 3 tbsp
+tamarind 30 | 2 tbsp paste
+bsugar 27.5 | 2 tbsp
+soy 16 | 1 tbsp
+vin 15 | 1 tbsp rice vinegar
+ricenood 227 | 8 oz dried
+shrimp 454 | 1 lb, peeled
+voil 42 | 3 tbsp
+garlic 9 | 3 cloves
+egg 100 | 2
+sprouts 104 | 1 cup
+gon 45 | 3
+sesame 5 | garnish
+cil 4 | garnish
+limej 22 | lime wedges
+
+= chili | Slow Cooker Beef Chili with Cornbread | 8 | 740 39 55 40
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Toppings have no amounts; counted a bowl: 2 tbsp cheddar and 1 tbsp sour cream. One box of cornbread mix prepared, taken as about 400 g. Spices left out.
+gb 907 | 2 lb
+onion 150 | 1 large
+garlic 12 | 4 cloves
+crushed 794 | 1 can (800 mL)
+dtom 400 | 1 can (400 mL)
+kbean 240 | 1 can (400 mL), drained
+bbean 240 | 1 can (400 mL), drained
+beefbroth 240 | 1 cup
+ched 113 | 2 tbsp a bowl
+sourcream 96 | 1 tbsp a bowl
+gon 30 | garnish
+cornbread 400 | 1 box mix, prepared
+
+= slowtikka | Slow Cooker Chicken Tikka | 6 | 800 43 96 26
+# Counts one store-bought naan (about 90 g) a serving; the recipe doesn't say how many. Spices left out.
+cht 907 | 2 lb
+crushed 400 | 1 can (400 mL)
+onion 110 | 1 yellow onion
+garlic 12 | 4 cloves
+ginger 6 | 1 tbsp
+tpaste 33 | 2 tbsp
+cream 119 | 1/2 cup heavy cream
+butter 28.4 | 2 tbsp
+cil 4 | garnish
+rice 370 | 2 cups basmati, uncooked
+naan 540 | 6 naan
+
+= harissa | Smart Harissa-Roasted Chicken with Tomato Bulgur Pilaf | 4 | 470 36 28 25
+# Two broth concentrates counted as 2 cups broth. Harissa spice blend and optional sugar left out. HelloFresh's own figure is about 560 kcal.
+cht 560 | 560 g
+oil 54 | 2 tbsp + 2 tbsp
+bulgur 140 | 1 cup
+tom 320 | 320 g
+garlic 6 | 2 cloves
+broth 480 | 2 concentrates
+spin 112 | 112 g baby spinach
+grk2 210 | 200 mL Greek yogurt
+mint 14 | 14 g
+lemj 47 | 1 lemon
+
+= spaghettimeatballs | Spaghetti & Turkey Meatballs | 6 | 680 46 72 23
+# Parmesan for serving has no amount; about 1 tbsp a plate is counted.
+turk 680 | 1.5 lb
+crumbs 36 | 1/3 cup
+egg 50 | 1
+garlic 6 | 2 cloves
+parm 55 | 1/4 cup + 1 tbsp a plate
+marinara 739 | 1 jar (700 mL)
+pasta 454 | 1 lb spaghetti
+
+= huevosrotos | Spanish Huevos Rotos with Jamón | 4 | 470 13 30 34
+# Serves 4 as a side. Counts all 1/2 cup of the olive oil; the recipe says to spoon some off, so a plate can be less. Jamón counted as lean cured ham, 5 slices at about 15 g. Optional cheese left out.
+pot 960 | 4 to 5 yellow potatoes
+oil 108 | 1/2 cup
+onion 70 | 1 small
+egg 150 | 3
+ham 75 | 4 to 6 slices jamón
+
+= beefbulgur | Spiced Ground Beef & Bulgur One-Pot | 5 | 660 39 67 25
+# Uses your grass-fed ground beef, counted raw with all its fat (the recipe drains it). Toppings have no amounts; a plate is counted as 2 tbsp Greek yogurt and 1/2 pita. Spices left out.
+gb 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+onion 110 | 1 yellow onion
+garlic 9 | 3 cloves
+dtom 400 | 1 can (400 mL)
+bulgur 210 | 1.5 cups
+broth 480 | 2 cups
+tpaste 33 | 2 tbsp
+grk2 140 | 2 tbsp a plate
+pars 8 | garnish
+pita 150 | 1/2 pita a plate
+
+= tahininoodles | Spicy Peanut-Free Chicken Noodles | 4 | 700 46 70 26
+tahini 45 | 3 tbsp
+soy 48 | 3 tbsp
+vin 15 | 1 tbsp rice vinegar
+honey 21 | 1 tbsp
+soil 13.6 | 1 tbsp
+sriracha 6.5 | 1 tsp
+pasta 340 | 12 oz spaghetti
+cht 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+cab 140 | 2 cups shredded
+carrot 122 | 2
+gon 45 | 3
+sesame 5 | garnish
+
+= steakfajita | Steak Fajita Bowl | 4 | 900 54 92 35
+# Steak counted as your grass-fed striploin, 1.5 lb (the low end of 1.5 to 2 lb). Rice is 2 cups uncooked. Spices left out.
+strip 680 | 1.5 lb
+oil 27 | 1 tbsp + 1 tbsp
+limej 103 | 2 limes + 1 tbsp
+rpep 238 | 2 bell peppers
+onion 110 | 1 red onion
+rice 370 | 2 cups, uncooked
+cil 8 | 1/4 cup
+butter 14.2 | 1 tbsp
+bbean 240 | 1 can, drained
+avocal 136 | 1 avocado
+sourcream 77 | 1/3 cup
+
+= strawcheesecake | Strawberry Cheesecake Protein Ice Cream | 1 | 420 38 32 17
+# Vanilla and salt left out. Sugar-free pudding mix is counted with USDA's regular pudding-mix data. The Notion page's own note says about 250 kcal.
+whey 30 | 1 scoop
+strawfz 75 | 1/2 cup frozen
+fairlife 194 | 3/4 cup
+creamcheese 29 | 2 tbsp
+pudding 8 | 1 tbsp sugar-free pudding mix
+sfsyrup 15 | 1 tbsp
+graham 14 | 1 graham cracker
+
+= sweetchili | Sweet Chili Chicken Thighs with Rice | 5 | 690 28 74 30
+# Bone-in, skin-on thighs: the bones (about 18% of the weight) are taken off and the skin is counted. Sweet chili sauce counted from a typical label.
+chts 744 | 2 lb bone-in, skin-on (about 744 g without bone)
+oil 27 | 1 tbsp + 1 tbsp
+sweetchili 100 | 1/3 cup
+soy 32 | 2 tbsp
+honey 21 | 1 tbsp
+soil 4.5 | 1 tsp
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+bokchoy 400 | 4 baby bok choy
+
+= teriyakimeatballs | Teriyaki Meatball Rice Bowls | 5 | 620 36 76 19
+# Pinch of salt and sugar on the cucumbers left out.
+turk 680 | 1.5 lb
+panko 20 | 1/3 cup
+egg 50 | 1
+garlic 6 | 2 cloves
+ginger 2 | 1 tsp
+soy 112 | 2 tbsp + 1/3 cup
+soil 9 | 1 tsp + 1 tsp
+voil 14 | 1 tbsp
+honey 63 | 3 tbsp
+vin 30 | 1 tbsp + 1 tbsp rice vinegar
+cs 2.7 | 1 tsp
+jas 370 | 2 cups jasmine, uncooked
+edamame 118 | 1 cup frozen shelled
+cuc 301 | 1 English cucumber
+sesame 5 | garnish
+gon 30 | garnish
+
+= tunapasta | Tuna Pasta Salad | 4 | 520 27 66 15
+# The olive oil drizzle on the pasta has no amount; 1 tsp is counted.
+pasta 340 | 12 oz rotini
+tuna 280 | 2 cans (170 g each), drained
+celery 80 | 2 stalks
+peas 67 | 1/2 cup
+onion 28 | 1/4 red onion
+mayo 73 | 1/3 cup
+lemj 15 | 1 tbsp
+dijon 5 | 1 tsp
+oil 4.5 | 1 tsp drizzle
+
+= turkeymarinara | Turkey Meatballs in Marinara | 6 | 310 25 14 18
+# Just the meatballs and sauce; pasta, rice or a roll aren't counted. Dried herbs and optional sugar left out.
+turk 680 | 1.5 lb
+crumbs 36 | 1/3 cup
+egg 50 | 1
+garlic 6 | 2 cloves
+oil 27 | 2 tbsp
+marinara 739 | 1 jar (700 mL)
+
+= turkeytacowraps | Turkey Taco Lettuce Wraps | 4 | 860 47 78 39
+# Rice is 2 cups uncooked. Pico counted as 2 tomatoes and 1/4 onion. Sour cream has no amount; 2 tbsp a plate is counted. Spices left out.
+turk 680 | 1.5 lb
+oil 13.5 | 1 tbsp
+limej 88 | juice of 2 limes
+rice 370 | 2 cups, uncooked
+cil 8 | cilantro
+lett 163 | 1 head butter lettuce
+mex 113 | 1 cup shredded
+avocal 136 | 1 avocado
+tom 246 | 2 tomatoes (pico)
+onion 28 | 1/4 onion (pico)
+sourcream 96 | 2 tbsp a plate
+
+= zaatar | Za'atar Chicken Bulgur Bowl | 5 | 700 49 46 38
+# Feta has no amount; 2 tbsp a bowl is counted. Za'atar and cumin left out.
+cht 907 | 2 lb
+oil 54 | 2 tbsp + 2 tbsp
+bulgur 210 | 1.5 cups
+broth 600 | 2.5 cups
+butter 14.2 | 1 tbsp
+zuc 392 | 2 zucchini
+tom 149 | 1 cup cherry tomatoes
+chick 253 | 1 can (400 mL), drained
+tahini 45 | 3 tbsp
+lemj 30.5 | 2 tbsp
+garlic 3 | 1 small clove
+feta 95 | 2 tbsp a bowl
+pars 8 | garnish
+
+= babishwings | Babish Chicken Wings (Lemon Pepper Wet) | 4 | 480 28 1 41
+# Ingredients from the Binging with Babish recipe (oven-fried version, tossed in 1/4 cup clarified butter with lemon pepper). 2 lb wings: the bones (about 30% of the weight) are taken off. Deep-frying would add oil. Lemon pepper seasoning, salt and baking powder left out.
+wing 635 | 2 lb wings (about 635 g without bone)
+ghee 51 | 1/4 cup clarified butter
+
+= bakedpotatoes | Baked Regular / Sweet Potatoes | 2 | 170 4 38 1
+# Ingredients from the source recipe: 2 medium russets with a spray of oil. Toppings aren't counted. A sweet potato of the same weight is about 20% fewer calories.
+russet 426 | 2 medium russet potatoes
+oil 1 | olive oil spray
+
+= bakedsesame | Baked Sesame Chicken | 4 | 320 23 22 15
+# Ingredients from the Woks of Life recipe, baked (no frying oil). Shaoxing wine and white pepper left out. Woks of Life's own figure is about 420 kcal.
+cht 454 | 1 lb
+cs 27 | 1 tbsp + 2 tbsp slurry
+tahini 5 | 1 tsp sesame paste
+flour 31 | 1/4 cup
+sesame 18 | 2 tbsp
+voil 9 | 2 tsp
+garlic 3 | 1 clove
+broth 180 | 3/4 cup
+vin 2.5 | 1/2 tsp rice vinegar
+sugar 37.5 | 3 tbsp
+soy 21 | 1 tbsp + 1 tsp dark
+soil 9 | 2 tsp
+gon 15 | 1 scallion
+
+= poachedchicken | Cantonese Poached Chicken | 6 | 490 37 0 37
+# Ingredients from the Woks of Life recipe. A 3.5 lb whole chicken gives about 966 g of meat and skin (USDA yield); all the skin is counted.
+wholechicken 966 | one 3 to 4 lb chicken (about 966 g meat and skin)
+gon 75 | 2 scallions + 3 tbsp
+ginger 32 | 5 slices + 2 tbsp
+voil 42 | 3 tbsp
+
+= charsiuhealthy | Char Siu (Chinese BBQ Pork) - Healthy Variation | 8 | 370 30 12 21
+# Ingredients from the Woks of Life recipe, which calls for fatty pork shoulder; all the fat is counted. With a leaner cut it comes in well under this. Optional wine and food colouring left out.
+porkshoulder 1361 | 3 lb boneless pork shoulder
+sugar 50 | 1/4 cup
+soil 2.3 | 1/2 tsp
+soy 16 | 1 tbsp
+hoisin 16 | 1 tbsp
+molasses 14 | 2 tsp
+garlic 9 | 3 cloves
+honey 42 | 2 tbsp maltose or honey
+
+= francese | Chicken Francese | 6 | 320 29 11 18
+# Ingredients from the Woks of Life recipe. Three breasts taken as 1.5 lb. Counts about 30 g of the 2/3 cup dredging flour.
+chb 680 | 3 breasts (about 1.5 lb)
+flour 30 | 2/3 cup dredge (about 30 g sticks)
+egg 100 | 2 large
+oil 54 | 1/4 cup
+lemon 29 | 1/2 lemon, sliced
+garlic 15 | 5 cloves
+wine 118 | 1/2 cup dry white wine
+broth 240 | 1 cup
+lemj 23 | juice of 1/2 lemon
+butter 28.4 | 2 tbsp
+pars 15 | 1/4 cup
+
+= chickenmeatballvar | Chicken Meatball Variations | 6 | 480 24 27 31
+# Ingredients from Half Baked Harvest's one-skillet Greek meatballs with lemon butter orzo, including the whipped feta. Arugula, herbs and spices left out. HBH's own figure is about 563 kcal.
+chground 454 | 1 lb ground chicken
+shallot 40 | 1 small
+garlic 6 | 2 cloves
+oil 54 | 2 tbsp + 2 tbsp (whipped feta)
+lemon 58 | 1 lemon, sliced
+lemj 53 | 3 to 4 tbsp
+butter 28.4 | 2 tbsp salted
+orzo 200 | 1 cup dry
+olivesgreen 67 | 1/2 cup pitted
+sundried 55 | 1/2 cup
+balsamic 32 | 2 tbsp
+feta 227 | 8 oz
+grk2 57 | 1/4 cup plain Greek yogurt
+
+= tikkawol | Chicken Tikka Masala (Woks of Life) | 6 | 420 32 6 30
+# Ingredients from the Woks of Life recipe. Just the curry; rice or naan aren't counted. Spices left out.
+cht 907 | 2 lb
+yog 245 | 1 cup plain yogurt
+lemj 15 | 1 tbsp
+ginger 6 | 1 tbsp
+oil 27 | 2 tbsp
+butter 28.4 | 2 tbsp
+garlic 6 | 2 cloves
+tsauce 400 | 14 oz tomato sauce
+cream 178 | 3/4 cup heavy cream
+cil 4 | 2 tbsp
+
+= chinesestirfry | Chinese Chicken Stir Fry | 4 | 240 20 7 15 | est
+# The linked Woks of Life page is a stir-fry sauce with no full chicken recipe, so this uses Notion's estimate. Log by weighing in the chicken, veg and sauce you use if you want it exact.
+
+= greensoup | Coconut and Spring Vegetable Soup (Green Soup) | 4 | 340 10 24 25
+# Ingredients from the goop recipe. One bunch of leeks taken as 2 leeks and 2 inches of ginger as 20 g. Hemp seeds are 1 tbsp per cup of soup; the pot makes about 7 cups, so 7 tbsp is counted.
+cocooil 13.6 | 1 tbsp
+onion 110 | 1 white onion
+leek 178 | 1 bunch
+ginger 20 | 2 inches
+garlic 6 | 2 cloves
+rpep 119 | 1 yellow or orange bell pepper
+broc 71 | 1 cup
+butternut 140 | 1 cup
+spin 60 | 2 cups
+vbroth 946 | 32 oz
+coco 226 | 1 cup coconut milk
+hemp 70 | 1 tbsp a cup of soup
+
+= focaccia | Ethan Chlebowski Focaccia | 12 | 170 4 29 4 | est
+# The source page couldn't be read, so this uses Notion's estimate. A slice of plain focaccia is mostly flour and olive oil; weigh yours and add olive oil separately if you use a lot.
+
+= garlicbuttermeatballs | Garlic Butter Meatballs | 6 | 670 35 49 37
+# Ingredients from the Half Baked Harvest recipe, made with ground chicken (it says chicken, pork or turkey). One head of garlic taken as 40 g. All the wine is counted, though some cooks off. Italian seasoning and rosemary left out. HBH's own figure is about 878 kcal.
+chground 680 | 1.5 lb ground chicken
+dijon 15 | 1 tbsp
+parm 100 | 1 cup grated
+onion 110 | 1 onion
+garlic 40 | 1 head
+wine 236 | 1 cup dry white wine
+butter 85.2 | 6 tbsp salted
+orzo 400 | 2 cups dry
+spin 60 | 2 cups
+sundried 55 | 1/2 cup
+cream 119 | 1/2 cup heavy cream
+
+= whitebeans | Garlic Parm White Beans | 4 | 310 14 30 17
+# Ingredients from The Mediterranean Dish recipe. Olive oil has no amount in the recipe; 3 tbsp is counted. Spices left out.
+garlic 12 | 3 to 4 cloves
+oil 40.5 | olive oil, about 3 tbsp
+wbean 500 | 2 cans (15 oz), drained
+tom 149 | 1 cup cherry tomatoes
+pars 60 | 1 cup
+parm 25 | 1/4 to 1/3 cup shaved
+romano 25 | 1/4 cup grated
+lemj 23 | juice of 1/2 lemon
+
+= applepielittle | Apple Pie Protein Ice Cream (littlebitsof link) | 1 | 430 27 60 12
+# Ingredients from the littlebitsof recipe; the whole pint is one serving. Spices left out.
+almondmilk 255 | 1 cup + 1 tbsp
+applesauce 122 | 1/2 cup
+whey 30 | 1 scoop
+apple 125 | 1 cup chopped
+butter 7.1 | 1/2 tbsp
+bsugar 13.8 | 1 tbsp
+graham 14 | 1 sheet
+
+= stickyrice | Instant Pot Chinese Sticky Rice | 6 | 340 11 54 8
+# Ingredients from the Pressure Cook Recipes card (with the optional eggs). Both sausages are counted from a typical Chinese sausage label.
+glutrice 400 | 2 cups (400 g)
+shiitake 13 | 3 to 6 dried (13 g)
+drshrimp 25 | 25 g
+lapcheong 77.5 | 1 pork sausage + 1 liver sausage
+garlic 11 | 2 cloves
+broth 188 | 3/4 cup
+soy 23 | 1 tbsp + 1.5 tsp dark
+soil 4.5 | 1 tsp
+egg 130 | 2
+gon 15 | 1 stalk
+
+= potatosalad | Instant Pot Potato Salad | 10 | 280 5 27 18
+# Ingredients from the Pressure Cook Recipes card. Dill, salt and garlic powder left out.
+russet 1512 | 3 1/3 lb, peeled
+vin 60 | 3 tbsp + 1 tbsp vinegar
+egg 200 | 3 large
+onion 102 | 1 small red onion
+pickle 55 | 1 dill pickle
+celery 120 | 3 stalks
+mayo 250 | 1 cup
+dijon 15 | 1 tbsp whole grain mustard
+
+= soysaucechicken | Instant Pot Soy Sauce Chicken Bowls | 6 | 450 33 51 11
+# Ingredients from the Woks of Life recipe. Eight thighs taken as 2 lb. Most of the braising liquid stays in the pot (you can reuse it), so the sauce soaked up is counted as 2 tbsp sugar and 1/4 cup soy. The bowl counts 1 cup of cooked jasmine rice each.
+cht 907 | 8 thighs (about 2 lb)
+voil 9 | 2 tsp
+ginger 15 | 7 slices
+gon 30 | 2 scallions
+sugar 25 | sauce soaked up, about 2 tbsp sugar
+soy 64 | sauce soaked up, about 1/4 cup soy
+jasc 948 | 1 cup cooked rice a bowl
+
+= oyakodon | Japanese Chicken & Egg Bowls (Oyakodon) | 3 | 440 36 41 13
+# Ingredients from the Woks of Life recipe. Dashi has almost no calories and is left out.
+soy 16 | 1 tbsp
+mirin 18 | 1 tbsp
+sugar 4.2 | 1 tsp
+cht 450 | 1 lb
+onion 110 | 1 medium
+egg 100 | 2 large
+ricemed 465 | 2 1/2 cups steamed rice
+gon 15 | 1
+
+= redbraised | Red Braised Chicken | 6 | 310 29 5 19
+# Ingredients from the Woks of Life recipe. Shaoxing wine counted as rice wine; all 4 tbsp of oil are counted, though some stays in the wok.
+cht 907 | 2 lb
+cs 8 | 1 tbsp
+voil 56 | 4 tbsp
+sugar 25 | 25 g rock sugar
+ginger 10 | 3 slices
+sake 58 | 1/4 cup Shaoxing wine
+soy 43 | 2 tbsp + 2 tsp dark
+gon 30 | 2
+
+= hothoney | Sheet Pan Hot Honey Garlic Chicken | 6 | 780 33 62 43
+# Ingredients from the Half Baked Harvest recipe, made with thighs. Serving extras (dressing, avocado) and spices aren't counted. HBH's own figure is about 492 kcal; Notion's higher number likely includes sides.
+cht 907 | 2 lb
+flour 31 | 1/4 cup
+oil 54 | 4 tbsp
+zuc 392 | 2 zucchini or summer squash
+hotsauce 120 | 1/2 cup
+butter 85.2 | 6 tbsp salted
+garlic 15 | 4 to 6 cloves
+honey 84 | 1/4 cup
+
+= swturkey | Southwest Turkey Zucchini & Rice Skillet | 5 | 370 27 23 19
+# Ingredients from the Recipe Runner card. Cheese counted as Monterey Jack. Spices left out.
+oil 13.5 | 1 tbsp
+turk 454 | 1 lb lean ground turkey
+onion 80 | 1/2 cup diced
+garlic 3 | 1 clove
+zuc 124 | 1 cup diced
+chilesgreen 113 | 4 oz can
+corn 68 | 1/2 cup
+tom 180 | 1 cup diced
+brownricec 404 | 2 cups cooked brown rice
+mjack 113 | 1 cup shredded
+grk2 113 | 1/2 cup plain Greek yogurt
+
+= spanishchicken | Spanish Chicken & Rice | 4 | 390 26 41 14
+# Ingredients from the Ahead of Thyme recipe. Spices and saffron left out.
+oil 13.5 | 1 tbsp
+cht 454 | 1 lb (5 thighs)
+onion 55 | 1/2 medium
+rpep 119 | 1
+garlic 6 | 2 cloves
+rice 185 | 1 cup long grain, uncooked
+broth 360 | 1 1/2 cups
+tsauce 245 | 1 cup
+olivesgreen 70 | 1/2 cup stuffed olives
+cil 8 | 1/2 cup
+
+= spinachpenne | Spinach and Sun-Dried Tomato Penne | 6 | 680 44 69 24
+# Ingredients from Half Baked Harvest's burrata pasta. The 8 oz jar of sun-dried tomatoes is counted as 170 g of tomatoes plus 3 tbsp of their oil, and the marinated artichokes as artichoke hearts plus 1 tbsp oil. Herbs and spices left out. The source has no chicken, so it's much lower in protein than Notion's number (HBH says about 327 kcal).
+sundried 170 | 8 oz jar, tomatoes
+oil 54 | oil from the jar and artichokes, about 4 tbsp
+rpep 200 | 2 small bell peppers
+shallot 60 | 2 small
+garlic 12 | 4 cloves
+pasta 454 | 1 lb
+rwv 30 | 2 tbsp red wine vinegar
+spin 90 | 3 cups
+artichoke 140 | 1 cup marinated, quartered
+burrata 227 | 8 oz
+
+= sptturkeychili | Sweet Potato Turkey Chili | 6 | 260 19 26 10
+# Ingredients from the Whole Food Bellies recipe. Serving extras (rice, avocado, sour cream, cheese) aren't counted. Spices left out.
+onion 110 | 1 medium
+garlic 9 | 3 cloves
+turk 454 | 1 lb
+dtom 411 | 1 can (14.5 oz)
+tsauce 411 | 1 can (14.5 oz)
+chick 240 | 1 can (14.5 oz), drained
+rpep 119 | 1 medium
+swpot 130 | 1 medium
+vbroth 240 | 1 cup
+
+= tortellinisoup | Tortellini Soup (or Gnocchi) | 6 | 630 28 46 38
+# Ingredients from the Pinch of Yum recipe, made with half-and-half (it says half-and-half or heavy cream; cream adds about 170 kcal a bowl). Pinch of Yum splits it 8 ways; this is 6. Parmesan for serving and spices left out.
+sausage 454 | 1 lb Italian sausage
+onion 70 | 1 small
+celery 80 | 2 stalks
+carrot 144 | 2 large
+garlic 9 | 3 cloves
+tpaste 170 | 6 oz can
+wine 118 | 1/2 cup dry white wine
+flour 62.5 | 1/2 cup
+broth 1560 | 6 to 7 cups
+tortellini 397 | 14 oz
+hh 484 | 2 cups half-and-half
+spin 30 | a handful
+
+= whitechili | White Chicken Chili | 6 | 470 40 49 11
+# Ingredients from Half Baked Harvest's white chicken chili burrito bowls, made with breasts, with 4 cups of cooked rice. Serving extras (lettuce, avocado, extra salsa, chips) and spices aren't counted.
+chb 680 | 1 1/2 lb
+onion 110 | 1 medium
+poblano 240 | 2 poblanos
+salsa 520 | 2 cups salsa verde
+wbean 250 | 1 can, drained
+ched 113 | 1 cup shredded
+cil 8 | 1/2 cup
+jal 28 | 1 to 2
+ricec 632 | 4 cups cooked rice
+
+= wholesoychicken | Whole Soy Chicken (Marinate Overnight) | 4 | 680 55 11 45
+# Ingredients from the Tiffy Cooks recipe. A 3.5 lb chicken gives about 966 g of meat and skin (USDA yield); all the skin is counted. Most of the soy braise stays in the pot, so the sauce soaked up is counted as 1/4 cup soy; all the honey is counted. Wine and five-spice left out.
+wholechicken 966 | 3.5 lb whole chicken (about 966 g meat and skin)
+soy 64 | sauce soaked up, about 1/4 cup
+honey 52.5 | 2.5 tbsp
+garlic 30 | 10 cloves
+ginger 6 | 3 slices
+
+= zaatarpasta | Zaatar Marinated Chicken Pasta Salad | 3 | 470 27 34 26 | est
+# The source page couldn't be read, so this uses Notion's estimate. Weigh in the chicken, pasta and dressing you use if you want it exact.
+
+= bananactc | Banana Protein Creamii + Cinnamon Toast Crunch Creamii | 1 | 370 39 42 7 | est
+
+= bolognesenyt | Bolognese Sauce (NY Times) | 6 | 660 28 73 27 | est
+# The recipe is a photo in Notion, so this uses Notion's estimate (with pasta).
+
+= burritoprotein | Burrito Bowls – Protein Options | 4 | 740 56 73 24 | est
+# Notion lists protein options but no amounts. For an exact number, log your protein, rice and toppings by weight.
+
+= schnitzel | Chicken Schnitzel | 4 | 490 46 26 22 | est
+# Notion has the method but no amounts. For an exact number, log the chicken by weight and add the breading and oil.
+
+= crispysandwich | Crispy Chicken Sandwich | 4 | 1000 52 90 47 | est
+# Notion has the method but no amounts; this includes a brioche bun, sauce and a side of potatoes.
+
+= cynthiaflank | Cynthia’s Flank Steak / Beef & Broccoli | 4 | 250 24 4 15 | est
+# Notion has the marinade but no meat or veg amounts. For an exact number, log your flank by weight from My Cow and add the veg.
+
+= fallharvest | Fall Harvest Bowls | 5 | 540 36 55 22 | est
+
+= kshortribs | Korean Style Beef Short Ribs | 6 | 860 34 11 76 | est
+
+= pizzadough | NY Times Pizza Dough | 8 | 200 5 36 4 | est
+
+= carbonaraclassic | Spaghetti Carbonara | 4 | 840 37 86 38 | est
+
+= thaigreen | Thai Green Curry | 4 | 480 35 8 36 | est
+
+= thaiyellow | Thai Yellow Curry | 4 | 570 37 28 36 | est
