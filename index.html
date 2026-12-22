@@ -85,7 +85,7 @@ h1,h2,h3,h4,p{margin:0}
 .pexr{display:flex;align-items:center;gap:14px;font-size:16px}
 .th{width:44px;height:44px;border-radius:50%;background:var(--th);color:var(--thInk);display:grid;place-items:center;flex:none}
 .th svg{width:26px;height:26px;stroke-width:2.2}
-.th.lg{width:64px;height:64px}.th.lg svg{width:36px;height:36px}
+.th.lg{width:64px;height:64px;grid-template-columns:none}.th.lg svg{width:36px;height:36px}
 .more{text-align:center;color:var(--mute);padding-top:12px;font-size:15px}
 .empty{text-align:center;padding:40px 16px;color:var(--mute)}
 .empty h3{color:var(--ink);font-size:19px;margin:10px 0 6px}
@@ -1149,7 +1149,7 @@ async function bootStorage(){
  pending=false;
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const ui={tab:'home',stack:[],logOpen:false,sheet:false,after:null,silent:0,acts:[],homeDay:null,feedN:15,pM:'dur',pR:12,stR:30,lastKey:'',rest:null,restDone:0,picker:null};
+const ui={tab:'home',stack:[],logOpen:false,logAt:0,sheet:false,after:null,silent:0,acts:[],homeDay:null,feedN:15,pM:'dur',pR:12,stR:30,lastKey:'',rest:null,restDone:0,picker:null};
 const U=()=>S.set.unit;
 const THEMES={pulse:{n:'Pulse',d:'Graphite, electric lime',tc:'#08090b'},ember:{n:'Ember',d:'Warm charcoal, ember orange',tc:'#0d0a09',base:'pulse'},midnight:{n:'Midnight',d:'Deep navy, ice blue',tc:'#070b16',base:'pulse'},redline:{n:'Redline',d:'Black, racing red, italic',tc:'#000000',base:'pulse'},mono:{n:'Mono',d:'OLED black and white',tc:'#000000',base:'pulse'},classic:{n:'Classic',d:'The Hevy look',tc:'#000000'},bold:{n:'Bold',d:'Light, chunky outlines, signal orange',tc:'#f6f5f1'}};
 function applyUI(){moClass();const t=THEMES[S.set.ui]?S.set.ui:'pulse',h=document.documentElement;h.dataset.ui=THEMES[t].base||t;if(THEMES[t].base)h.dataset.skin=t;else delete h.dataset.skin;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES[t].tc}
@@ -1195,7 +1195,9 @@ function recomputePRs(){
 /* ================= navigation ================= */
 function push(scr){ui.stack.push(scr);history.pushState({d:ui.stack.length},'');render()}
 function back(){history.back()}
-function openLog(){if(!S.active)return;ui.logOpen=true;history.pushState({log:1},'');render()}
+/* the workout covers whatever was open when it came up; pages opened from inside it sit on top of it */
+const logTop=()=>!!(S.active&&ui.logOpen&&ui.stack.length<=ui.logAt);
+function openLog(){if(!S.active)return;ui.logOpen=true;ui.logAt=ui.stack.length;history.pushState({log:1},'');render()}
 function hop(n,then){if(n<=0){if(then)then();return}ui.silent++;ui.silentThen=then||null;history.go(-n)}
 function resetStack(then){const n=ui.stack.length;ui.stack=[];hop(n,then)}
 try{history.scrollRestoration='manual'}catch(e){}
@@ -1205,7 +1207,7 @@ function onPop(){
  if(ui.sheet){ui.sheet=false;const s=$('#sheet');sheetOut(s);s.hidden=true;s.innerHTML='';const f=ui.after;ui.after=null;ui.acts=[];if(f)f();return}
  const top=ui.stack[ui.stack.length-1];
  if(top&&top.s==='save'){ui.stack.pop();render();return}
- if(S.active&&ui.logOpen){ui.logOpen=false;render();return}
+ if(logTop()){ui.logOpen=false;render();return}
  if(ui.stack.length){ui.stack.pop();render()}
 }
 function sheet(title,body,acts,tall){
@@ -1348,7 +1350,7 @@ function confetti(){
 }
 
 /* ================= render ================= */
-function curKey(){const top=ui.stack[ui.stack.length-1];if(top&&top.s==='save')return'save';if(S.active&&ui.logOpen)return'log';if(top)return top.s+':'+(top.id||top.ex||'');return'tab:'+ui.tab}
+function curKey(){const top=ui.stack[ui.stack.length-1];if(top&&top.s==='save')return'save';if(logTop())return'log';if(top)return top.s+':'+(top.id||top.ex||'');return'tab:'+ui.tab}
 function paint(key,kind){
  const same=key===nst.key,y=scrollY,top=ui.stack[ui.stack.length-1],d=ui.stack.length,fx=ui.fx,app=$('#app'),mo=MO(),now=performance.now();ui.fx=null;
  if(!same&&nst.key)SPOS[nst.lv+'|'+nst.key]=y;
