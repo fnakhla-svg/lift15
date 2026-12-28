@@ -1,4 +1,4 @@
-const CACHE='lift15-v31';
+const CACHE='lift15-v32';
 const DATA='lift15-data-sr28';
 const ASSETS=['./','index.html','manifest.webmanifest','icon4-192.png','icon4-180.png','icon4-512.png','icon4-maskable-512.png','fonts/google-sans-latin-opsz-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>caches.open(DATA)).then(c=>c.add('usda-sr28.json').catch(()=>{})).then(()=>self.skipWaiting()))});
