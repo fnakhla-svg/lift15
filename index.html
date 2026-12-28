@@ -174,6 +174,22 @@ h1,h2,h3,h4,p{margin:0}
 .rb b{text-align:center;font:600 34px/1 var(--body);letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .rb button{min-height:48px;min-width:64px;padding:0 18px;border-radius:12px;background:var(--card2);font-weight:600;font-size:17px}
 .rb .sk{background:var(--acc);color:var(--accInk);min-width:84px}
+.rb .rbt{min-width:0;text-align:center}
+.rb .rbt b{display:block}
+.rb .rbl{display:block;margin-bottom:5px;font-size:13px;line-height:1.2;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .rbl:empty{display:none}
+.seg.s3{grid-template-columns:repeat(3,auto)}
+.rb.fl{gap:10px;padding-top:14px}
+.rb.fl .rbt{display:contents}
+.rb.fl .rbl{grid-column:1/-1;order:-1;margin:0;font-size:15px;color:inherit}
+.rb.fl button{min-width:52px;padding:0 14px}
+.rb.fl .sk{min-width:76px}
+.rb .pz svg{width:22px;height:22px;display:block;margin:auto;fill:currentColor;stroke:none}
+.rb.nx .f{background:var(--mute)}
+.rb.pzd b{opacity:.55}
+.lx{scroll-margin-top:76px}
+.lx.live .lxn{color:var(--acc2)}
+.lx .row.live{box-shadow:inset 0 0 0 1.5px var(--acc)}
 .rb.go{grid-template-columns:minmax(0,1fr) auto}
 .rb.go b{text-align:left;font-size:19px;font-weight:600}
 /* sheets */
@@ -977,7 +993,7 @@ function planVar(){return addAbs([
 ])}
 function addAbs(rs){rs.forEach(r=>{if(ABS[r.id])r.items.push(ABS[r.id]())});return rs}
 const T=(...secs)=>secs.map(d=>({t:'N',d}));
-const SX=(ex,secs,note)=>X(ex,0,T(...secs),note);
+const SX=(ex,secs,note)=>X(ex,10,T(...secs),note);
 const BR=()=>SX('st_breath',[60],'On your back, knees bent. Inhale 4s low into the belly, exhale 6s and let everything soften.');
 const RK=()=>SX('st_release',[60],'Belly breath in, then let everything relax and release downward for 5s. 8–10 reps.');
 const LR=' Set 1 = left, set 2 = right.';
@@ -1176,6 +1192,9 @@ S.set.troyDone=true;
 /* Dec 28: day 5 joins a Troy folder that is still on the phone; renamed folders and edited notes stay as they are */
 if(!S.set.troy5Done){const f=S.folders.find(x=>x.id==='ftroy');if(f&&!S.routines.some(r=>r.id==='rtr5')){const pt=planTroy(),d1=S.routines.find(r=>r.id==='rtr1'),o4='Do the four days in order and the app picks up where you left off (e.g. Mon, Tue, Thu, Fri).',o5='Do the five days in order and the app picks up where you left off (e.g. Mon, Tue, Thu, Fri, Sat).';if(d1&&d1.note)d1.note=d1.note.replace(o4,o5);if(f.name==='Troy · 4 Day')f.name='Troy · 5 Day';let i=-1;S.routines.forEach((r,k)=>{if(r.folder==='ftroy')i=k});S.routines.splice(i<0?S.routines.length:i+1,0,...myWeights(pt.filter(r=>r.id==='rtr5')))}}
 S.set.troy5Done=true;
+/* Dec 28: 10 s between stretches (was off) in every stretch folder */
+if(!S.set.strRest){const sf=new Set(S.folders.filter(f=>f.kind==='stretch').map(f=>f.id));for(const r of S.routines)if(sf.has(r.folder))for(const it of r.items)if(!it.rest&&it.sets.some(x=>x.d!=null))it.rest=10}
+S.set.strRest=true;
 if(!S.set.trv15){if(S.folders.some(f=>f.id==='ftrv')&&!S.routines.some(r=>r.id==='rtfull')){const k=S.routines.findIndex(r=>r.id==='rtbusy');let i=-1;S.routines.forEach((r,j)=>{if(r.folder==='ftrv')i=j});S.routines.splice(k>=0?k:i<0?S.routines.length:i+1,0,travelFull())}S.set.trv15=1}
 if(!S.set.bwDone&&!S.folders.some(f=>f.id==='fbw')){const fi=S.folders.findIndex(f=>f.id==='fstr'),fj=fi<0?S.folders.findIndex(f=>f.id==='fvar'):fi;S.folders.splice(fj+1,0,{id:'fbw',name:'Bodyweight · 5 Day',open:true});if(!S.routines.some(r=>r.id==='rbw15'||r.id==='rbw1'))S.routines.push(...planBW())}
 S.set.bwDone=true;
@@ -1696,7 +1715,7 @@ V.settings=()=>{
  <div class="sec">Workouts</div>
  <div class="setr"><b>Units</b><div class="seg"><button class="${U()==='lb'?'on':''}" data-act="unit" data-u="lb">lbs</button><button class="${U()==='kg'?'on':''}" data-act="unit" data-u="kg">kg</button></div></div>
  <div class="setr"><b>Barbell weight (${U()}s)</b><input class="in" data-st="bar" inputmode="decimal" value="${esc(S.set.bar)}" aria-label="Barbell weight"></div>
- ${sw('wake','Keep screen on during workouts')}${sw('sound','Rest timer sound','Vibrates too')}
+ ${sw('wake','Keep screen on during workouts')}${sw('sound','Timer sound','Follows your media volume. Vibrates too.')}${S.set.sound?`<div class="setr"><div><b>Sound</b><div class="mute xs">Tap to hear it</div></div><div class="seg s3">${Object.keys(TONES).map(k=>`<button class="${endKey()===k?'on':''}" data-act="tone" data-k="${k}">${TONES[k]}</button>`).join('')}</div></div>`:''}
  <div class="sec">Import from Hevy</div>
  <p class="help" style="margin-top:0">In Hevy: Profile → Settings (gear) → Export &amp; Import Data → Export Workouts. Save the CSV, then pick it here. Your past sets become “Previous” values, records and history. Importing twice won't duplicate workouts.</p>
  <label class="gb filebtn mt">${IC.dl} Choose Hevy CSV file<input type="file" data-file="hevy" accept=".csv,text/csv,text/comma-separated-values"></label>
@@ -1872,8 +1891,8 @@ function checkSet(i,j){
   else{const el=document.getElementById('f'+f+i+'-'+j);if(el){el.classList.add('bad');el.focus()}return}
  }
  s.done=true;initAudio();try{navigator.vibrate&&navigator.vibrate(30)}catch(err){}
- if(e.rest>0)ui.rest={end:Date.now()+e.rest*1000,total:e.rest};
- ui.fx={k:'tick',i,j,all:e.sets.every(z=>z.done)};save();render();
+ const fl=x.k==='time'&&flowOn();if(fl)advance(e,s);else if(e.rest>0)ui.rest={end:Date.now()+e.rest*1000,total:e.rest};
+ ui.fx={k:'tick',i,j,all:e.sets.every(z=>z.done)};save();render();if(fl)liveCard(true);
 }
 function defaultSets(k){if(k==='time')return[actSet({t:'N',d:300})];if(k==='carry')return[0,1,2].map(()=>actSet({t:'N',dist:40}));return[0,1,2].map(()=>actSet({t:'N',r:'8-12'}))}
 function vSave(top){
@@ -1930,16 +1949,79 @@ function drawChart(s){
 
 /* ================= timers ================= */
 let ac=null;
-function initAudio(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}
-function beep(){if(!S.set.sound)return;try{if(!ac)return;[0,.3].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.start(t);o.stop(t+.25)})}catch(e){}}
+function initAudio(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state==='suspended')ac.resume();if(ac&&!ac.rdy){ac.rdy=true;readyTones()}}catch(e){}}
+/* Timer sounds, drawn as samples so they can run close to full volume. Energy sits at 1–4 kHz, where phone speakers are loudest. */
+const TONES={chime:'Chime',bell:'Bell',alarm:'Alarm'};
+function mkTone(k,rate){
+ const H={chime:[[1,1],[2,.55],[3,.35],[4.2,.12]],bell:[[1,1],[1.5,.55],[2.02,.7],[2.74,.5],[3.76,.3]],alarm:[[1,1],[3,.33],[5,.15]],go:[[1,1],[2,.4],[3,.2]],tick:[[1,1],[2,.3]]}[k];
+ const N=k==='chime'?[0,1.05].flatMap(o=>[[o,1046.5,.3],[o+.17,1318.5,.3],[o+.34,1568,o?.75:.4]])
+  :k==='bell'?[[0,1180,.5],[.42,1180,.5],[.84,1180,1.05]]
+  :k==='alarm'?[0,.62,1.24,1.86].flatMap(o=>[0,.13,.26].map(d=>[o+d,1975,0]))
+  :k==='go'?[[0,1568,.09],[.13,2093,.2]]:[[0,1320,.045]];
+ const len=k==='alarm'?2.3:k==='go'?.8:k==='tick'?.18:k==='bell'?3.4:3.2,n=Math.ceil(len*rate),b=new Float32Array(n);
+ for(const [t0,f,tau] of N){const a=Math.floor(t0*rate),m=tau?n-a:Math.floor(.085*rate);
+  for(let i=0;i<m&&a+i<n;i++){const t=i/rate;let v=0;for(const [h,g] of H)v+=g*Math.sin(2*Math.PI*f*h*t)*(tau?Math.exp(-t*(h>1?1+.5*h:1)/tau*.8):1);b[a+i]+=v*Math.min(1,t/.004)*(tau?1:Math.min(1,(m-i)/rate/.006))}}
+ let pk=0;for(const v of b)pk=Math.max(pk,Math.abs(v));const dr=k==='tick'?1:2.2,top=k==='tick'?.45:k==='go'?.6:.97,nm=Math.tanh(dr);
+ for(let i=0;i<n;i++)b[i]=Math.tanh(b[i]/pk*dr)/nm*top*Math.min(1,(n-i)/rate/.05);
+ return b;
+}
+const toneBuf={};
+function getTone(k){let b=toneBuf[k];if(!b){const x=mkTone(k,ac.sampleRate);b=toneBuf[k]=ac.createBuffer(1,x.length,ac.sampleRate);b.getChannelData(0).set(x)}return b}
+const endKey=()=>TONES[S.set.tone]?S.set.tone:'chime';
+function readyTones(){if(ac&&S.set.sound)['tick','go',endKey()].forEach((k,i)=>{if(!toneBuf[k])setTimeout(()=>{try{getTone(k)}catch(e){}},400+i*250)})}
+function tone(k,delay){
+ if(!S.set.sound)return;
+ try{initAudio();if(!ac)return;
+  const o=ac.createBufferSource();o.buffer=getTone(k);o.connect(ac.destination);o.start(ac.currentTime+(delay||0))}catch(e){}
+}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const endTone=()=>{tone(endKey());buzz([350,120,350,120,600])};
+
+/* ----- stretch sessions run hands-free: hold > short rest > next hold ----- */
+const flowOn=()=>{const a=S.active;return!!(a&&(a.stretch||(a.ex.length&&a.ex.every(e=>EXd(e.ex).k==='time'))))};
+function holdName(e,st){const n=EXd(e.ex).n,j=e.sets.indexOf(st),k=e.sets.length;return n+(k===2&&/Set 1 = left/.test(e.rnote||'')?(j?' · right':' · left'):k>1?` · ${j+1} of ${k}`:'')}
+function startHold(e,st,auto){
+ const j=e.sets.indexOf(st);if(!S.active||!S.active.ex.includes(e)||j<0||st.done){ui.rest=null;restTick(true);return}
+ const secs=parseTime(st.d)||parseTime(phs(e)[j].d)||60;ui.rest={end:Date.now()+secs*1000,total:secs,hold:{e,st}};if(auto)buzz(120);restTick(true);liveCard(auto);
+}
+/* the next unticked timed set after this one; a set counted in reps stops the chain */
+function nextHold(e,st){const a=S.active,i0=a.ex.indexOf(e);if(i0<0)return null;for(let i=i0;i<a.ex.length;i++){const E=a.ex[i],t=EXd(E.ex).k==='time';for(let j=i===i0?E.sets.indexOf(st)+1:0;j<E.sets.length;j++)if(!E.sets[j].done)return t?{e:E,st:E.sets[j]}:{stop:E}}return null}
+function advance(e,st){
+ const n=nextHold(e,st),now=Date.now();
+ if(!n||n.stop){ui.rest=null;ui.restDone=now;ui.goMsg=n?'Next: '+esc(EXd(n.stop.ex).n):S.active.ex.every(x=>x.sets.every(z=>z.done))?'All done. Tap Finish to save.':'That was the last one.';return}
+ const gap=+e.rest||0;if(!gap){tone('go');startHold(n.e,n.st,true);return}
+ ui.rest={end:now+gap*1000,total:gap,next:n};
+}
+/* mark the stretch that is running (or up next) and bring its instructions into view */
+function liveCard(go){
+ if(curKey()!=='log')return;const r=ui.rest,h=r&&(r.hold||r.next),k=h&&S.active?S.active.ex.indexOf(h.e):-1,sj=k>=0?h.e.sets.indexOf(h.st):-1;
+ document.querySelectorAll('.lx').forEach((x,i)=>{x.classList.toggle('live',i===k);x.querySelectorAll('.row').forEach(q=>q.classList.toggle('live',i===k&&+q.dataset.j===sj))});
+ const f=document.activeElement;if(go&&k>=0&&flowOn()&&!ui.sheet&&!(f&&/INPUT|TEXTAREA/.test(f.tagName))){const el=document.getElementById('lx'+k);if(el&&el.scrollIntoView)el.scrollIntoView({block:'start',behavior:document.documentElement.classList.contains('mo')?'smooth':'auto'})}
+}
+const PZ='<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>',PL='<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg>';
+function barHTML(){
+ const r=ui.rest,h=r.hold||r.next,fl=!!h&&flowOn(),lab=h?(r.next?'Next: ':'')+holdName(h.e,h.st):'';
+ return `<div class="rb${fl?' fl':''}${r.next?' nx':''}${r.paused!=null?' pzd':''}"><div class="f"></div><svg class="rr" viewBox="0 0 50 50"><circle class="rr0" cx="25" cy="25" r="21"/><circle class="rr1" cx="25" cy="25" r="21" stroke-dasharray="131.95"/></svg>${fl?`<button class="pz" data-act="rpz" aria-label="${r.paused!=null?'Resume':'Pause'}">${r.paused!=null?PL:PZ}</button>`:'<button data-act="rm">−15</button>'}<div class="rbt"><span class="rbl">${esc(lab)}</span><b id="rt"></b></div><button data-act="rp">+15</button><button class="sk" data-act="rs">${r.next?'Start':'Skip'}</button></div>`;
+}
 function restTick(force){
  const now=Date.now(),r=ui.rest,el=$('#rest');
- if(r&&now>=r.end){ui.rest=null;ui.restDone=now;ui.goMsg=r.hold?'Hold done. Next stretch!':'Rest over. Next set!';beep();try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
-  if(r.hold&&S.active&&S.active.id===r.hold.id){const e=S.active.ex[r.hold.i],st=e&&e.sets[r.hold.j];if(st&&!st.done){if(!st.d)st.d=clock(r.total);st.done=true;save();if(curKey()==='log'){render();return}}}}
- const mode=curKey()==='log'?(ui.rest?'run':(now-ui.restDone<3500?'go':'')):'';
- if(force||el.dataset.m!==mode){const was=el.dataset.m||'';if(was&&!mode&&curKey()==='log')barOut(el);el.dataset.m=mode;el.hidden=!mode;el.innerHTML=mode==='run'?`<div class="rb"><div class="f"></div><svg class="rr" viewBox="0 0 50 50"><circle class="rr0" cx="25" cy="25" r="21"/><circle class="rr1" cx="25" cy="25" r="21" stroke-dasharray="131.95"/></svg><button data-act="rm">−15</button><b id="rt"></b><button data-act="rp">+15</button><button class="sk" data-act="rs">Skip</button></div>`:mode==='go'?`<div class="rb go"><b>${ui.goMsg||'Rest over. Next set!'}</b><button class="sk" data-act="rs">OK</button></div>`:'';if(mode&&!was&&!vtR)an(el,[{transform:'translateY(105%)'},{transform:'none'}],{duration:360});else if(mode==='go'&&was==='run')an(el.querySelector('b'),[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:SPR})}
- if(mode==='run'){const left=(ui.rest.end-now)/1000;el.firstElementChild.classList.toggle('last',left<=3);$('#rt').textContent=(ui.rest.hold?'Hold ':'')+(left>=600?'':'0')+clock(Math.ceil(left));const fr=Math.max(0,Math.min(1,left/ui.rest.total));el.querySelector('.f').style.transform=`scaleX(${fr})`;const rr=el.querySelector('.rr1');if(rr)rr.style.strokeDashoffset=(131.95*(1-fr)).toFixed(2)}
- const mr=$('#mrest');if(mr)mr.textContent=ui.rest?(ui.rest.hold?'· Hold ':'· Rest ')+clock(Math.ceil((ui.rest.end-now)/1000)):'';
+ if(r&&r.next&&r.paused==null){/* 3-2-1, then go: lined up with the sound clock so the beat is even */
+  const left=(r.end-now)/1000;r.tk=r.tk||{};
+  for(const k of [3,2,1,0])if(!r.tk[k]&&left-k<.3){r.tk[k]=1;if(left-k>-.5&&r.total>k)tone(k?'tick':'go',Math.max(0,left-k))}
+ }
+ if(r&&r.paused==null&&now>=r.end){
+  if(r.next){startHold(r.next.e,r.next.st,true);return}
+  const h=r.hold;ui.rest=null;ui.restDone=now;ui.goMsg=h?'Hold done.':'Rest over. Next set!';endTone();
+  if(h&&S.active&&S.active.ex.includes(h.e)&&h.e.sets.includes(h.st)&&!h.st.done){
+   if(!h.st.d)h.st.d=clock(r.total);h.st.done=true;if(flowOn())advance(h.e,h.st);save();
+   if(curKey()==='log'){render();liveCard(true);return}
+  }
+ }
+ const mode=curKey()==='log'?(ui.rest?'run':(now-ui.restDone<(/^All done/.test(ui.goMsg||'')?12e3:3500)?'go':'')):'';
+ if(force||el.dataset.m!==mode){const was=el.dataset.m||'';if(was&&!mode&&curKey()==='log')barOut(el);el.dataset.m=mode;el.hidden=!mode;el.innerHTML=mode==='run'?barHTML():mode==='go'?`<div class="rb go"><b>${ui.goMsg||'Rest over. Next set!'}</b><button class="sk" data-act="rs">OK</button></div>`:'';if(mode&&!was&&!vtR)an(el,[{transform:'translateY(105%)'},{transform:'none'}],{duration:360});else if(mode==='go'&&was==='run')an(el.querySelector('b'),[{transform:'scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:SPR});liveCard()}
+ const q=ui.rest,left=q?Math.max(0,q.paused!=null?q.paused:q.end-now)/1000:0;
+ if(mode==='run'){el.firstElementChild.classList.toggle('last',left<=3&&q.paused==null);$('#rt').textContent=(left>=600?'':'0')+clock(Math.ceil(left));const fr=Math.max(0,Math.min(1,left/q.total));el.querySelector('.f').style.transform=`scaleX(${fr})`;const rr=el.querySelector('.rr1');if(rr)rr.style.strokeDashoffset=(131.95*(1-fr)).toFixed(2)}
+ const mr=$('#mrest');if(mr)mr.textContent=q?(q.paused!=null?'· Paused ':q.hold?'· Hold ':'· Rest ')+clock(Math.ceil(left)):'';
 }
 function tick(){const a=S.active;if(a){const t=clock((Date.now()-a.start)/1000);const d=$('#dur');if(d)d.textContent=t;const m=$('#mt');if(m)m.textContent=t}restTick(false)}
 setInterval(tick,250);
@@ -2747,6 +2829,7 @@ document.addEventListener('input',ev=>{
 Object.assign(IC,{pin:'<svg viewBox="0 0 24 24"><path d="M9 3.5h6l-1 5.5 3.5 4h-11L10 9z"/><path d="M12 13v7.5"/></svg>'});
 FA.pday=d=>{const P=planInfo(S.set.activeF),x=P&&P.slots.find(z=>z.key===d.k),o=P&&(P.slots.find(z=>z.key===ui.wSel)||P.cur);ui.fx={k:'day',dir:P&&P.slots.indexOf(x)<P.slots.indexOf(o)?-1:1,sel:'.pcard h2,.pcard .pmeta,.pcard .rexb,.pcard .rex,.pcard .bb,.pcard .gb,.pcard .pnext'};ui.wSel=!x||x===P.cur?null:d.k;render()};
 FA.pchange=()=>{const fs=S.folders.filter(f=>f.kind!=='stretch');menu('Active plan',[...fs.map(f=>[(f.id===S.set.activeF?'✓ ':'')+esc(f.name),'',()=>{S.set.activeF=f.id;ui.wSel=null;save();render();scrollTo(0,0)}]),['No active plan','',()=>{S.set.activeF=null;ui.wSel=null;save();render()}]])};
+FA.tone=d=>{S.set.tone=d.k;initAudio();save();render();endTone()};
 FA.foldopen=d=>push({s:'folder',id:d.f});
 FA.newm=()=>menu('Add',[['New routine','',()=>newRoutine()],['New folder','',()=>newFolder()]]);
 FA.planset=d=>{const f=S.folders.find(x=>x.id===d.f);if(!f)return;S.set.activeF=f.id;ui.wSel=null;save();render();toast(f.name+' is now your active plan')};
@@ -2761,7 +2844,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!ready||!i
 function routine(id){return S.routines.find(r=>r.id===id)}
 function openEditor(r,isNew){push({s:'editor',id:r.id,draft:clone(r),isNew})}
 function normDraft(d){d.items.forEach(it=>{const k=EXd(it.ex).k;it.sets=it.sets.map(s=>{const o={t:s.t};if(s.pct!=null)o.pct=s.pct;if(k==='wr'||k==='wt'||k==='carry')o.w=num(s.w);if(k!=='time'&&k!=='carry')o.r=String(s.r??'').trim();if(k==='time')o.d=parseTime(s.d)??300;if(k==='carry')o.dist=num(s.dist);return o})});d.name=(d.name||'').trim()||'Untitled Routine';return d}
-function restMenu(cur,fn){const opts=[0,30,45,60,75,90,105,120,150,180,240,300];menu('Rest Timer',opts.map(v=>[(v===cur?'✓ ':'')+fmtRest(v),'',()=>fn(v)]))}
+function restMenu(cur,fn){const opts=[0,5,10,15,20,30,45,60,75,90,105,120,150,180,240,300];menu('Rest Timer',opts.map(v=>[(v===cur?'✓ ':'')+fmtRest(v),'',()=>fn(v)]))}
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
  const d=b.dataset,row=b.closest('.row'),a=S.active;
@@ -2796,15 +2879,16 @@ document.addEventListener('click',ev=>{
   case'finish':{const n=logStats().n;if(!n){sheet('No completed sets',`<p class="shb">Tick off at least one set to save this workout, or discard it.</p>`,[['Keep going','bb'],['Discard Workout','gb red',discardActive]]);break}push({s:'save',title:a.title,desc:'',end:Date.now()});break}
   case'discard':confirmS('Discard workout?','Everything logged in this session will be lost.','Discard Workout',discardActive,1);break;
   case'check':checkSet(i,j);break;
-  case'hold':{const e=a.ex[i],st=e.sets[j];if(st.done)break;const secs=parseTime(st.d)||parseTime(phs(e)[j].d)||60;initAudio();ui.rest={end:Date.now()+secs*1000,total:secs,hold:{i,j,id:a.id}};restTick(true);break}
+  case'hold':initAudio();startHold(a.ex[i],a.ex[i].sets[j]);break;
   case'stype':{const s=a.ex[i].sets[j];menu('Set '+(j+1),[['<span class="sl tW" style="width:24px">W</span> Warm Up Set','',()=>{s.t='W';save();render()}],['<span class="sl" style="width:24px">1</span> Normal Set','',()=>{s.t='N';save();render()}],['<span class="sl tF" style="width:24px">F</span> Failure Set','',()=>{s.t='F';save();render()}],['<span class="sl tD" style="width:24px">D</span> Drop Set','',()=>{s.t='D';save();render()}],['Remove Set','red',()=>{a.ex[i].sets.splice(j,1);save();render()}]]);break}
   case'addset':{const e=a.ex[i],l=e.sets[e.sets.length-1];e.sets.push(l?Object.assign(actSet({t:l.t==='W'?'N':l.t,r:l.tr,w:l.tw,d:l.td,dist:l.tdist}),{}):defaultSets(EXd(e.ex).k)[0]);save();render();break}
   case'addex':openPicker('logadd');break;
   case'rtpick':{const e=a.ex[i];restMenu(e.rest,v=>{e.rest=v;save();render()});break}
   case'lxmenu':{const e=a.ex[i];menu(EXd(e.ex).n,[['Replace Exercise','',()=>openPicker('logrep',i)],['Move Up','',()=>{if(i>0){[a.ex[i-1],a.ex[i]]=[a.ex[i],a.ex[i-1]];save();render()}}],['Move Down','',()=>{if(i<a.ex.length-1){[a.ex[i+1],a.ex[i]]=[a.ex[i],a.ex[i+1]];save();render()}}],['Remove Exercise','red',()=>{a.ex.splice(i,1);save();render()}]]);break}
   case'rm':if(ui.rest){ui.rest.end-=15000;restTick(true)}break;
-  case'rp':if(ui.rest){ui.rest.end+=15000;ui.rest.total+=15;restTick(true)}break;
-  case'rs':ui.rest=null;ui.restDone=0;restTick(true);break;
+  case'rpz':{const r=ui.rest;if(r){if(r.paused!=null){r.end=Date.now()+r.paused;r.paused=null}else r.paused=Math.max(0,r.end-Date.now());initAudio();restTick(true)}break}
+  case'rp':{const r=ui.rest;if(r){r.end+=15000;if(r.paused!=null)r.paused+=15000;r.total+=15;r.tk=null;restTick(true)}break}
+  case'rs':{const r=ui.rest;initAudio();if(r&&r.next){tone('go');startHold(r.next.e,r.next.st,true);break}if(r&&r.hold&&flowOn()){advance(r.hold.e,r.hold.st);restTick(true);liveCard(true);break}ui.rest=null;ui.restDone=0;restTick(true);break}
   case'pick':closeSheet(()=>applyPick(d.ex));break;
   case'newex':closeSheet(()=>newExSheet());break;
   /* save */
