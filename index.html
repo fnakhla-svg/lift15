@@ -753,15 +753,15 @@ html.mo .post:active,html.mo :is(.rcard,.pin):has(.rtitle:active,.rexb:active){t
 html.mo :where(.fe,.frm,.lrow,.fdr,.mi,.pki){transition:opacity .15s}
 html.mo :where(.fe,.frm,.lrow,.fdr,.mi,.pki):active{opacity:.55}
 /* new screen: cards rise in one after another */
-html.mo #app.enter .scr>*{animation:mRise .46s cubic-bezier(.2,.8,.2,1) backwards}
-html.mo #app.enter .scr>:nth-child(2){animation-delay:.035s}
-html.mo #app.enter .scr>:nth-child(3){animation-delay:.07s}
-html.mo #app.enter .scr>:nth-child(4){animation-delay:.105s}
-html.mo #app.enter .scr>:nth-child(5){animation-delay:.14s}
-html.mo #app.enter .scr>:nth-child(6){animation-delay:.17s}
-html.mo #app.enter .scr>:nth-child(7){animation-delay:.2s}
-html.mo #app.enter .scr>:nth-child(8){animation-delay:.225s}
-html.mo #app.enter .scr>:nth-child(n+9){animation:none}
+html.mo #app.rise .scr>*{animation:mRise .46s cubic-bezier(.2,.8,.2,1) backwards}
+html.mo #app.rise .scr>:nth-child(2){animation-delay:.035s}
+html.mo #app.rise .scr>:nth-child(3){animation-delay:.07s}
+html.mo #app.rise .scr>:nth-child(4){animation-delay:.105s}
+html.mo #app.rise .scr>:nth-child(5){animation-delay:.14s}
+html.mo #app.rise .scr>:nth-child(6){animation-delay:.17s}
+html.mo #app.rise .scr>:nth-child(7){animation-delay:.2s}
+html.mo #app.rise .scr>:nth-child(8){animation-delay:.225s}
+html.mo #app.rise .scr>:nth-child(n+9){animation:none}
 html.mo #app.enter .donut circle:nth-child(n+2){animation:mSeg .75s cubic-bezier(.2,0,0,1) .12s backwards}
 html.mo #app.enter .chip svg{animation:mFlame .8s ease-in-out .25s}
 /* charts draw themselves the first time they show */
@@ -798,23 +798,14 @@ html[data-nav=tab]::view-transition-old(root){animation:vTabO .15s cubic-bezier(
 html[data-nav=tab]::view-transition-new(root){animation:vTabN .3s cubic-bezier(.2,0,0,1) .03s both}
 @keyframes vTabO{to{opacity:0;transform:translateX(calc(var(--dir)*-40px))}}
 @keyframes vTabN{from{opacity:0;transform:translateX(calc(var(--dir)*40px))}}
-html[data-nav=push]::view-transition-old(root){animation:vPushO .4s cubic-bezier(.2,0,0,1) both}
-html[data-nav=push]::view-transition-new(root){animation:vPushN .4s cubic-bezier(.2,0,0,1) both}
-html[data-nav=back]::view-transition-old(root){z-index:1;animation:vBackO .32s cubic-bezier(.3,0,.3,1) both}
-html[data-nav=back]::view-transition-new(root){animation:vBackN .32s cubic-bezier(.3,0,.3,1) both}
+html[data-nav=push]::view-transition-old(root){animation:vPushO .36s cubic-bezier(.2,0,0,1) both}
+html[data-nav=push]::view-transition-new(root){animation:vPushN .36s cubic-bezier(.2,0,0,1) both}
+html[data-nav=back]::view-transition-old(root){z-index:1;animation:vBackO .32s cubic-bezier(.2,0,0,1) both}
+html[data-nav=back]::view-transition-new(root){animation:vBackN .32s cubic-bezier(.2,0,0,1) both}
 @keyframes vPushO{to{transform:translateX(-26%);opacity:.35}}
 @keyframes vPushN{from{transform:translateX(100%)}}
 @keyframes vBackO{to{transform:translateX(100%)}}
 @keyframes vBackN{from{transform:translateX(-26%);opacity:.35}}
-/* a tapped card opens into its page, and the page closes back into the card */
-html[data-nav=open]::view-transition-old(root){animation:vOpenO .42s cubic-bezier(.2,0,0,1) both}
-html[data-nav=open]::view-transition-new(root){animation:vOpenN .42s cubic-bezier(.2,0,0,1) both}
-html[data-nav=close]::view-transition-old(root){z-index:1;animation:vCloseO .34s cubic-bezier(.3,0,.1,1) both}
-html[data-nav=close]::view-transition-new(root){animation:vCloseN .34s cubic-bezier(.3,0,.1,1) both}
-@keyframes vOpenO{to{transform:scale(.96);opacity:.35}}
-@keyframes vOpenN{from{transform:translateY(var(--ct));clip-path:inset(0 var(--cr) var(--cb) var(--cl) round var(--cR));opacity:0}22%{opacity:1}to{transform:none;clip-path:inset(0 0 0 0 round 0px);opacity:1}}
-@keyframes vCloseO{from{transform:none;clip-path:inset(0 0 0 0 round 0px);opacity:1}62%{opacity:1}to{transform:translateY(var(--ct));clip-path:inset(0 var(--cr) var(--cb) var(--cl) round var(--cR));opacity:0}}
-@keyframes vCloseN{from{transform:scale(.96);opacity:.35}}
 /* workout screen comes up from the bottom and drops back down */
 html[data-nav=up]::view-transition-old(root){animation:vUpO .44s cubic-bezier(.2,0,0,1) both}
 html[data-nav=up]::view-transition-new(root){animation:vUpN .44s cubic-bezier(.2,0,0,1) both}
@@ -1334,21 +1325,17 @@ const TABS=['home','workout','food','profile'];
 const moClass=()=>document.documentElement.classList.toggle('mo',MO());
 if(rmq.addEventListener)rmq.addEventListener('change',moClass);
 function an(el,kf,o){if(!el||!MO())return null;try{return el.animate(kf,Object.assign({duration:320,easing:OUT},o))}catch(e){return null}}
-/* where the last tap landed, so a card can open into its page */
+/* what was tapped last, so the same button can give a little after a redraw */
 const CARDS='.card,.rcard,.post,.tile,.tile2,.pin,.fe,.frow,.lrow,.fdr,.dex,.pki';
-document.addEventListener('click',e=>{
- if(!MO())return;const t=e.target.closest&&e.target.closest('[data-act],label');if(!t)return;let r=null;
- if(!t.closest('#sheet,#nav,.hdr,.tb,.lnk')){const c=t.closest(CARDS)||t,b=c.getBoundingClientRect(),H=innerHeight,top=Math.max(0,b.top),bot=Math.min(H,b.bottom);if(b.width>innerWidth*.22&&bot-top>30)r={t:top,b:Math.max(0,H-(bot-top)),l:Math.max(0,b.left),r:Math.max(0,innerWidth-b.right),R:parseFloat(getComputedStyle(c).borderTopLeftRadius)||18}}
- ui.tap={at:performance.now(),r,sig:sigOf(t)};
-},true);
+document.addEventListener('click',e=>{if(!MO())return;const t=e.target.closest&&e.target.closest('[data-act],label');if(t)ui.tap={at:performance.now(),sig:sigOf(t)}},true);
 const sigOf=el=>el.dataset.act?Object.entries(el.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join(''):'';
-const nst={key:'',lv:0,at:0},SPOS={},ORG=[],METS={};
+const nst={key:'',lv:0,at:0,mk:'',log:-1},SPOS={},METS={};
 let vtP=null,vtR=null,noVT=false;
 /* what kind of move is this? '' means the same screen is being redrawn */
 function navKind(key){
  if(!nst.key||nst.key===key)return'';
  const d=ui.stack.length,was=nst.key;
- if(key==='log')return d<nst.lv?'back':'up';
+ if(key==='log')return d<nst.lv&&nst.log===d?'back':'up';/* back only from a page that was opened on top of the workout */
  if(was==='log')return d>nst.lv?'push':'down';
  if(was==='save')return'done';
  if(was.startsWith('tab:')&&key.startsWith('tab:'))return'tab';
@@ -1357,13 +1344,10 @@ function navKind(key){
 const settled=f=>{const v=vtR;if(v)v.finished.then(f,f);else f()};
 function render(){
  if(vtP)return;               /* a page change is about to paint and will use the latest state */
- const key=curKey(),kind=navKind(key),d=ui.stack.length;
- if(kind==='push'){const t=ui.tap;ORG[d]=t&&t.r&&performance.now()-t.at<700?t.r:null}
+ const key=curKey(),kind=navKind(key);
  if(!kind||noVT||!MO()||document.hidden||!document.startViewTransition){paint(key,kind);return}
- const h=document.documentElement,o=kind==='push'?ORG[d]:kind==='back'?ORG[d+1]:null;
- h.dataset.nav=o?(kind==='push'?'open':'close'):kind;
+ const h=document.documentElement;h.dataset.nav=kind;
  h.style.setProperty('--dir',kind==='tab'&&TABS.indexOf(key.slice(4))<TABS.indexOf(nst.key.slice(4))?-1:1);
- if(o)for(const k of['t','b','l','r','R'])h.style.setProperty('--c'+k,o[k].toFixed(1)+'px');
  const run=()=>{if(vtP!==run)return;vtP=null;paint(curKey(),kind)};
  vtP=run;let v;
  try{v=document.startViewTransition(run)}catch(e){vtP=null;paint(key,kind);return}
@@ -1453,13 +1437,14 @@ function paint(key,kind){
  if(key==='save')html=vSave(top);else if(key==='log')html=vLog();else if(top)html=V[top.s](top);else html=TAB[ui.tab]();
  app.innerHTML=html;
  if(!same)nst.at=now;
- app.classList.toggle('enter',mo&&kind!=='back'&&kind!=='down'&&(!same||now-nst.at<250));
+ if(!same)nst.mk=kind;
+ const ent=mo&&kind!=='back'&&kind!=='down'&&(!same||now-nst.at<250);app.classList.toggle('enter',ent);app.classList.toggle('rise',ent&&nst.mk!=='push');
  const full=key==='save'||key==='log'||(top&&top.s==='editor');
  $('#nav').hidden=full;
  const nb0=$('.nb.on');document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.t===ui.tab));
  const nb1=$('.nb.on');if(nb0&&nb1&&nb0!==nb1&&!full){const dx=nb0.getBoundingClientRect().left-nb1.getBoundingClientRect().left;an(nb1.querySelector('.pill'),[{transform:`translateX(${dx}px)`},{transform:`translateX(${dx*.35}px) scaleX(1.35)`,offset:.4},{transform:'none'}],{duration:420,easing:EZ,pseudoElement:'::before'});an(nb1.querySelector('svg'),[{transform:'scale(.7)'},{transform:'none'}],{duration:420,delay:90,easing:SPR})}
  renderMini();mountCharts();restTick(true);
- ui.lastKey=nst.key=key;nst.lv=d;
+ ui.lastKey=nst.key=key;nst.lv=d;if(key==='log')nst.log=d;else if(kind==='down'||key==='save')nst.log=-1;
  const back=(kind==='back'||kind==='down')&&SPOS[d+'|'+key];
  if(same)scrollTo(0,y);else if(back!=null&&back!==false)scrollTo(0,back);else if(top&&top.s==='calendar'&&key.startsWith('calendar'))scrollTo(0,document.body.scrollHeight);else scrollTo(0,0);
  foodAfter(key);
